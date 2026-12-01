@@ -23,6 +23,10 @@ jobs:
           git clone --depth 1 https://github.com/zestcenter/zestforpeace-site.git /tmp/src
           rsync -a --delete --exclude .git --exclude .github --exclude .well-known --exclude CNAME --exclude netlify.toml /tmp/src/ ./
           touch .nojekyll
+          # app address: plain manifest link (store tools like PWABuilder read the HTML without running scripts)
+          for f in index.html centreinfo/index.html app/index.html iphone/index.html; do
+            [ -f "$f" ] && perl -0pi -e 's#<script>/\* app install only on the app address.*?</script>#<link rel="manifest" href="/manifest.webmanifest">#s' "$f"
+          done
           git config user.name "zest-mirror"
           git config user.email "zest-mirror@users.noreply.github.com"
           git add -A
