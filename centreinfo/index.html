@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<script>(function(){try{if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true){var h=document.documentElement;h.classList.add("zapp","zboot");setTimeout(function(){h.classList.remove("zboot")},2500)}}catch(e){}})();</script><style>html.zboot body{opacity:0!important}html.zapp body{transition:opacity .15s}</style>
+
+<meta charset="utf-8">
+<meta name="google-site-verification" content="p4Tt9p6IhEudBxy4QptEg93vPwsEX6xGdT0yh66TcYs" />
+<meta name="google-site-verification" content="q9E5WZd9Cmoghzj94SAPvWW0L3jUBJHM9VMuKoEMHTc" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F78A8">
+<script>/* app install only on the app address (zestcenter.github.io) and on iPhone; zestforpeace.com stays a normal website on Android */(function(){var h=location.hostname.replace(/^www\./,""),i=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),s=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(h!=="zestforpeace.com"||i||s)document.write('<link rel="manifest" href="/manifest.webmanifest">')})()</script>
+<script src="/i18n.js?v=40"></script>
+<script src="/gate.js?v=37"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZEST APP">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ZEST CENTER INFO</title>
+<meta name="keywords" content="ZEST CENTRE APP, ZEST Centre, ZEST CENTER INFO, ZEST for Peace, ZEST Velloor, ZEST Kodenchery">
+<link rel="canonical" href="https://zestforpeace.com/centreinfo/">
+<meta name="description" content="ZEST CENTRE APP – ZEST CENTREൽ നടക്കുന്ന പരിപാടികളും പരീക്ഷകൾ, അപേക്ഷ സമർപ്പണം, സ്കോളർഷിപ്പുകൾ തുടങ്ങിയ അറിയിപ്പുകളും">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZEST CENTER INFO">
+<meta property="og:title" content="ZEST CENTER INFO – പരിപാടികളും അറിയിപ്പുകളും">
+<meta property="og:description" content="ZEST CENTREൽ നടക്കുന്ന പരിപാടികളും പരീക്ഷകൾ, അപേക്ഷ സമർപ്പണം, സ്കോളർഷിപ്പുകൾ തുടങ്ങിയ അറിയിപ്പുകളും ഇനി വേഗത്തിലറിയാം">
+<meta property="og:url" content="https://zestforpeace.com/centreinfo/">
+<meta property="og:image" content="https://zestforpeace.com/centreinfo/og.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="599">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap"></noscript>
+<!--
+=====================  ONE-TIME SETUP (Supabase free tier)  =====================
+1. supabase.com -> New project -> SQL Editor -> run:
+
+create table posts (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz default now(),
+  kind text not null default 'info' check (kind in ('program','info')),
+  body text not null,          -- full WhatsApp text; 1st line = bold heading
+  image_url text,              -- optional image link (Supabase Storage public URL)
+  event_date date,             -- programs: programme date (optional)
+  last_date date,              -- info: apply last date (optional)
+  ref_no text,                 -- optional reference / registration number
+  form_url text,               -- Google Form link (info posts)
+  published boolean default true
+);
+alter table posts enable row level security;
+create policy "public read" on posts for select using (published = true);
+alter publication supabase_realtime add table posts;
+
+2. kind = 'program'  -> shows under ZEST UPCOMING PROGRAMS
+   kind = 'info'     -> shows under INFO CENTRE
+3. Settings -> API -> copy Project URL + anon key into CONFIG below.
+4. Add / edit / delete rows in Table Editor. Phones update live.
+5. Host this single file free on Netlify / Cloudflare Pages / GitHub Pages.
+================================================================================
+-->
+<style>
+:root{--p:#0F78A8;--p-dark:#0A4F70;--s:#35A4CC;--tint:#E8F4FA;--bg:#F3F8FB;--ink:#12303F;--mute:#5B7482;--line:#D5E5EE;--wa:#25D366;--warn:#B4541A;--warn-bg:#FDEEE2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Plus Jakarta Sans","Noto Sans Malayalam",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;max-width:560px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 12px 6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--p);border-radius:20px;padding:8px 12px}
+.bar .lg{flex:none;display:block}
+.bar .lg img{display:block;height:58px;width:auto;max-width:none;object-fit:contain}
+.nav{display:flex;align-items:center;gap:5px}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 7px;border-radius:10px;background:var(--tint);border:1px solid #CFE6F2;color:var(--p-dark);font-weight:800;font-size:8.5px;line-height:1.2;letter-spacing:.05em;text-align:center;text-decoration:none;transition:transform .15s,background .15s,color .15s}
+.nav a:active{transform:scale(.94);background:var(--p);color:#fff;border-color:var(--p)}
+@media (hover:hover){.nav a:hover{background:var(--p);color:#fff;border-color:var(--p)}}
+.nav a:focus-visible{outline:3px solid var(--s);outline-offset:1px}
+@media (max-width:380px){.bar{padding:8px 8px 8px 10px}.bar .lg img{height:52px}.nav{gap:4px}.nav a{padding:4px 6px;font-size:8px}}
+/* stats tiles */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 16px 16px}
+.st{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 12px 12px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 6px 16px rgba(15,120,168,.08);transition:transform .15s}
+.st:active{transform:scale(.96)}
+.st::before{content:"";position:absolute;right:-22px;top:-22px;width:74px;height:74px;border-radius:50%;background:var(--g);opacity:.14}
+.st::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--g)}
+.st .si{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--g);color:#fff;margin-bottom:6px;box-shadow:0 4px 10px rgba(15,120,168,.25)}
+.st .si svg{width:18px;height:18px}
+.st b{font-size:26px;font-weight:800;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st span{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--p-dark);line-height:1.25}
+.st small{font-size:10px;font-weight:600;color:var(--mute)}
+.st.g1{--g:linear-gradient(135deg,#0F78A8,#35A4CC)}
+.st.g2{--g:linear-gradient(135deg,#0A4F70,#2A8FC4)}
+.st.g3{--g:linear-gradient(135deg,#0E8A84,#3CC2B4)}
+/* timeline */
+.list.tl{position:relative;padding-left:24px;gap:18px}
+.list.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;border-radius:2px;background:linear-gradient(var(--s),var(--line))}
+.tli{position:relative}
+.tli::before{content:"";position:absolute;left:-23px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--p);box-sizing:border-box}
+.tli.new::before{background:#E8344E;border-color:#fff;box-shadow:0 0 0 3px #F8C7CF}
+.tld{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--p);margin-bottom:6px}
+/* NEW tag + wide info cards */
+.card .img{position:relative}
+.newtag{position:absolute;top:10px;left:10px;z-index:1;background:#E8344E;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:8px}
+.cb > .newtag{position:static;display:inline-block;margin-bottom:6px}
+.card.wide .img{aspect-ratio:16/9;overflow:hidden;cursor:zoom-in}
+.card.wide .img img{width:100%;height:100%;max-height:none;object-fit:cover}
+.card.wide .zoom{position:absolute;right:10px;bottom:10px;background:rgba(10,30,45,.6);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px}
+.meta{margin-top:4px;font-size:13.5px;color:var(--mute);font-weight:600}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,20,30,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+.lb button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;font-weight:800}
+/* projects marquee (right to left) */
+.pjw{margin:14px -16px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pjt{display:flex;gap:12px;width:max-content;padding:4px 16px 8px;animation:pjm 45s linear infinite}
+.pjt .dup{display:flex;gap:12px}
+.pjw:hover .pjt,.pjw.hold .pjt{animation-play-state:paused}
+@keyframes pjm{to{transform:translateX(-50%)}}
+.pjc{position:relative;flex:none;width:180px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--p-dark);box-shadow:0 8px 18px rgba(10,79,112,.18)}
+.pjc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pjc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,79,112,.95) 0%,rgba(15,120,168,.55) 45%,rgba(15,120,168,.08) 75%)}
+.pjc h3{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:12px 12px 14px;font-size:14px;font-weight:700;color:#fff;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:reduce){.pjt{animation:none}.pjw{overflow-x:auto}}
+/* ABOUT ZEST button effect */
+.aboutbtn{position:relative;overflow:hidden;animation:abp 2.6s ease-in-out infinite}
+.aboutbtn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:abs 2.6s ease-in-out infinite}
+.aboutbtn svg{animation:aba 1.3s ease-in-out infinite}
+@keyframes abp{0%,100%{box-shadow:0 0 0 0 rgba(15,120,168,.45)}50%{box-shadow:0 0 0 9px rgba(15,120,168,0)}}
+@keyframes abs{0%,55%{left:-60%}100%{left:130%}}
+@keyframes aba{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.aboutbtn,.aboutbtn::after,.aboutbtn svg{animation:none}}
+/* install-app banner */
+.inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 12px;box-shadow:0 12px 30px rgba(10,79,112,.22);max-width:536px;margin:0 auto;transform:translateY(140%);transition:transform .35s ease}
+.inst.on{transform:none}
+.inst img{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);object-fit:contain;background:#fff;flex:none}
+.inst div{flex:1;min-width:0}.inst b{display:block;font-size:14px;color:var(--p-dark)}.inst small{font-size:11.5px;color:var(--mute);line-height:1.3;display:block}
+.inst .go{flex:none;border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-weight:800;font-size:13px;padding:10px 14px;cursor:pointer}
+.inst .x{flex:none;border:0;background:none;color:var(--mute);font-size:20px;width:32px;height:32px;cursor:pointer}
+section.blk{scroll-margin-top:100px}
+.hero{margin:16px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hero img{display:block;width:100%;height:auto}
+.hero .ht{padding:16px 16px 18px}
+.hero h1{font-size:15.5px;font-weight:800;color:var(--p);line-height:1.5}
+.hero ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hero li{position:relative;padding-left:26px;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.hero li::before{content:"+";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:6px;background:var(--tint);color:var(--p);font-weight:800;font-size:15px;line-height:18px;text-align:center}
+.hero .fast{display:flex;align-items:center;gap:6px;margin-top:12px;color:var(--p);font-weight:800;font-size:15.5px;line-height:1.45}
+.hero .fast svg{width:18px;height:18px;flex:none;color:#F5A623}
+.aboutwrap{text-align:center;margin:0 16px 8px}
+.aboutbtn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:99px;background:var(--p);color:#fff;border:2px solid var(--p);font-weight:800;font-size:12px;letter-spacing:.1em;text-decoration:none;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.aboutbtn svg{transition:transform .25s}
+.aboutbtn:active{transform:scale(.96);background:#fff;color:var(--p)}
+.aboutbtn:focus-visible,.btn:focus-visible,.ic:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+@media (hover:hover){.aboutbtn:hover{background:#fff;color:var(--p);transform:translateY(-3px);box-shadow:0 8px 18px rgba(15,120,168,.28)}.aboutbtn:hover svg{transform:translateX(5px)}}
+section.blk{margin:26px 16px 0}
+.h{font-size:20px;font-weight:800;color:var(--p-dark);padding-left:12px;border-left:5px solid var(--p);line-height:1.2}
+.sub{font-size:14px;color:var(--mute);margin:6px 0 0 17px}
+.list{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.card .img{background:var(--tint)}
+.card img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
+.cb{padding:16px}
+.title{font-size:19px;line-height:1.35;font-weight:800;color:var(--p-dark)}
+.desc{margin-top:6px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.desc p{white-space:pre-line}
+.desc p+p{margin-top:6px}
+.desc.clamp{max-height:calc(15px * 1.45 * 3);overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.desc.clamp.short{max-height:calc(15px * 1.45 * 2)}
+.xtra[hidden]{display:none}
+.more{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:0;border:0;background:none;color:var(--p);font:inherit;font-size:13px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.more[hidden]{display:none}
+.imp{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--tint);border-left:4px solid var(--p);font-size:14px;line-height:1.45}
+.imp h4{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--p-dark);margin-bottom:4px}
+.imp p{white-space:pre-line}
+.imp p+p{margin-top:4px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.b{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--tint);color:var(--p-dark)}
+.b.last{background:var(--p);color:#fff}
+.b.closed{background:var(--warn-bg);color:var(--warn)}
+.b.ref{background:#fff;border:1.5px dashed var(--s)}
+.acts{display:flex;align-items:center;gap:8px;margin-top:14px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:inherit;font-weight:800;font-size:16px;letter-spacing:.04em;text-decoration:none;background:var(--p);color:#fff;border:2px solid var(--p)}
+.btn:active{background:var(--p-dark)}
+.btn.off{background:#e3ecf1;border-color:#e3ecf1;color:#7d929e;pointer-events:none}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:2px solid var(--p);color:var(--p);background:#fff;transition:transform .2s}
+.ic.wa{border-color:var(--wa);color:#fff;background:var(--wa)}
+.ic.sh{border-color:var(--line);color:var(--p-dark);cursor:pointer;padding:0;font:inherit}
+.card{scroll-margin-top:12px}
+.card.hl{animation:hl 2.4s ease}
+@keyframes hl{0%,40%{box-shadow:0 0 0 4px var(--s)}100%{box-shadow:0 0 0 0 transparent}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.on{opacity:1}
+.ic:active{transform:scale(.93)}
+.ic svg{width:18px;height:18px;fill:currentColor}
+.applylink{flex:1;display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--p);text-decoration:none}
+.applylink svg{transition:transform .2s}
+.applylink:active svg{transform:translateX(5px)}
+.applylink.off{color:#7d929e;pointer-events:none}
+.acts.only{justify-content:flex-end}
+.card.tk .z3t{background:#fff;border-radius:20px 20px 0 0;overflow:hidden;-webkit-mask:radial-gradient(circle 10px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}.card.tk .z3b{background:#fff;border-radius:0 0 20px 20px;-webkit-mask:radial-gradient(circle 10px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}.card.tk .z3im{position:relative;height:160px;background:linear-gradient(135deg,#dcefff,#bfe3f5)}.card.tk .z3im img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}.card.tk .z3new{position:absolute;top:10px;right:10px;padding:4px 8px;border-radius:999px;background:#ffc44d;color:#12303f;font:800 9px/1 "Inter",sans-serif;letter-spacing:.06em}.card.tk .z3in{padding:12px 14px 14px}.card.tk .z3tg{display:inline-flex;gap:4px;align-items:center;color:#1380b8;font:800 9px/1 "Inter",sans-serif;letter-spacing:.06em}.card.tk .z3tg svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.card.tk .z3ti{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36.5px;margin-top:5px;font:700 13.5px/1.35 "Noto Sans Malayalam","Inter",sans-serif}.card.tk .z3md{position:relative;overflow:hidden;margin-top:8px;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1.2px solid #1380b8;color:#1380b8;font:700 9.5px/1 "Inter",sans-serif;letter-spacing:.02em;transition:background .2s}.card.tk .z3md svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;animation:z3mv 1.3s ease-in-out infinite}.card.tk .z3ln{margin:0 12px;border-top:2px dashed #c9d6de}.card.tk .z3st{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 14px 12px}.card.tk .z3dt{display:flex;align-items:center;gap:8px}.card.tk .z3cal{width:34px;border-radius:8px;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(11,61,92,.15)}.card.tk .z3cal span{display:block;background:linear-gradient(135deg,#0a70a8,#3fa7d6);color:#fff;font:800 7px/1 "Inter",sans-serif;letter-spacing:.06em;padding:3px 0}.card.tk .z3cal b{display:block;background:#fff;color:#0b3d5c;font:800 14px/1 "Inter",sans-serif;padding:4px 0;border:1px solid #e1edf4;border-top:0;border-radius:0 0 8px 8px}.card.tk .z3dl{font:700 8.5px/1.3 "Inter",sans-serif;letter-spacing:.05em;color:#6a8796}.card.tk .z3cd{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:999px;background:#eaf4fa;color:#0b5d8f;font:700 10px/1 "Inter",sans-serif;white-space:nowrap}.card.tk .z3cd svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.card.tk .z3row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}.card.tk .z3row .z3md{margin-top:0}.card.tk .z3rm{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1.2px solid #f2a516;color:#a86a00;background:#fff8e8;font:700 9.5px/1 "Inter",sans-serif;cursor:pointer}.card.tk .z3rm.on{background:#1380b8;border-color:#1380b8;color:#fff}
+.card.tk{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;filter:drop-shadow(0 8px 14px rgba(11,61,92,.16))}.card.tk .z3ti{display:block;-webkit-line-clamp:unset;min-height:0;font-size:15px}.card.tk .z3im{height:140px}.card.tk .z3im[data-zoom]{height:auto;aspect-ratio:16/10}.card.tk .z3im[data-zoom]{cursor:zoom-in}.card.tk .z3tg{font-size:10px}.card.tk .z3md{font-size:10.5px;background:#fff;cursor:pointer}.card.tk .z3rm{font-size:10.5px;cursor:pointer}.card.tk .zdet{margin-top:10px;font-size:13.5px;line-height:1.65;color:#2b3b44}.card.tk .zdet p{margin:0 0 8px}.card.tk .zdet .imp{margin-top:8px}.card.tk .zweb{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font:800 12px Inter,'Noto Sans Malayalam',sans-serif;color:#1380b8;text-decoration:none}.card.tk .z3ab{display:flex;gap:6px;margin-left:auto;margin-right:6px}.card.tk .z3ab .zenq{width:30px;height:30px;box-shadow:none}.card.tk .z3ab .zenq svg{width:16px;height:16px}.card.tk .z3ab .sh{width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid #cfe3ef;display:grid;place-items:center;padding:0;cursor:pointer}.card.tk .z3ab .sh svg{width:14px;height:14px;fill:none;stroke:#1380b8;stroke-width:2.2}.card.tk.hl .z3t{box-shadow:0 0 0 3px #ffc44d}
+.aimg{height:120px;overflow:hidden}.aic{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.aic i{position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}.aic i:first-child{width:180px;height:180px;right:-50px;top:-70px}.aic i+i{width:120px;height:120px;left:-40px;bottom:-60px}.aic svg{position:relative;width:52px;height:52px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.aimg .pch,.aimg .pno,.aimg .newtag{z-index:2}
+article.card .newtag{font-size:9.5px!important;padding:3px 7px!important;border-radius:6px!important;letter-spacing:.04em}
+.xrow{display:flex;align-items:center;gap:10px;margin:0 16px 12px}.xsp{flex:1}.xrow .rmb{display:inline-flex!important;width:auto!important;margin:0!important;padding:5px 11px!important;border:1.5px solid #1380b8!important;border-radius:999px!important;background:#fff!important;color:#1380b8!important;font:800 11px/1.3 Inter,"Noto Sans Malayalam",sans-serif!important;white-space:nowrap}.xrow .rmb.on{color:#1a9e4f!important;border-color:#1a9e4f!important}.xrow .mdl{margin:0;font-size:10.5px}.xrow .mdl svg{width:11px;height:11px}
+.zenq{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:#25d366;box-shadow:0 4px 10px rgba(37,211,102,.3)}.zenq svg{width:18px;height:18px}
+.mdl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:800;font-size:11.5px;color:var(--p);text-decoration:none}.mdl svg{transition:transform .2s}.mdl:active svg{transform:translateX(4px)}
+.state{text-align:center;color:var(--mute);padding:26px 16px;background:#fff;border:1px dashed var(--line);border-radius:20px;font-size:16px;font-weight:600}
+.skel{height:200px;border-radius:20px;background:linear-gradient(90deg,#e4eef4 25%,#f1f7fa 50%,#e4eef4 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.demo{font-size:12px;color:var(--warn);background:var(--warn-bg);padding:6px 12px;border-radius:10px;text-align:center}
+.gal{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.gal .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.gal .igrid a{position:relative;display:block;aspect-ratio:1/1;background:var(--tint)}
+.gal .igrid img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .igrid a.vid::after{content:"▶";position:absolute;top:6px;right:8px;color:#fff;font-size:13px;text-shadow:0 0 4px rgba(0,0,0,.6)}
+.gal .igframe{display:block;width:100%;height:360px;border:0;background:#fff}
+.igfollow{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin:0;border-top:1px solid var(--line);color:var(--p);font-weight:800;font-size:12px;letter-spacing:.06em;text-decoration:none}
+.igfollow:active{background:var(--tint)}
+.gal .instagram-media{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important;border:0!important}
+.addr{margin:30px 16px 0;background:#fff;border-top:4px solid var(--p);border-radius:0 0 20px 20px;padding:20px 8px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px;line-height:1.5}
+.addr .run{font-size:clamp(11px,3.35vw,15px);white-space:nowrap}
+.addr .run b{color:var(--p-dark)}
+.addr .ad{font-size:clamp(9px,2.78vw,13.5px);white-space:nowrap;margin-top:2px}
+.addr .ph{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(12px,5vw,28px);margin-top:6px}
+.addr .ph a{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:clamp(13px,4.2vw,17px);color:var(--ink);text-decoration:none;white-space:nowrap}
+.addr .ph svg{width:1.05em;height:1.05em;fill:var(--p)}
+@media (prefers-reduced-motion:reduce){.aboutbtn,.aboutbtn svg,.ic,.skel{transition:none;animation:none}}
+
+/* main-site menu */
+header.zmh{position:sticky;top:0;z-index:70;padding:env(safe-area-inset-top,0px) 0 0;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.55);box-shadow:0 .25rem 1.2rem rgba(10,60,120,.10)}
+.zmh-w{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.35rem 1.25rem}
+.zmh-logo{display:block;width:6.75rem;aspect-ratio:1.77;background:url(/media/img-43befde6bc.png) center/contain no-repeat}
+.zmh-bg{width:2.5rem;height:2.5rem;border:0;border-radius:.8rem;background:#eef6fb;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.32rem;padding:0}
+.zmh-bg span{display:block;width:1.5rem;height:2px;background:#0a70a8;border-radius:2px;transition:transform .3s ease,opacity .3s ease}
+.zmh-bg[aria-expanded=true] span:nth-child(1){transform:translateY(calc(.32rem + 2px)) rotate(45deg)}
+.zmh-bg[aria-expanded=true] span:nth-child(2){opacity:0}
+.zmh-bg[aria-expanded=true] span:nth-child(3){transform:translateY(calc(-.32rem - 2px)) rotate(-45deg)}
+.zmh-nav{display:none;flex-direction:column;position:absolute;right:1.25rem;top:calc(100% - .35rem);min-width:11rem;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid #d3e7f3;border-radius:.9rem;box-shadow:0 1rem 2rem rgba(10,112,168,.18);padding:.3rem}
+.zmh-nav.open{display:flex}
+.zmh-nav a{position:relative;text-decoration:none;white-space:nowrap;color:#52636d;font:500 .95rem/1.5 "Noto Sans Malayalam","Outfit",system-ui,sans-serif;padding:.5rem .9rem}
+.zmh-nav a:hover{color:#1380b8}
+.zmh-nav a::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.2rem;height:2px;background:#0a70a8;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.zmh-nav a:hover::after{transform:scaleX(1)}
+
+
+/* show latest 2 + SHOW MORE */
+.tli.mhide{display:none!important}
+.smw{display:flex;justify-content:center;margin:.4rem 0 .2rem}
+.smb{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border:0;border-radius:999px;background:linear-gradient(90deg,#0a70a8,#1380b8);color:#fff;font:700 .72rem/1 "Plus Jakarta Sans","Inter",system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 .4rem 1rem rgba(19,128,184,.3);transition:transform .25s,box-shadow .25s}
+.smb:hover{transform:translateY(-2px);box-shadow:0 .6rem 1.3rem rgba(19,128,184,.42)}
+.smb span{font-size:.8rem}
+
+/* ZEST SERVICE CENTRE header + filter buttons (same as main page) */
+.zsc{margin:16px;padding:18px 0 14px;border-radius:20px;background:linear-gradient(155deg,#1380b8 0%,#0b3d5c 100%);color:#fff;box-shadow:0 12px 26px rgba(11,61,92,.25)}
+.zsc-h{display:flex;align-items:center;gap:9px;margin:0 16px;font:800 clamp(18px,5.6vw,24px)/1.1 "Inter","Plus Jakarta Sans",sans-serif;letter-spacing:.01em;white-space:nowrap;color:#fff}
+.zsc-dot{width:10px;height:10px;border-radius:50%;background:#ffc44d;box-shadow:0 0 0 4px rgba(255,196,77,.25);flex:none}
+.zsc .z3cs{padding:16px 16px 6px}
+.z3cs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:18px 1.2rem 6px}
+.z3c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0;padding:7px 4px 6px;border-radius:13px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,196,77,.75);color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .45s ease,background .3s,color .3s,box-shadow .3s,border-color .3s}
+.z3c:active{transform:scale(.92)}
+.z3c.on{background:#fff;border-color:#fff;color:#0b3d5c;box-shadow:0 8px 18px rgba(0,30,60,.3);transform:translateY(-3px)}
+.z3c.hv,.z3c:not(.on):hover{background:rgba(255,255,255,.18);border-color:#ffd76a;transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,30,60,.3)}
+.z3i{position:relative;width:27px;height:27px;border-radius:9px;background:#fff;display:grid;place-items:center;flex:none}
+.z3c.on .z3i{background:#eef6fb}
+.z3i svg{width:15px;height:15px;fill:none;stroke:#1380b8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.z3i .a{stroke:#f2a516}
+.z3n{box-sizing:border-box;position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#f2a516;color:#1c2a32;border:1px solid rgba(255,255,255,.85);font:800 9.5px/1 "Inter",sans-serif;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.z3l{display:block;font:700 10.5px/1.1 "Inter",sans-serif;white-space:nowrap}
+.z3l small{display:block;font:600 9px/1.2 "Inter",sans-serif;opacity:.85}
+.z3a{position:absolute;top:5px;right:4px;width:10px;height:10px;fill:none;stroke:#ffc44d;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;animation:z3ar 1.6s ease-in-out infinite}
+.z3c.on .z3a{stroke:#1380b8}
+@keyframes z3ar{50%{transform:translate(2px,-2px)}}
+.z3h{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;font:600 10px/1 "Inter",sans-serif;color:#bfe3f5}
+.z3h svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:z3tp 1.6s ease-in-out infinite}
+@keyframes z3tp{50%{transform:translateY(2px) scale(.9)}}
+
+.fsec[hidden]{display:none}
+
+/* 5A: framed post with light footer */
+.tl{gap:22px!important;padding-left:0!important}
+.tl::before,.tli::before{display:none!important}
+.card{border:1px solid #d7e8f2!important;border-radius:22px!important;box-shadow:0 8px 20px rgba(11,61,92,.1)!important;overflow:hidden}
+.card .img{position:relative}
+.card .img img{object-position:top center}
+.pch{position:absolute;z-index:3;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:#fff;color:#1380b8;font:800 10px/1 Inter,sans-serif;letter-spacing:.06em;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.pch svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pno{position:absolute;z-index:3;top:12px;right:12px;padding:6px 9px;border-radius:999px;background:rgba(11,61,92,.75);color:#fff;font:800 10px/1 Inter,sans-serif;letter-spacing:.05em}
+.card .img .newtag{top:auto!important;bottom:12px!important;left:12px!important}
+.card .img .zoom{bottom:12px}
+.nohd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.nohd .pch,.nohd .pno{position:static;box-shadow:none}.nohd .pch{background:#eaf4fa}
+.card .cb{padding-bottom:14px!important}
+.fb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#eaf4fa;border-top:2px dashed #bcd6e6}
+.fl{display:flex;align-items:center;gap:9px;min-width:0}
+.pcal{width:38px;flex:none;border-radius:9px;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(11,61,92,.18)}
+.pcal i{display:block;font-style:normal;background:linear-gradient(135deg,#0a70a8,#3fa7d6);color:#fff;font:800 7.5px/1 Inter,sans-serif;letter-spacing:.06em;padding:3px 0}
+.pcal b{display:block;background:#fff;color:#0b3d5c;font:800 15px/1 Inter,sans-serif;padding:4px 0}
+.pdt small{display:block;font:800 8.5px/1.2 Inter,sans-serif;letter-spacing:.06em;color:#6a8796}
+.pdt b{display:inline-flex;align-items:center;gap:4px;font:800 12.5px/1.3 Inter,sans-serif;color:#0b5d8f;white-space:nowrap}
+.pdt b svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.fb .acts{margin:0!important;padding:0!important;border:0!important;flex:none}
+.fb .acts .ic{width:34px;height:34px}.fb .acts .ic svg{width:16px;height:16px}
+.card .badges:empty,.card .badges:not(:has(*)){display:none}
+
+/* nav: Join + Notification settings */
+#mn a.nsc,.zmh-nav a.nsc{display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(135deg,#0a70a8,#3fa7d6)!important;color:#fff!important;border-radius:999px;padding:9px 15px!important;font-weight:800!important;box-shadow:0 6px 14px rgba(10,112,168,.3)}
+#mn a.nsc svg,.zmh-nav a.nsc svg{width:15px;height:15px;fill:none;stroke:#ffc44d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:nsc 2.6s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes nsc{0%,70%,100%{transform:translateY(0) rotate(0)}78%{transform:translateY(-2px) rotate(-10deg)}88%{transform:translateY(0) rotate(6deg)}}
+@keyframes nnb{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}85%{transform:rotate(-12deg)}93%{transform:rotate(6deg)}}
+#mn a.nj,.zmh-nav a.nj{color:#0b5d8f!important;font-weight:800!important}
+@media (max-width:63.99rem){#mn a.nsc,.zmh-nav a.nsc{display:flex!important;justify-content:center;margin:10px 16px 6px}}
+
+/* smaller menu + notification button */
+#mn a.nsc,.zmh-nav a.nsc{padding:6px 11px!important;font-size:.72rem!important;gap:5px;box-shadow:0 4px 10px rgba(10,112,168,.25)}
+#mn a.nsc svg,.zmh-nav a.nsc svg{width:12px;height:12px}
+#mn a.nsc::after,.zmh-nav a.nsc::after{display:none}
+@media (max-width:63.99rem){
+#mn a,.zmh-nav a{font-size:.8rem!important;padding:.42rem 1.1rem!important;line-height:1.4!important}
+#mn a.nsc,.zmh-nav a.nsc{display:inline-flex!important;align-self:flex-start;margin:8px 1.1rem 6px!important;padding:6px 12px!important;font-size:.7rem!important}
+}
+
+#mn a.nset,.zmh-nav a.nset{color:#1380b8!important;font-weight:800!important}
+</style>
+</head>
+<body>
+<header class="zmh"><div class="zmh-w">
+<a class="zmh-logo" href="/" aria-label="ZEST for Peace – home"></a>
+<button class="zmh-bg" id="zmhb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="zmhn"><span></span><span></span><span></span></button>
+<nav class="zmh-nav" id="zmhn" aria-label="Main menu"><a href="/#top">HOME</a><a href="/centreinfo/" class="ci">ZEST CENTRE INFO</a><a href="/#about">ABOUT US</a><a href="/#programs">PROJECTS</a><a href="/#clubs">CLUBS</a><a href="/#documentary">DOCUMENTARY</a><a href="/#join">JOIN WITH ZEST</a><a href="#students" class="nsc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>STUDENTS CORNER</a><a href="#settings" class="nset">SETTINGS</a></nav>
+</div></header>
+
+<div class="zsc">
+<h1 class="zsc-h"><span class="zsc-dot" aria-hidden="true"></span>ZEST SERVICE CENTRE</h1>
+<div class="z3cs" role="group" aria-label="Filter updates"><button type="button" class="z3c on" data-k="week" aria-pressed="true"><span class="z3i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path class="a" d="M12 8v3.5M12 14h.01M3 6.5 5 8M21 6.5 19 8"/></svg><b class="z3n">0</b></span><span class="z3l">This<small>Week</small></span><svg class="z3a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><button type="button" class="z3c" data-k="program" aria-pressed="false"><span class="z3i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path class="a" d="M8 14h3M8 17h6"/></svg><b class="z3n">0</b></span><span class="z3l">Zest<small>Programs</small></span><svg class="z3a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><button type="button" class="z3c" data-k="info" aria-pressed="false"><span class="z3i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path class="a" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><b class="z3n">0</b></span><span class="z3l">Info<small>Centre</small></span><svg class="z3a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><button type="button" class="z3c" data-k="job" aria-pressed="false"><span class="z3i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path class="a" d="M3 13h18M12 12v2"/></svg><b class="z3n">0</b></span><span class="z3l">Job<small>Updates</small></span><svg class="z3a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div>
+<div class="z3h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10.5a2 2 0 0 1 4 0V12a2 2 0 0 1 3 1.5V16a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L5 15.5a1.8 1.8 0 0 1 3-2L9 15"/></svg>Tap a button to filter</div>
+</div>
+
+<section class="blk fsec" id="sec-week">
+  <h2 class="h">THIS WEEK</h2>
+  <div class="list" id="week"><div class="skel"></div></div>
+</section>
+
+
+<section class="blk fsec" id="sec-programs" hidden>
+  <h2 class="h">ZEST UPCOMING PROGRAMS</h2>
+  <div class="list" id="programs"><div class="skel"></div></div>
+</section>
+
+<section class="blk fsec" id="sec-info" hidden>
+  <h2 class="h">INFO CENTRE</h2>
+  <div class="list" id="info"><div class="skel"></div></div>
+</section>
+
+<section class="blk fsec" id="sec-jobs" hidden>
+  <h2 class="h">JOB CONNECT</h2>
+  <div class="list" id="jobs"><div class="skel"></div></div>
+</section>
+
+<section class="blk" id="sec-projects">
+  <h2 class="h">ZEST PROJECTS</h2>
+  <p class="sub">ZESTന്റെ മുഖ്യ പദ്ധതികൾ</p>
+  <div class="pjw" aria-label="ZEST projects">
+    <div class="pjt"><div class="pjc"><img src="img/p-service.jpg" alt="" loading="lazy" decoding="async"><h3>സർവീസ് സെന്റർ</h3></div><div class="pjc"><img src="img/p-ideal.jpg" alt="" loading="lazy" decoding="async"><h3>ഐഡിയൽ സ്റ്റുഡന്റസ് ബാച്ച്</h3></div><div class="pjc"><img src="img/p-women.jpg" alt="" loading="lazy" decoding="async"><h3>വുമൺ എംപവർമെന്റ് പ്രോഗ്രാം</h3></div><div class="pjc"><img src="img/p-library.jpg" alt="" loading="lazy" decoding="async"><h3>ലൈബ്രറി &amp; റീഡിങ് റൂം</h3></div><div class="pjc"><img src="img/p-kalimuttam.jpg" alt="" loading="lazy" decoding="async"><h3>കിഡ്സ്‌ ഡെവലപ്പ്മെന്റ് പ്രോഗ്രാംസ് - കളിമുറ്റം</h3></div><div class="pjc"><img src="img/p-turf.jpg" alt="" loading="lazy" decoding="async"><h3>ഫുട്ബോൾ ടർഫ്</h3></div><div class="pjc"><img src="img/p-senior.jpg" alt="" loading="lazy" decoding="async"><h3>സീനിയർ സിറ്റിസൺ കോർണർ</h3></div><div class="pjc"><img src="img/p-kidspark.jpg" alt="" loading="lazy" decoding="async"><h3>കിഡ്സ്‌ പാർക്ക്‌</h3></div><div class="pjc"><img src="img/p-playground.jpg" alt="" loading="lazy" decoding="async"><h3>സ്ത്രീകളുടെ കളിസ്ഥലം</h3></div><div class="dup" aria-hidden="true"><div class="pjc"><img src="img/p-service.jpg" alt="" loading="lazy" decoding="async"><h3>സർവീസ് സെന്റർ</h3></div><div class="pjc"><img src="img/p-ideal.jpg" alt="" loading="lazy" decoding="async"><h3>ഐഡിയൽ സ്റ്റുഡന്റസ് ബാച്ച്</h3></div><div class="pjc"><img src="img/p-women.jpg" alt="" loading="lazy" decoding="async"><h3>വുമൺ എംപവർമെന്റ് പ്രോഗ്രാം</h3></div><div class="pjc"><img src="img/p-library.jpg" alt="" loading="lazy" decoding="async"><h3>ലൈബ്രറി &amp; റീഡിങ് റൂം</h3></div><div class="pjc"><img src="img/p-kalimuttam.jpg" alt="" loading="lazy" decoding="async"><h3>കിഡ്സ്‌ ഡെവലപ്പ്മെന്റ് പ്രോഗ്രാംസ് - കളിമുറ്റം</h3></div><div class="pjc"><img src="img/p-turf.jpg" alt="" loading="lazy" decoding="async"><h3>ഫുട്ബോൾ ടർഫ്</h3></div><div class="pjc"><img src="img/p-senior.jpg" alt="" loading="lazy" decoding="async"><h3>സീനിയർ സിറ്റിസൺ കോർണർ</h3></div><div class="pjc"><img src="img/p-kidspark.jpg" alt="" loading="lazy" decoding="async"><h3>കിഡ്സ്‌ പാർക്ക്‌</h3></div><div class="pjc"><img src="img/p-playground.jpg" alt="" loading="lazy" decoding="async"><h3>സ്ത്രീകളുടെ കളിസ്ഥലം</h3></div></div></div>
+  </div>
+</section>
+
+
+<footer class="addr">
+  <div class="run">Run by <b>ZEST for Peace Charitable Trust (Regd.)</b></div>
+  <div class="ad">Kottembram Road, Velloor, P.O. Kodenchery, Calicut - 673503</div>
+  <div class="ph">
+    <a href="tel:+918848313837"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>+918848313837</a>
+    <a href="tel:04962993552" id="land"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-call"/></svg>049602993552</a>
+  </div>
+</footer>
+
+<div class="inst" id="inst" role="dialog" aria-label="Install app">
+  <img src="/icons/icon-192.png" alt="">
+  <div><b>ZEST CENTRE APP</b><small id="insttxt">ഫോണിൽ ആപ്പ് ആയി ചേർക്കാം – ഒറ്റ ടാപ്പിൽ തുറക്കാം</small></div>
+  <button type="button" class="go" id="instgo">INSTALL</button>
+  <button type="button" class="x" id="instx" aria-label="Close">×</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></symbol>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
+<script>
+/* ======= CONFIG ======= */
+const CONFIG = {
+  SUPABASE_URL: "https://lauftdyrlnhbimqokgye.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxhdWZ0ZHlybG5oYmltcW9rZ3llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5ODQ4MTEsImV4cCI6MjEwOTU2MDgxMX0.ysNN5nbJrBevp6SNiyVMB0RUhsdJrUli0dn5FRKD8qk",   // public key (safe in browser)
+  PHONE: "+918848313837",  // call + WhatsApp number
+  BEHOLD_FEED_ID: "",      // Instagram plugin (free Behold.so): paste your Feed ID here
+};
+/* ====================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = CONFIG.PHONE.replace(/\D/g, '');
+const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}) : '';
+const EMPTY = '<div class="state">ഉടൻ അപ്ഡേറ്റ് ചെയ്യുന്നതാണ്</div>';
+const icons = `<a class="ic" href="tel:+${num}" aria-label="Call"><svg viewBox="0 0 24 24"><use href="#i-call"/></svg></a><a class="ic wa" href="https://wa.me/${num}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>`;
+
+const paras = t => t.split(/\n\s*\n+/).map(x => `<p>${esc(x.trim())}</p>`).join('');
+function wireMore(root){
+  root.querySelectorAll('.card.tk').forEach(c => {
+    const b = c.querySelector('.more'), x = c.querySelector('.zdet');
+    if(!b || !x) return;
+    b.onclick = () => { const open = x.hidden; x.hidden = !open; b.dataset.open = open ? '1' : ''; b.querySelector('svg').style.transform = open ? 'rotate(180deg)' : ''; };
+  });
+}
+const isNew = p => p.created_at && (Date.now() - new Date(p.created_at)) < 3 * 864e5;
+const MO=[["jan","ജനുവരി"],["feb","ഫെബ്രുവരി"],["mar","മാർച്ച്","മാര്ച്ച്"],["apr","ഏപ്രിൽ","ഏപ്രില്"],["may","മെയ്","മേയ്"],["jun","ജൂൺ","ജൂണ്"],["jul","ജൂലൈ","ജൂലായ്"],["aug","ഓഗസ്റ്റ്","ആഗസ്റ്റ്","ആഗസ്ത്"],["sep","സെപ്റ്റംബർ","സെപ്തംബർ","സെപ്റ്റംബര്"],["oct","ഒക്ടോബർ","ഒക്ടോബര്"],["nov","നവംബർ","നവംബര്"],["dec","ഡിസംബർ","ഡിസംബര്"]];
+function mIdx(w){w=w.toLowerCase();for(let i=0;i<12;i++){if(w.slice(0,3)===MO[i][0])return i;for(let j=1;j<MO[i].length;j++)if(w.indexOf(MO[i][j].slice(0,4))===0)return i}return -1}
+function dFind(txt,base){const out=[],re=/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})|((?:19|20)\d\d)?[\s,]*([A-Za-zഀ-ൿ]{3,}\.?)[\s,]*(\d{1,2})(?:st|nd|rd|th)?\b[\s,]*((?:19|20)\d\d)?|(\d{1,2})(?:st|nd|rd|th)?[\s,]+([A-Za-zഀ-ൿ]{3,})[\s,]*((?:19|20)\d\d)?/g;let m;
+while((m=re.exec(txt))){let d,mo,y;if(m[1]){d=+m[1];mo=+m[2]-1;y=+m[3];if(y<100)y+=2000}else if(m[5]){mo=mIdx(m[5]);d=+m[6];y=+(m[4]||m[7]||0)}else{mo=mIdx(m[9]);d=+m[8];y=+(m[10]||0)}
+if(mo<0||mo>11||d<1||d>31)continue;const auto=!y;if(auto)y=base.getFullYear();let dt=new Date(y,mo,d);if(auto&&dt<base-60*864e5)dt=new Date(y+1,mo,d);out.push({d:dt,i:m.index})}return out}
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function fillD(p){if(p._f)return;p._f=1;const prog=p.kind==='program';if(prog?p.event_date:p.last_date)return;const txt=String(p.body||''),f=dFind(txt,new Date(p.created_at));if(!f.length)return;
+if(prog){p.event_date=isoD(f[0].d);return}const hit=f.filter(x=>/വരെ|last\s*date|അവസാന|deadline|before|till|until/i.test(txt.slice(Math.max(0,x.i-60),x.i+60)));p.last_date=isoD((hit[0]||f[f.length-1]).d)}
+const lastLbl = p => p.last_date ? `LAST DATE · ${fmt(p.last_date)}` : `POSTED · ${fmt(p.created_at)}`;
+const tl = (rows, isInfo, dateOf) => (rows.forEach(fillD), rows).map((p, i) => (p._i = i + 1, p._n = rows.length, `<div class="tli${isNew(p) ? ' new' : ''}">${card(p, isInfo)}</div>`)).join('');
+const CHIPI={program:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',info:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/>',job:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>'};
+const CHIPL={program:'ZEST PROGRAMS',info:'INFO CENTRE',job:'JOB UPDATE'};
+const kindOf = p => p.kind === 'program' || p.kind === 'job' ? p.kind : 'info';
+const chip = p => `<span class="pch"><svg viewBox="0 0 24 24">${CHIPI[kindOf(p)]}</svg>${CHIPL[kindOf(p)]}</span>`;
+const MSH=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function remBtn(p, title){
+  const prog = p.kind === 'program', v = prog ? (p.event_date || p.last_date) : (p.last_date || p.event_date);
+  if(!v) return '';
+  const a = String(v).slice(0,10).split('-'), d = new Date(+a[0], a[1]-1, +a[2]), t0 = new Date(); t0.setHours(0,0,0,0);
+  if(d < t0) return '';
+  return `<button type="button" class="rmb" data-rem="${esc(p.id)}" data-k="${prog ? 'program' : 'info'}" data-d="${String(v).slice(0,10)}" data-t="${esc(title)}">🔔 Remind me</button>`;
+}
+function foot(p){
+  const prog = p.kind === 'program', v = prog ? (p.event_date || p.last_date) : (p.last_date || p.event_date);
+  let d, lab, cd;
+  const t0 = new Date(); t0.setHours(0,0,0,0);
+  if(v){ const a = String(v).slice(0,10).split('-'); d = new Date(+a[0], a[1]-1, +a[2]); lab = prog ? 'PROGRAM DATE' : 'LAST DATE';
+    const n = Math.round((d - t0) / 864e5); cd = n < 0 ? (prog ? 'Completed' : 'Closed') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : (prog ? 'in ' + n + ' days' : n + ' days left'); }
+  else { d = new Date(p.created_at); lab = 'POSTED'; const n = Math.floor((Date.now() - d) / 864e5); cd = n < 1 ? 'Today' : n < 2 ? 'Yesterday' : n + ' days ago'; }
+  return `<span class="pcal"><i>${MSH[d.getMonth()]}</i><b>${d.getDate()}</b></span><span class="pdt"><small>${lab}</small><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${cd}</b></span>`;
+}
+const AIC = {
+  edu:['#1a8ac4','#0b5d8f','<path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'],
+  house:['#2e9e6a','#16704a','<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
+  job:['#7b5cc4','#4e3496','<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
+  health:['#e0645a','#b23b33','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/><path d="M9 11h6M12 8v6"/>'],
+  agri:['#7fae3a','#527a1e','<path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5ZM12 13c3 0 5-2 5-5-3 0-5 2-5 5ZM12 9c-2 0-3.5-1.5-3.5-4C10.5 5 12 6.5 12 9ZM12 9c2 0 3.5-1.5 3.5-4C13.5 5 12 6.5 12 9Z"/>'],
+  money:['#d39b1c','#a1720a','<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M9 8c3 0 4 1.5 4 3s-1.5 3-4 3l4 3"/>'],
+  power:['#f0a830','#c27a0a','<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>'],
+  water:['#2bb3d6','#127a99','<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/>'],
+  cal:['#1380b8','#0b3d5c','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+  info:['#3fa7d6','#1380b8','<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>']
+};
+function aicKey(p){
+  const t = String(p.body || '');
+  if(p.kind === 'job' || /ജോലി|ഒഴിവ്|vacanc|recruit|job|internship|ഇന്റേൺ/i.test(t)) return 'job';
+  if(/സ്കോളർ|scholar|വിദ്യാ|പഠന|പരീക്ഷ|exam|admission|പ്രവേശന/i.test(t)) return 'edu';
+  if(/വീട്|ഭവന|housing|house/i.test(t)) return 'house';
+  if(/ആരോഗ്യ|ചികിത്സ|മെഡിക്കൽ|ക്യാമ്പ്|ആശുപത്രി|രക്ത|hospital|medical|health|vaccin/i.test(t)) return 'health';
+  if(/കൃഷി|കർഷ|farm|agri/i.test(t)) return 'agri';
+  if(/പെൻഷൻ|ധനസഹായ|സഹായധന|pension|loan|subsid/i.test(t)) return 'money';
+  if(/വൈദ്യുതി|കറന്റ്|KSEB|power|electric/i.test(t)) return 'power';
+  if(/കുടിവെള്ള|വെള്ളം|water/i.test(t)) return 'water';
+  if(p.kind === 'program') return 'cal';
+  return 'info';
+}
+function aicHTML(p){
+  const c = AIC[aicKey(p)];
+  return `<div class="aic" style="background:linear-gradient(140deg,${c[0]},${c[1]})"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true">${c[2]}</svg></div>`;
+}
+function enqBtn(p, title){
+  if(p.kind === 'job') return '';
+  const ml = window.ZestLang && ZestLang.get() === 'ml', prog = p.kind === 'program';
+  const v = prog ? (p.event_date || p.last_date) : (p.last_date || p.event_date);
+  const MM = ml ? ['ജനു','ഫെബ്രു','മാർ','ഏപ്രി','മേയ്','ജൂൺ','ജൂലൈ','ഓഗ','സെപ്റ്റ','ഒക്ടോ','നവം','ഡിസം'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let dl = '';
+  if(v){ const a = String(v).slice(0,10).split('-'); dl = '📅 ' + (ml ? (prog ? 'തീയതി: ' : 'അവസാന തീയതി: ') : (prog ? 'Date: ' : 'Last date: ')) + MM[+a[1]-1] + ' ' + (+a[2]) + '\n'; }
+  const PR = {info:'info', program:'prgm', job:'job'};
+  const link = p.no ? 'https://zestforpeace.com/app/' + (PR[p.kind] || 'info') + p.no : 'https://zestforpeace.com/centreinfo/';
+  const Q = p.kind === 'info' ? (ml ? 'ZEST സെന്ററിൽ നിന്ന് ഇതിന് അപേക്ഷിക്കാൻ കഴിയുമോ?' : 'Can I apply for this through the ZEST Centre?') : p.kind === 'job' ? (ml ? 'ഈ ജോലിക്ക് അപേക്ഷിക്കാൻ സഹായിക്കാമോ?' : 'Can you help me apply for this job?') : (ml ? 'ഈ പ്രോഗ്രാമിനെക്കുറിച്ച് കൂടുതൽ പറയാമോ?' : 'Can you tell me more about this program?');
+  const msg = (ml ? 'ഹലോ ZEST സെന്റർ 👋' : 'Hello ZEST Centre 👋') + '\n\n📌 ' + title + '\n' + dl + '\n' + Q + '\n\n🔗 ' + link;
+  return `<a class="zenq" aria-label="WhatsApp" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>`;
+}
+const TKL = {info:'INFO CENTRE', program:'ZEST PROGRAMS', job:'JOB UPDATES'};
+const TKI = {info:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/>', program:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', job:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'};
+const TKM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CLK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function tkFoot(p){
+  const prog = p.kind === 'program', v = prog ? (p.event_date || p.last_date) : (p.last_date || p.event_date);
+  let d, lab, cd; const t0 = new Date(); t0.setHours(0,0,0,0);
+  if(v){ const a = String(v).slice(0,10).split('-'); d = new Date(+a[0], a[1]-1, +a[2]); lab = prog ? 'PROGRAM<br>DATE' : 'LAST<br>DATE';
+    const n = Math.round((d - t0) / 864e5); cd = n < 0 ? (prog ? 'Completed' : 'Closed') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n + ' days left'; }
+  else { d = new Date(p.created_at); lab = 'POSTED<br>ON'; const n = Math.floor((Date.now() - d) / 864e5); cd = n < 1 ? 'Today' : n < 2 ? 'Yesterday' : n + ' days ago'; }
+  return {cal:`<div class="z3dt"><span class="z3cal"><span>${TKM[d.getMonth()]}</span><b>${d.getDate()}</b></span><span class="z3dl">${lab}</span></div>`, cd:`<span class="z3cd">${CLK}${cd}</span>`};
+}
+function card(p, isInfo){
+  const lines = String(p.body || '').trim().split(/\r?\n/);
+  const title = (lines.shift() || '').replace(/^[*_~\s]+|[*_~\s]+$/g, '');
+  let desc = lines.join('\n').trim(), imp = '';
+  const im = desc.match(/^[ \t*_~📌🔔⭐️❗️!\-•]*(?:important\s*details|പ്രധാന\s*വിവരങ്ങൾ)[ \t*_~:：\-]*$/im);
+  if(im){ imp = desc.slice(im.index + im[0].length).trim(); desc = desc.slice(0, im.index).trim(); }
+  const k = TKL[p.kind] ? p.kind : 'info';
+  const nw = isNew(p) ? '<span class="z3new">NEW</span>' : '';
+  const pic = p.image_url ? `<div class="z3im" data-zoom="${esc(p.image_url)}"><img src="${esc(p.image_url)}" alt="${esc(title)}" loading="lazy" decoding="async">${nw}</div>` : `<div class="z3im">${aicHTML(p)}${nw}</div>`;
+  const hasDet = desc || imp || p.form_url;
+  const det = hasDet ? `<div class="zdet" hidden>${desc ? paras(desc) : ''}${imp ? `<div class="imp"><h4>IMPORTANT DETAILS</h4>${paras(imp)}</div>` : ''}${p.form_url ? `<a class="zweb" href="${esc(p.form_url)}" target="_blank" rel="noopener" data-noi18n>🌐 ${window.ZestLang && ZestLang.get() === 'ml' ? 'വെബ്സൈറ്റ് തുറക്കൂ' : 'Open website'} →</a>` : ''}</div>` : '';
+  const rem = remBtn(p, title).replace('class="rmb"', 'class="z3rm rmc"');
+  const f = tkFoot(p);
+  return `<article class="card tk" id="p-${esc(p.id)}"><div class="z3t">${pic}<div class="z3in">
+    <span class="z3tg"><svg viewBox="0 0 24 24">${TKI[k]}</svg>${TKL[k]}</span>
+    <h3 class="z3ti">${esc(title)}</h3>
+    ${(hasDet || rem) ? `<div class="z3row">${hasDet ? '<button type="button" class="z3md more">More details <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : ''}${rem}</div>` : ''}
+    ${det}
+  </div></div><div class="z3b"><div class="z3ln"></div><div class="z3st">${f.cal}<span class="z3ab">${enqBtn(p, title)}<button type="button" class="sh" data-share="${esc(p.id)}" data-no="${esc(p.no || '')}" data-kind="${esc(p.kind)}" data-t="${esc(title)}" data-img="${esc(p.image_url || '')}" data-k="${isInfo ? 'info' : 'program'}" aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button></span>${f.cd}</div></div></article>`;
+}
+/* ---- share a single post ---- */
+let jumped = false;
+function jump(){
+  if(jumped) return;
+  const m = location.hash.match(/^#p-([\w-]+)/); if(!m) return;
+  const el = document.getElementById('p-' + m[1]); if(!el) return;
+  jumped = true;
+  requestAnimationFrame(() => setTimeout(() => {
+    const b = el.querySelector('.more');
+    if(b && !b.hidden && !b.dataset.open) b.click();
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.classList.add('hl');
+  }, 120));
+}
+/* builds the picture that is shared: poster with a ZEST logo strip, or a branded title card */
+/* builds the picture that is shared: the post inside the ZEST frame (share-frame.jpg) */
+let FRAME = null;
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+async function shareImage(src, title){
+  FRAME = FRAME || await loadImg('share-frame.jpg');
+  await Promise.race([document.fonts ? document.fonts.ready : null, new Promise(r => setTimeout(r, 1500))]);
+  const W = 1080, TOP = 212, BOT = 1135, FH = FRAME.naturalHeight, FOOT = FH - BOT, PAD = 44, IW = W - PAD * 2;
+  let poster = null, ph;
+  if(src){
+    const blob = await (await fetch(src)).blob();
+    poster = await loadImg(URL.createObjectURL(blob));
+    ph = Math.round(poster.naturalHeight * IW / poster.naturalWidth);
+  }
+  const c = document.createElement('canvas'), x = c.getContext('2d');
+  let lines = [], lh = 92;
+  if(!poster){
+    x.font = "800 66px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif";
+    let line = '';
+    for(const w of String(title).split(/\s+/)){ const t = line ? line + ' ' + w : w; if(x.measureText(t).width > IW - 80 && line){ lines.push(line); line = w; } else line = t; }
+    if(line) lines.push(line);
+    lines = lines.slice(0, 7); ph = Math.max(520, lines.length * lh + 160);
+  }
+  const MID = ph + PAD * 2, H = TOP + MID + FOOT;
+  c.width = W; c.height = H;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  x.drawImage(FRAME, 0, 0, W, TOP, 0, 0, W, TOP);                 // header
+  x.drawImage(FRAME, 0, BOT, W, FOOT, 0, H - FOOT, W, FOOT);      // footer
+  if(poster){
+    x.drawImage(poster, PAD, TOP + PAD, IW, ph);
+  } else {
+    x.font = "800 66px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif";
+    x.fillStyle = '#0A4F70'; x.textAlign = 'center'; x.textBaseline = 'top';
+    const t0 = TOP + PAD + (ph - lines.length * lh) / 2;
+    lines.forEach((l, i) => x.fillText(l, W / 2, t0 + i * lh));
+  }
+  return await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.92));
+}
+function toast(t){
+  let e = document.querySelector('.toast');
+  if(!e){ e = document.createElement('div'); e.className = 'toast'; document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200);
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-share]'); if(!b) return;
+  const PRE = {info:'info', program:'prgm', job:'job'};
+  const url = b.dataset.no ? 'https://zestforpeace.com/app/' + (PRE[b.dataset.kind] || 'info') + b.dataset.no : location.origin + location.pathname + '#p-' + b.dataset.share;
+  const title = b.dataset.t || 'ZEST';
+  const text = title + '\n\nFor more updates 👇\n' + url;
+  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+  try{ await navigator.clipboard.writeText(text); toast('ലിങ്ക് കോപ്പി ചെയ്തു ✓'); }
+  catch(_){ prompt('Copy this link:', url); }
+});
+function limit(el){
+  return;
+  if(!el) return; const nx = el.nextElementSibling; if(nx && nx.classList.contains('smw')) nx.remove();
+  const items = [...el.querySelectorAll(':scope > .tli')]; if(items.length <= 2) return;
+  const h = location.hash.slice(1), keep = h && items.some((it, i) => i > 1 && it.querySelector('#' + CSS.escape(h)));
+  items.forEach((it, i) => { if(i > 1) it.classList.toggle('mhide', !keep); });
+  const w = document.createElement('div'); w.className = 'smw';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'smb';
+  const set = open => { b.innerHTML = open ? 'SHOW LESS <span>▴</span>' : `SHOW MORE (${items.length - 2}) <span>▾</span>`; b.setAttribute('aria-expanded', String(open)); };
+  set(keep);
+  b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; items.forEach((it, i) => { if(i > 1) it.classList.toggle('mhide', !open); }); set(open); if(!open) el.scrollIntoView({behavior:'smooth', block:'start'}); });
+  w.appendChild(b); el.after(w);
+}
+function revealHash(){ const h = location.hash.slice(1); if(!h) return; const t = document.getElementById(h); const it = t && t.closest('.tli.mhide'); if(!it) return; const el = it.parentElement; el.querySelectorAll(':scope > .tli.mhide').forEach(x => x.classList.remove('mhide')); const b = el.nextElementSibling && el.nextElementSibling.querySelector('.smb'); if(b){ b.innerHTML = 'SHOW LESS <span>▴</span>'; b.setAttribute('aria-expanded','true'); } }
+addEventListener('hashchange', revealHash);
+addEventListener('hashchange', () => { jumped = false; jump(); });
+function render(rows, demo){
+  const prog = rows.filter(r => r.kind === 'program');
+  const info = rows.filter(r => r.kind !== 'program' && r.kind !== 'job');
+  const jobs = rows.filter(r => r.kind === 'job');
+  $('programs').classList.toggle('tl', !!prog.length);
+  $('info').classList.toggle('tl', !!info.length);
+  $('programs').innerHTML = prog.length ? tl(prog, false, p => p.event_date ? `PROGRAM DATE · ${fmt(p.event_date)}` : `POSTED · ${fmt(p.created_at)}`) : EMPTY;
+  $('info').innerHTML = (demo ? '<div class="demo">Demo data – add Supabase keys in CONFIG</div>' : '') + (info.length ? tl(info, true, lastLbl) : EMPTY);
+  rows.forEach(fillD);
+  const t0 = new Date(); t0.setHours(0,0,0,0);
+  const dOf = p => { const v = p.kind === 'program' ? (p.event_date || p.last_date) : (p.last_date || p.event_date); if(!v) return null; const a = String(v).slice(0,10).split('-'); return Math.round((new Date(+a[0], a[1]-1, +a[2]) - t0) / 864e5); };
+  const week = rows.filter(p => { const n = dOf(p); return n !== null && n >= 0 && n <= 7; }).sort((a, b) => dOf(a) - dOf(b));
+  $('week').classList.toggle('tl', !!week.length);
+  $('week').innerHTML = week.length ? week.map((p, i) => (p._i = i + 1, p._n = week.length, `<div class="tli${isNew(p) ? ' new' : ''}">${card(Object.assign({}, p, {_i: i + 1, _n: week.length}), p.kind !== 'program').replace('id="p-', 'id="w-')}</div>`)).join('') : '<div class="state">അടുത്ത 7 ദിവസത്തിൽ പരിപാടികളോ അറിയിപ്പുകളോ ഇല്ല</div>';
+  const setN = (k, n) => { const e = document.querySelector('.z3c[data-k="' + k + '"] .z3n'); if(e) e.textContent = n > 99 ? '99+' : n; };
+  setN('week', week.length); setN('program', prog.length); setN('info', info.length); setN('job', jobs.length);
+  if(!window.__zAuto && !location.hash){ window.__zAuto = 1; if(!week.length){ const f = [['program', prog], ['info', info], ['job', jobs]].find(a => a[1].length); const c = f && document.querySelector('.zsc .z3c[data-k="' + f[0] + '"]'); if(c) setTimeout(() => c.click(), 0); } }
+  $('jobs').classList.toggle('tl', !!jobs.length);
+  $('jobs').innerHTML = jobs.length ? tl(jobs, true, lastLbl) : EMPTY;
+  limit($('week')); limit($('programs')); limit($('info')); limit($('jobs'));
+  requestAnimationFrame(() => { wireMore($('week')); wireMore($('info')); wireMore($('programs')); wireMore($('jobs')); });
+}
+const DEMO = [
+  {id:1, kind:'info', created_at:new Date().toISOString(), body:"*Higher Secondary Scholarship 2026*\nപ്ലസ് വൺ, പ്ലസ് ടു വിദ്യാർത്ഥികൾക്കുള്ള സ്കോളർഷിപ്പിന് ഇപ്പോൾ അപേക്ഷിക്കാം. ആവശ്യമായ രേഖകൾ: മാർക്ക് ലിസ്റ്റ്, വരുമാന സർട്ടിഫിക്കറ്റ്, ആധാർ.", last_date:new Date(Date.now()+10*864e5).toISOString().slice(0,10), ref_no:"ZEST/SCH/26", form_url:"https://forms.google.com"},
+  {id:2, kind:'info', created_at:new Date(Date.now()-2*864e5).toISOString(), body:"*PSC One Time Registration – സൗജന്യ സഹായം*\nPSC പ്രൊഫൈൽ രജിസ്ട്രേഷനും അപേക്ഷ സമർപ്പണത്തിനും ZEST CENTRE-ൽ സൗജന്യ സഹായം ലഭ്യമാണ്. സമയം: രാവിലെ 10 മുതൽ വൈകിട്ട് 5 വരെ.", form_url:"https://forms.google.com"},
+  {id:3, kind:'info', created_at:new Date(Date.now()-20*864e5).toISOString(), body:"*Women Self-Employment Training*\nവനിതകൾക്കുള്ള തയ്യൽ, ബ്യൂട്ടീഷൻ സ്വയംതൊഴിൽ പരിശീലന പരിപാടി. സീറ്റുകൾ പരിമിതം.", last_date:new Date(Date.now()-3*864e5).toISOString().slice(0,10), form_url:"https://forms.google.com"}
+];
+
+async function start(){
+  if(!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY){ render(DEMO, true); return; }
+  try{
+    await new Promise((ok, no) => { const t = Date.now(); (function w(){ window.supabase ? ok() : Date.now()-t > 8000 ? no() : setTimeout(w, 50); })(); });
+    const db = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+    let last = '';
+    const load = async () => {
+      const {data, error} = await db.from('posts').select('*').eq('published', true).in('kind', ['program','info','job']).order('created_at', {ascending:false});
+      if(error) throw error;
+      const sig = JSON.stringify(data || []);
+      if(sig === last) return;   // nothing changed – keep what the visitor has open
+      last = sig;
+      render(data || []);
+      jump();
+    };
+    await load();
+    db.channel('posts-feed').on('postgres_changes', {event:'*', schema:'public', table:'posts'}, load).subscribe();
+    setInterval(load, 60000);
+    document.addEventListener('visibilitychange', () => { if(!document.hidden) load(); });
+  }catch(e){
+    const m = '<div class="state">അപ്ഡേറ്റുകൾ ലോഡ് ചെയ്യാനായില്ല. റിഫ്രഷ് ചെയ്യുക.</div>';
+    $('programs').innerHTML = m; $('info').innerHTML = m; $('jobs').innerHTML = m;
+  }
+}
+function gallery(){
+  const box = $('igbox'); if(!box) return; const IG = 'https://www.instagram.com/zest_for_peace/';
+  const follow = `<a class="igfollow" href="${IG}" target="_blank" rel="noopener">FOLLOW ON INSTAGRAM →</a>`;
+  const embed = () => {
+    /* Live Instagram profile – new posts appear automatically */
+    box.innerHTML = `<iframe class="igframe" src="${IG}embed" title="ZEST for Peace Instagram" loading="lazy" scrolling="no" allowtransparency="true"></iframe>` + follow;
+    const fr = box.querySelector('iframe');
+    /* fit height to content: profile header + 2 rows of 3 posts */
+    const fit = () => { fr.style.height = Math.round(fr.offsetWidth * 2 / 3 + 100) + 'px'; };
+    fit(); addEventListener('resize', fit);
+    /* use Instagram's exact height when it reports it */
+    addEventListener('message', e => {
+      if(!/instagram\.com$/.test(new URL(e.origin || 'http://x').hostname)) return;
+      try{ const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if(d && d.type === 'MEASURE' && d.details && d.details.height > 100){ removeEventListener('resize', fit); fr.style.height = Math.ceil(d.details.height) + 'px'; }
+      }catch(_){}
+    });
+  };
+  if(!CONFIG.BEHOLD_FEED_ID){ embed(); return; }
+  const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://w.behold.so/widget.js'; sc.onerror = embed; document.body.appendChild(sc);
+  box.innerHTML = `<behold-widget feed-id="${esc(CONFIG.BEHOLD_FEED_ID)}"></behold-widget>` + follow;
+}
+(function(){ const w = document.querySelector('.pjw'); if(!w) return;
+  w.addEventListener('touchstart', () => w.classList.add('hold'), {passive:true});
+  ['touchend','touchcancel'].forEach(t => w.addEventListener(t, () => w.classList.remove('hold'), {passive:true}));
+})();
+document.querySelectorAll('.stats a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth', block:'start'}); }));
+document.addEventListener('click', e => {
+  const z = e.target.closest('[data-zoom]');
+  if(z){ const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<img src="${z.dataset.zoom}" alt=""><button type="button" aria-label="Close">×</button>`; d.onclick = () => d.remove(); document.body.appendChild(d); }
+});
+document.querySelectorAll('.nav a, .lg').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const h = a.getAttribute('href');
+  if(h === '#') scrollTo({top:0, behavior:'smooth'}); else document.querySelector(h).scrollIntoView({behavior:'smooth', block:'start'});
+}));
+/* ---- app: offline support + install banner ---- */
+if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+(function(){
+  const box = $('inst'), go = $('instgo'), txt = $('insttxt');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let later = 0; try{ later = +localStorage.getItem('zest-inst-later') || 0; }catch(_){}
+  if(standalone || Date.now() - later < 3 * 864e5) return;
+  let ev = null;
+  const show = () => setTimeout(() => box.classList.add('on'), 2500);
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; show(); });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(ios){ txt.textContent = 'Share ⬆️ ബട്ടൺ → "Add to Home Screen" ടാപ്പ് ചെയ്യുക'; go.textContent = 'OK'; show(); }
+  go.onclick = async () => {
+    if(ev){ ev.prompt(); await ev.userChoice.catch(() => {}); ev = null; }
+    box.classList.remove('on');
+  };
+  $('instx').onclick = () => { box.classList.remove('on'); try{ localStorage.setItem('zest-inst-later', Date.now()); }catch(_){} };
+  addEventListener('appinstalled', () => box.classList.remove('on'));
+})();
+gallery();
+start();
+</script>
+<script>
+(function(){var b=document.getElementById("zmhb"),n=document.getElementById("zmhn");if(!b)return;function c(){n.classList.remove("open");b.setAttribute("aria-expanded","false")}
+b.addEventListener("click",function(e){e.stopPropagation();var o=n.classList.toggle("open");b.setAttribute("aria-expanded",String(o))});
+n.addEventListener("click",function(e){if(e.target.tagName==="A")c()});document.addEventListener("click",function(e){if(!n.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();
+</script>
+<script>
+(function(){
+var chips=document.querySelectorAll('.zsc .z3c'),SEC={week:'sec-week',program:'sec-programs',info:'sec-info',job:'sec-jobs'},K={};for(var k in SEC)K[SEC[k]]=k;
+function pick(k,scroll){chips.forEach(function(c){var on=c.dataset.k===k;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false')});
+for(var x in SEC){var el=document.getElementById(SEC[x]);if(el)el.hidden=x!==k}
+if(scroll){var e=document.getElementById(SEC[k]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}}
+chips.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.k,false)})});
+function fromHash(){var h=location.hash.slice(1);if(!h)return;if(K[h]){pick(K[h],true);return}
+var el=document.getElementById(h);if(el){var sec=el.closest('.fsec');if(sec&&K[sec.id]){pick(K[sec.id],false)}}}
+addEventListener('hashchange',fromHash);
+fromHash();var tries=0,iv=setInterval(function(){var h=location.hash.slice(1);if(h&&!K[h]&&document.getElementById(h)){fromHash();clearInterval(iv)}if(++tries>40)clearInterval(iv)},250);
+var hi=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){var off=[].filter.call(chips,function(x){return!x.classList.contains('on')});if(!off.length)return;var c=off[hi++%off.length];c.classList.add('hv');setTimeout(function(){c.classList.remove('hv')},900)},1300);
+})();
+</script>
+<script src="/notify.js?v=41" defer></script>
+<script src="/popup.js?v=8" defer></script>
+<script src="/drawer.js?v=75" defer></script><script src="/app.js?v=117" defer></script><script src="/web.js?v=10" defer></script>
+</body>
+</html>

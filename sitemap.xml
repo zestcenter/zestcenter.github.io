@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zestcenter.github.io/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://zestcenter.github.io/app/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://zestforpeace.com/</loc><lastmod>2026-11-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://zestforpeace.com/app/</loc><lastmod>2026-11-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://zestforpeace.com/centreinfo/</loc><lastmod>2026-11-10</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://zestforpeace.com/privacy/</loc><lastmod>2026-11-30</lastmod><priority>0.3</priority></url>
 </urlset>
