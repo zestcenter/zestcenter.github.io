@@ -1,4 +1,4 @@
-/* ZEST APP – app-only layout: bottom navigation + tab pages (Home / Updates / PRIME / ZEST / Me).
+/* Zest App – app-only layout: bottom navigation + tab pages (Home / Updates / PRIME / ZEST / Me).
    Runs only in the installed app (standalone). The website is untouched. */
 (function () {
   var inApp = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
@@ -152,7 +152,7 @@
     /* centre info page */
     'html.zapp #sec-projects,html.zapp footer.addr{display:none!important}';
   document.head.appendChild(css);
-  /* ===== ZEST APP design system: one font, one type scale, brand colours only ===== */
+  /* ===== Zest App design system: one font, one type scale, brand colours only ===== */
   var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+Malayalam:wght@500;700&display=swap"; document.head.appendChild(fl);
   var UF = 'Inter,"Noto Sans Malayalam",system-ui,sans-serif';
   var RING = 'content:"";flex:none;box-sizing:border-box;width:18px;height:18px;border:1.5px solid #1380b8;border-radius:50%;background:radial-gradient(circle,#1380b8 0 3.5px,transparent 4px)';
@@ -319,8 +319,8 @@
     })();
   });
 
-  function loadMed(cb) { if (window.ZestMed) return cb(); var s = document.createElement("script"); s.src = "/medical.js?v=21"; s.onload = cb; document.head.appendChild(s); }
-  function loadLib(cb) { if (window.ZestLib) return cb(); var s = document.createElement("script"); s.src = "/library.js?v=23"; s.onload = cb; document.head.appendChild(s); }
+  function loadMed(cb) { if (window.ZestMed) return cb(); var s = document.createElement("script"); s.src = "/medical.js?v=22"; s.onload = cb; document.head.appendChild(s); }
+  function loadLib(cb) { if (window.ZestLib) return cb(); var s = document.createElement("script"); s.src = "/library.js?v=24"; s.onload = cb; document.head.appendChild(s); }
   function clickHash(h) { var a = document.createElement("a"); a.href = h; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); }
   /* ask name / house / mobile before sending a suggestion (nothing is saved on the phone) */
   function zWho(head, text) {

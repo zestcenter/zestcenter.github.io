@@ -125,7 +125,7 @@
   function appOnly(ml) {
     var o = document.getElementById("zao"); if (o) o.remove();
     o = document.createElement("div"); o.id = "zao"; o.setAttribute("data-noi18n", "");
-    o.innerHTML = '<div class="zao-bg"></div><div class="zao-c"><img src="/icons/icon-192.png" alt=""><b>' + (ml ? "ഇത് ZEST APP-ൽ മാത്രം" : "Available only in the ZEST APP") + '</b><p>' + (ml ? "ഈ സേവനം ഉപയോഗിക്കാൻ ZEST APP ഇൻസ്റ്റാൾ ചെയ്യൂ. സൗജന്യമാണ്." : "Install the free ZEST APP to use this service.") + '</p><a class="zao-i" href="/app/">' + (ml ? "📲 ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യൂ" : "📲 Install the App") + '</a><button type="button" class="zao-x">' + (ml ? "പിന്നീട്" : "Later") + '</button></div>';
+    o.innerHTML = '<div class="zao-bg"></div><div class="zao-c"><img src="/icons/icon-192.png" alt=""><b>' + (ml ? "ഇത് Zest App-ൽ മാത്രം" : "Available only in the Zest App") + '</b><p>' + (ml ? "ഈ സേവനം ഉപയോഗിക്കാൻ Zest App ഇൻസ്റ്റാൾ ചെയ്യൂ. സൗജന്യമാണ്." : "Install the free Zest App to use this service.") + '</p><a class="zao-i" href="/app/">' + (ml ? "📲 ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യൂ" : "📲 Install the App") + '</a><button type="button" class="zao-x">' + (ml ? "പിന്നീട്" : "Later") + '</button></div>';
     var st = document.getElementById("zao-css"); if (!st) { st = document.createElement("style"); st.id = "zao-css";
       st.textContent = '#zao{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px}#zao .zao-bg{position:absolute;inset:0;background:rgba(8,25,40,.55)}#zao .zao-c{position:relative;width:100%;max-width:340px;background:#fff;border-radius:22px;padding:22px 20px 16px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Inter,"Noto Sans Malayalam",sans-serif}#zao img{width:64px;height:64px;border-radius:18px;box-shadow:0 6px 14px rgba(11,61,92,.2)}#zao b{display:block;margin-top:12px;font-size:17px;color:#0b3d5c}#zao p{margin:6px 0 16px;font-size:13px;color:#5d707c;line-height:1.6}#zao .zao-i{display:block;padding:13px;border-radius:14px;background:linear-gradient(135deg,#3fa7d6,#0b5d8f);color:#fff;font-weight:800;text-decoration:none;font-size:14.5px}#zao .zao-x{margin-top:8px;border:0;background:none;color:#7a8b96;font:600 13px Inter,"Noto Sans Malayalam",sans-serif;padding:8px;cursor:pointer}';
       document.head.appendChild(st); }
@@ -138,7 +138,7 @@
       var inApp2 = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
       if (!inApp2) { appOnly(window.ZestLang && ZestLang.get() === "ml"); return; }
       var which = mh === "#med-blood" ? "blood" : mh === "#med-drv" ? "drv" : "eq";
-      if (window.ZestMed) ZestMed.open(which); else { var sc = document.createElement("script"); sc.src = "/medical.js?v=21"; sc.onload = function () { ZestMed.open(which); }; document.head.appendChild(sc); }
+      if (window.ZestMed) ZestMed.open(which); else { var sc = document.createElement("script"); sc.src = "/medical.js?v=22"; sc.onload = function () { ZestMed.open(which); }; document.head.appendChild(sc); }
       return; }
     var zg = /^#zgo-(home|zest)-(.+)$/.exec(a.getAttribute("href") || "");
     if (zg) { e.preventDefault(); e.stopImmediatePropagation(); hide();
@@ -155,7 +155,7 @@
     if (a.getAttribute("href") === "#zlib") { e.preventDefault(); e.stopImmediatePropagation(); hide();
       var inApp3 = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
       if (!inApp3) { appOnly(window.ZestLang && ZestLang.get() === "ml"); return; }
-      if (window.ZestLib) ZestLib.open(); else { var sl = document.createElement("script"); sl.src = "/library.js?v=23"; sl.onload = function () { ZestLib.open(); }; document.head.appendChild(sl); }
+      if (window.ZestLib) ZestLib.open(); else { var sl = document.createElement("script"); sl.src = "/library.js?v=24"; sl.onload = function () { ZestLib.open(); }; document.head.appendChild(sl); }
       return; }
     if (a.getAttribute("href") === "#soon") { e.preventDefault(); e.stopImmediatePropagation(); var ml = window.ZestLang && ZestLang.get() === "ml";
       var isApp = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;

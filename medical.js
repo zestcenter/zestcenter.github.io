@@ -1,4 +1,4 @@
-/* ZEST APP – Medical Help pages (Blood Bank, Medical Equipment). Preview only: submit is disabled. */
+/* Zest App – Medical Help pages (Blood Bank, Medical Equipment). Preview only: submit is disabled. */
 (function () {
   var ML = true; /* inner pages: Malayalam first, "English" switch in header */
   function T(m, e) { return ML ? m : e; }
@@ -91,7 +91,7 @@
       (need ? '<div class="r2">' + fld("d", T("ആവശ്യമുള്ള തീയതി", "Date needed"), inp("d", "date", "", ' min="' + iso + '"')) + fld("dd", T("എത്ര ദിവസത്തേക്ക്", "For how many days"), inp("dd", "number", T("ഉദാ: 10", "e.g. 10"), ' inputmode="numeric" min="1"')) + '</div>'
             : fld("how", T("എങ്ങനെ കൊടുക്കാം", "How will you give"), sel("how", [["full", T("പൂർണമായും കൊടുക്കാം", "Give it away")], ["lend", T("കുറച്ച് ദിവസത്തേക്ക് കൊടുക്കാം", "Lend for a few days")]]))) +
       '</div><div class="ntb">' + (need ? '<p>🔍 ' + T("ലഭിക്കുന്ന ഉപകരണങ്ങൾ പൂർണമായും പരിശോധിച്ചതിന് ശേഷം മാത്രം കൈപ്പറ്റുക.", "Check the equipment fully before you accept it.") + '</p>' : '') +
-      '<p>💚 ' + T("ZEST App-ലൂടെയുള്ള ഈ കൈമാറ്റം തീർത്തും സൗജന്യമായിരിക്കും.", "This exchange through the ZEST App is completely free.") + '</p></div>' +
+      '<p>💚 ' + T("Zest App-ലൂടെയുള്ള ഈ കൈമാറ്റം തീർത്തും സൗജന്യമായിരിക്കും.", "This exchange through the Zest App is completely free.") + '</p></div>' +
       '<button type="button" class="go eqg">' + WA + (need ? T("ZEST CENTRE-ൽ അന്വേഷിക്കാം", "Ask ZEST Centre") : T("ZEST CENTRE-ൽ അറിയിക്കാം", "Tell ZEST Centre")) + '</button>' +
       '';
   }

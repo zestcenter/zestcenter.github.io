@@ -1,4 +1,4 @@
-/* ZEST APP – obituary / wedding poster popup (app only).
+/* Zest App – obituary / wedding poster popup (app only).
    Shows each new poster once, for 3 days after it is posted. ?pop=<id> opens one directly. */
 (function () {
   var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -30,7 +30,7 @@
 
   function shareText(p) {
     var top = p.kind === "death" ? "പ്രിയപ്പെട്ടവർക്ക് പ്രാർത്ഥനകൾ🍂" : "വിവാഹ മംഗളാശംസകൾ💐";
-    return top + "\n\nDownload the ZEST APP 👇\nhttps://zestforpeace.com/app";
+    return top + "\n\nDownload the Zest App 👇\nhttps://zestforpeace.com/app";
   }
   function share(p, b) {
     var text = shareText(p);

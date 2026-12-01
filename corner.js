@@ -50,7 +50,7 @@
   function who() {
     var d = load(), s = screen("who2"), has = d.list.length > 0;
     var TL = [["revision", "Revision Planner", "Plan what to study each day till the exam", ""], ["money", "Pocket Money", "Track spending, save for your goals", " o"]];
-    s.innerHTML = '<div class="w2-hd"><button class="x0" aria-label="Close">✕</button><img class="zhimg" src="/img/hero/students.svg" alt=""><h2>Students Corner</h2><p>Free study tools in the ZEST APP</p></div>' +
+    s.innerHTML = '<div class="w2-hd"><button class="x0" aria-label="Close">✕</button><img class="zhimg" src="/img/hero/students.svg" alt=""><h2>Students Corner</h2><p>Free study tools in the Zest App</p></div>' +
       '<div class="w2-bd"><div class="zs-sec" id="w2-who"><b>👋 <span>Who\'s studying?</span></b></div>' +
       (has ? '<div class="w2-pf">' + d.list.map(function (p) { return '<button class="w2-p" data-id="' + p.id + '"><span class="av" style="background:' + p.bg + '">' + p.e + (p.pin ? '<i>🔒</i>' : '') + '</span><b>' + esc(p.n) + '</b><small>' + esc(p.c || '') + '</small></button>'; }).join("") +
         '<button class="w2-p add"><span class="av">＋</span><b>Add student</b><small>Brother / sister</small></button></div>'

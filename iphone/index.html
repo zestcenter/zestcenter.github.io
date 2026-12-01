@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>ZEST APP – iPhone</title>
+<title>Zest App – iPhone</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<meta name="apple-mobile-web-app-title" content="ZEST APP">
+<meta name="apple-mobile-web-app-title" content="Zest App">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
@@ -56,7 +56,7 @@ p.d{margin:0;font-size:15.5px;line-height:1.6;color:#5d707c}
 </style>
 </head>
 <body>
-<div class="top"><img src="/icons/apple-touch-icon.png" alt=""><b>ZEST APP</b><div class="lg" id="lg"><b data-l="en">EN</b><b data-l="ml">മ</b></div></div>
+<div class="top"><img src="/icons/apple-touch-icon.png" alt=""><b>Zest App</b><div class="lg" id="lg"><b data-l="en">EN</b><b data-l="ml">മ</b></div></div>
 <div id="w" style="display:flex;flex-direction:column"><div class="ill" id="ill"></div><div class="st"><div class="k" id="k"></div><h1 id="h"></h1><p class="d" id="d"></p></div></div>
 <div class="ft" id="ft"><div class="dots" id="dots"></div><button class="bk" id="bk"></button><button class="nx" id="nx"></button></div>
 <div class="and" id="and"></div>
@@ -80,16 +80,16 @@ p.d{margin:0;font-size:15.5px;line-height:1.6;color:#5d707c}
       d: T("ലിസ്റ്റ് കുറച്ച് താഴേക്ക് നീക്കിയാൽ കാണാം. ഫോൺ മലയാളത്തിലാണെങ്കിൽ \"ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക\".", "Scroll the list down a little to find it.") }; },
     function () { return { i: '<div class="ph"><div class="hdr"><span class="c">Cancel</span><span>Add to Home Screen</span><span class="a">Add</span></div><div class="pv"><img src="/icons/apple-touch-icon.png" alt=""><i></i></div><div class="tap" style="top:44px;right:6px">👆</div></div>',
       h: T("മുകളിൽ വലതുവശത്തെ \"Add\" ടാപ്പ് ചെയ്യുക", "Tap \"Add\" at the top right"),
-      d: T("പേര് ZEST APP എന്ന് തന്നെ വിടുക.", "Keep the name as ZEST APP.") }; },
+      d: T("പേര് Zest App എന്ന് തന്നെ വിടുക.", "Keep the name as Zest App.") }; },
     function () { return { i: '<div class="ph"><div class="home"><span></span><span></span><span></span><span></span><span></span><span class="z"></span><span></span><span></span><span></span><span></span></div><div class="tap" style="top:96px;left:86px">👆</div></div>',
-      h: T("ZEST APP റെഡി! 🎉", "ZEST APP is ready! 🎉"),
-      d: T("ഹോം സ്ക്രീനിലെ ZEST APP ഐക്കൺ ടാപ്പ് ചെയ്ത് തുറക്കാം.", "Open it from the ZEST APP icon on your Home Screen, like any app.") }; }
+      h: T("Zest App റെഡി! 🎉", "Zest App is ready! 🎉"),
+      d: T("ഹോം സ്ക്രീനിലെ Zest App ഐക്കൺ ടാപ്പ് ചെയ്ത് തുറക്കാം.", "Open it from the Zest App icon on your Home Screen, like any app.") }; }
   ];
   var n = 0;
   function draw() {
     document.documentElement.lang = L;
     [].forEach.call(document.querySelectorAll("#lg b"), function (b) { b.className = b.dataset.l === L ? "on" : ""; });
-    if (!ios) { document.getElementById("w").style.display = "none"; document.getElementById("ft").style.display = "none"; var a = document.getElementById("and"); a.style.display = "block"; a.innerHTML = T("ഈ പേജ് iPhone-ന് വേണ്ടിയുള്ളതാണ്.<br>Android ഫോണിൽ ഇവിടെ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യാം:", "This page is for iPhone.<br>On Android, install from here:") + '<br><a href="/app/?android=1">' + T("ZEST APP ഡൗൺലോഡ്", "Download ZEST APP") + '</a>'; return; }
+    if (!ios) { document.getElementById("w").style.display = "none"; document.getElementById("ft").style.display = "none"; var a = document.getElementById("and"); a.style.display = "block"; a.innerHTML = T("ഈ പേജ് iPhone-ന് വേണ്ടിയുള്ളതാണ്.<br>Android ഫോണിൽ ഇവിടെ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യാം:", "This page is for iPhone.<br>On Android, install from here:") + '<br><a href="/app/?android=1">' + T("Zest App ഡൗൺലോഡ്", "Download Zest App") + '</a>'; return; }
     var s = S[n]();
     document.getElementById("ill").innerHTML = s.i;
     document.getElementById("k").textContent = n < 3 ? T("ഘട്ടം " + (n + 1) + " / 3", "STEP " + (n + 1) + " OF 3") : T("കഴിഞ്ഞു", "DONE");

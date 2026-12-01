@@ -1,4 +1,4 @@
-/* ZEST APP – ZEST Library (books from the ZEST library Google Sheet; sample list only until it loads; borrowing not yet) */
+/* Zest App – ZEST Library (books from the ZEST library Google Sheet; sample list only until it loads; borrowing not yet) */
 (function () {
   var ML = true; /* inner pages: Malayalam first, "English" switch in header */
   var V = "v1";  /* page design */

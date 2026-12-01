@@ -1,8 +1,8 @@
-/* ZEST APP service worker – fast start:
+/* Zest App service worker – fast start:
    pages & posts: network, but fall back to the saved copy if the network is slow (2.5 s)
    scripts, images, video, fonts: saved copy first (they change name/version when updated) */
-const CACHE = 'zest-app-v256';
-const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/i18n.js?v=40', '/gate.js?v=37', '/notify.js?v=41', '/drawer.js?v=75', '/app.js?v=117', '/prime.js?v=41', '/library.js?v=23', '/medical.js?v=21', '/corner.js?v=17', '/media/logowhite-450.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'zest-app-v257';
+const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/i18n.js?v=41', '/gate.js?v=38', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=118', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/media/logowhite-450.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
 const WAIT = 2500;
 
 self.addEventListener('install', e => {
@@ -71,7 +71,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'ZEST APP', {
+  e.waitUntil(self.registration.showNotification(d.title || 'Zest App', {
     body: d.body || 'New update from ZEST',
     icon: '/icons/icon-192.png',
     tag: d.tag || 'zest',

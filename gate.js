@@ -9,7 +9,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     var ml = true; try { ml = (localStorage.getItem("zestLang") || "ml") === "ml"; } catch (e) {}
     var o = document.getElementById("zsoon"); if (o) o.remove();
     var t = document.createElement("div"); t.id = "zsoon"; t.setAttribute("data-noi18n", "");
-    t.textContent = ml ? "📲 ZEST APP ഉടൻ വരുന്നു" : "📲 ZEST APP coming soon";
+    t.textContent = ml ? "📲 Zest App ഉടൻ വരുന്നു" : "📲 Zest App coming soon";
     t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483647;background:#0b3d5c;color:#fff;padding:11px 20px;border-radius:999px;font:700 14px Inter,'Noto Sans Malayalam',sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap";
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200);
   };
@@ -18,7 +18,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     if (!t) return; e.preventDefault(); e.stopImmediatePropagation(); window.zAppSoon();
   }, true);
 })();
-/* ZEST APP – sign-up / login gate. Runs only inside the installed app (standalone mode). */
+/* Zest App – sign-up / login gate. Runs only inside the installed app (standalone mode). */
 (function () {
   var SB = "https://lauftdyrlnhbimqokgye.supabase.co/rest/v1/rpc/";
   var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxhdWZ0ZHlybG5oYmltcW9rZ3llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5ODQ4MTEsImV4cCI6MjEwOTU2MDgxMX0.ysNN5nbJrBevp6SNiyVMB0RUhsdJrUli0dn5FRKD8qk";
@@ -30,7 +30,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
   /* App not installed (prompt offered) or being installed again → forget old login, so a reinstall asks again */
   function forget() { try { localStorage.removeItem("zestAuth"); } catch (e) {} }
   if (!standalone) { addEventListener("beforeinstallprompt", forget); addEventListener("appinstalled", forget); }
-  /* Website (not app): "Get ZEST APP" banner at the bottom for 10 seconds on first open of each visit */
+  /* Website (not app): "Get Zest App" banner at the bottom for 10 seconds on first open of each visit */
   if (!standalone && !forced && !/^\/app\/?$/.test(location.pathname)) (function () {
     var dp = null; addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; });
     var seen = false; try { seen = sessionStorage.getItem("zestBan") === "1"; sessionStorage.setItem("zestBan", "1"); } catch (e) {}
@@ -45,8 +45,8 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
         "@keyframes zabT{from{transform:scaleX(1)}to{transform:scaleX(0)}}" +
         ".zab{gap:.6rem;padding:.6rem .6rem .6rem .65rem}.zab img{width:2.4rem;height:2.4rem}.zab b{white-space:nowrap;font-size:.88rem}.zab span{font-size:.7rem}.zab a{padding:.5rem .75rem;font-size:.66rem}.zab .x{width:1.6rem;height:1.6rem;font-size:.9rem}";
       var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-      var b = document.createElement("div"); b.className = "zab"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Get ZEST APP");
-      b.innerHTML = '<img src="/icons/icon-192.png" alt=""><div class="t"><b>Get ZEST APP</b><span>Download the app for a better experience</span></div><a href="/app/">DOWNLOAD</a><button class="x" type="button" aria-label="Close">×</button><i></i>';
+      var b = document.createElement("div"); b.className = "zab"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Get Zest App");
+      b.innerHTML = '<img src="/icons/icon-192.png" alt=""><div class="t"><b>Get Zest App</b><span>Download the app for a better experience</span></div><a href="/app/">DOWNLOAD</a><button class="x" type="button" aria-label="Close">×</button><i></i>';
       document.body.appendChild(b);
       var hide = function () { b.classList.remove("on"); setTimeout(function () { b.remove(); }, 600); };
       b.querySelector(".x").addEventListener("click", hide);
@@ -142,11 +142,11 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
   function build() {
     if (document.getElementById("zgate")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "ZEST APP sign in");
+    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Zest App sign in");
     var opts = CLUBS.map(function (c) { return '<option value="' + c + '">' + c + "</option>"; }).join("");
     g.innerHTML =
-      '<div class="zg-w"><div class="zg-logo"><img src="/icons/icon-192.png" alt="ZEST APP"></div>' +
-      '<h1 class="zg-h">ZEST APP</h1><p class="zg-s">നാട് വളരാൻ നാടിനൊപ്പം</p>' +
+      '<div class="zg-w"><div class="zg-logo"><img src="/icons/icon-192.png" alt="Zest App"></div>' +
+      '<h1 class="zg-h">Zest App</h1><p class="zg-s">നാട് വളരാൻ നാടിനൊപ്പം</p>' +
       '<div class="zg-c" id="zgCard">' +
       '<div class="zg-tabs" role="tablist"><button type="button" class="zg-tab" role="tab" aria-selected="true" id="zgT1">REGISTER</button><button type="button" class="zg-tab" role="tab" aria-selected="false" id="zgT2">LOGIN</button></div>' +
       '<form class="zg-f" id="zgReg" novalidate>' +
@@ -236,11 +236,11 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     });
 
     function done(name, pass, num) {
-      var msg = "ZEST APP login\n\nUsername: " + name + "\nPassword: " + pass + "\n\nOpen the app: https://zestforpeace.com/app/";
+      var msg = "Zest App login\n\nUsername: " + name + "\nPassword: " + pass + "\n\nOpen the app: https://zestforpeace.com/app/";
       var card = g.querySelector("#zgCard");
       card.innerHTML = '<div class="zg-f"><p class="zg-ok">നന്ദി! Registration complete ✓</p>' +
         '<div class="zg-cr"><div><span>Username</span><b>' + esc(name) + "</b></div><div><span>Password</span><b>" + esc(pass) + "</b></div></div>" +
-        '<button type="button" class="zg-b" id="zgGo">OPEN ZEST APP</button>' +
+        '<button type="button" class="zg-b" id="zgGo">Open Zest App</button>' +
         '<p class="zg-n" style="text-align:center">You stay logged in on this phone.</p>' +
         '<a class="zg-l" id="zgWa" href="https://wa.me/' + num + "?text=" + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Save login details to my WhatsApp (optional)</a></div>';
       card.querySelector("#zgGo").addEventListener("click", function () { unlock(name); });
@@ -265,9 +265,9 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     if (get("zestTest") === TH.slice(0, 16)) return build();
     if (document.getElementById("zgate")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "ZEST APP test access");
-    g.innerHTML = '<div class="zg-w"><div class="zg-logo"><img src="/icons/icon-192.png" alt="ZEST APP"></div><h1 class="zg-h">ZEST APP</h1><p class="zg-s">നാട് വളരാൻ നാടിനൊപ്പം</p>' +
-      '<div class="zg-c"><p class="zg-ok">🔒 ടെസ്റ്റിങ് ആക്സസ്</p><p class="zg-n" style="text-align:center;margin:-.2rem 0 1rem">ZEST APP ഇപ്പോൾ ടെസ്റ്റിങ്ങിലാണ്. ZEST നൽകിയ Username, Password നൽകൂ.<br>(The app is in testing. Enter the access details given by ZEST.)</p>' +
+    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Zest App test access");
+    g.innerHTML = '<div class="zg-w"><div class="zg-logo"><img src="/icons/icon-192.png" alt="Zest App"></div><h1 class="zg-h">Zest App</h1><p class="zg-s">നാട് വളരാൻ നാടിനൊപ്പം</p>' +
+      '<div class="zg-c"><p class="zg-ok">🔒 ടെസ്റ്റിങ് ആക്സസ്</p><p class="zg-n" style="text-align:center;margin:-.2rem 0 1rem">Zest App ഇപ്പോൾ ടെസ്റ്റിങ്ങിലാണ്. ZEST നൽകിയ Username, Password നൽകൂ.<br>(The app is in testing. Enter the access details given by ZEST.)</p>' +
       '<form class="zg-f" id="zgTest" novalidate><label><span>Username</span><input name="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>' +
       '<label><span>Password</span><input name="p" type="password" autocomplete="current-password" required></label>' +
       '<p class="zg-e" id="zgTE" hidden></p><button type="submit" class="zg-b blue">CONTINUE</button></form></div></div>';
