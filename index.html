@@ -1621,7 +1621,7 @@ b.addEventListener("click",function(){var o=!t.classList.contains("open");t.clas
 </div>
 <script>
 (function(){
-if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}
+if("serviceWorker" in navigator){(function(sw){var had=!!sw.controller,t0=Date.now(),go=false;sw.addEventListener("controllerchange",function(){if(!had||go)return;go=true;if(Date.now()-t0<20000)location.reload();else document.addEventListener("visibilitychange",function(){if(document.hidden)location.reload()})});addEventListener("load",function(){sw.register("/sw.js").then(function(r){document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})})}).catch(function(){})})})(navigator.serviceWorker)}
 var box=document.getElementById("zaIns"),btn=document.getElementById("zaBtn"),x=document.getElementById("zaX"),msg=document.getElementById("zaMsg"),ev=null;
 var sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 function gone(){try{return localStorage.getItem("zaInsNo")==="1"}catch(e){return false}}

@@ -687,7 +687,7 @@ document.querySelectorAll('.nav a, .lg').forEach(a => a.addEventListener('click'
   if(h === '#') scrollTo({top:0, behavior:'smooth'}); else document.querySelector(h).scrollIntoView({behavior:'smooth', block:'start'});
 }));
 /* ---- app: offline support + install banner ---- */
-if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+if("serviceWorker" in navigator){(function(sw){var had=!!sw.controller,t0=Date.now(),go=false;sw.addEventListener("controllerchange",function(){if(!had||go)return;go=true;if(Date.now()-t0<20000)location.reload();else document.addEventListener("visibilitychange",function(){if(document.hidden)location.reload()})});addEventListener("load",function(){sw.register("/sw.js").then(function(r){document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})})}).catch(function(){})})})(navigator.serviceWorker)};
 (function(){
   const box = $('inst'), go = $('instgo'), txt = $('insttxt');
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
