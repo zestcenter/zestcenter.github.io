@@ -551,7 +551,7 @@
     /* suggestion box at the end of Home */
     var hs = document.createElement("section"); hs.id = "zsg-home"; hs.className = "zsgw"; hs.appendChild(sgBox(T("ഹോം", "Home"))); document.body.appendChild(hs);
     /* ZEST gallery (Telegram #ഗാലറി) – sits just above the suggestion box */
-    var gs = document.createElement("script"); gs.src = "/gallery.js?v=3"; document.body.appendChild(gs);
+    var gs = document.createElement("script"); gs.src = "/gallery.js?v=4"; document.body.appendChild(gs);
     /* PRIME page */
     var vp = document.createElement("div"); vp.className = "zview"; vp.id = "zv-prime";
     vp.innerHTML = hero("/img/hero/prime.svg?v=2", "ZEST PRIME", T("APP EXCLUSIVE സേവനങ്ങൾ", "APP EXCLUSIVE services")) + '<div class="in" data-noi18n>' + primeGrid(true) +

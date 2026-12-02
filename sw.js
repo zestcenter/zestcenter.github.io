@@ -1,8 +1,8 @@
 /* Zest App service worker – fast start:
    pages & posts: network, but fall back to the saved copy if the network is slow (2.5 s)
    scripts, images, video, fonts: saved copy first (they change name/version when updated) */
-const CACHE = 'zest-app-v259';
-const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/i18n.js?v=41', '/gate.js?v=38', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=120', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/media/logowhite-450.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'zest-app-v260';
+const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/i18n.js?v=41', '/gate.js?v=38', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=121', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/media/logowhite-450.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
 const WAIT = 2500;
 
 self.addEventListener('install', e => {
