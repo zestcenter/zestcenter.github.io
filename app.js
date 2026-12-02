@@ -82,6 +82,7 @@
     'html.zapp #centre-info .zu-head{display:flex!important;flex-direction:column!important;gap:0!important}html.zapp #centre-info .zu-sub{order:2;margin:0 0 .4rem!important;font:600 clamp(.95rem,4.9vw,1.4rem)/1.3 Inter,"Noto Sans Malayalam",sans-serif!important;color:#0b2a3d!important;letter-spacing:-.01em;white-space:nowrap;animation:none!important}' +
     'html.zapp #centre-info .zu-h{order:1;margin:0 0 .3rem!important;font:400 .95rem/1.25 Inter,"Noto Sans Malayalam",sans-serif!important;letter-spacing:.03em!important;-webkit-text-fill-color:#111!important;color:#111!important}' +
     'html.zapp .z3st{flex-wrap:wrap!important;row-gap:8px!important}html.zapp .z3cd{flex-shrink:0}' +
+    'html.zapp .zcta{display:flex!important;justify-content:center!important;padding:0!important;margin:18px 0 4px!important}html.zapp .zcta a{text-decoration:none!important}html.zapp .zcta a svg{fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;animation:zuar 1.6s ease-in-out infinite}html.zapp[data-zt=zest] #programs .zcta{display:none!important}' +
     'html.zapp .z3md,html.zapp .z3rm,html.zapp .zu-more a,html.zapp .zu-more button,html.zapp .zjw{display:inline-flex!important;align-items:center!important;gap:4px!important;width:auto!important;min-height:0!important;padding:4px 10px!important;border-radius:999px!important;background:linear-gradient(135deg,#e6f5fd,#bfe3f6)!important;border:1px solid #bfe3f6!important;color:#0b5d8f!important;font:800 9.5px/1.2 Inter,"Noto Sans Malayalam",sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 4px 12px -4px rgba(11,61,92,.3)!important}' +
     'html.zapp .z3md svg,html.zapp .zu-more a svg,html.zapp .zu-more button svg,html.zapp .zjw svg{width:10px!important;height:10px!important;stroke:currentColor!important}html.zapp .zu-more a:after,html.zapp .zu-more a:before,html.zapp .zjw:before,html.zapp .zjw:after{display:none!important}' +
     '.zpg button i.go{width:16px!important;height:16px!important}.zpg button i.go .zsi{width:9px!important;height:9px!important}' +
@@ -548,10 +549,15 @@
     var pv = document.createElement("section"); pv.id = "zprime2";
     pv.innerHTML = '<div class="wrap"><p class="tag" data-noi18n>App Exclusive</p><h2 class="ml zh2 in" data-noi18n>' + T("ZEST പ്രൈം സേവനങ്ങൾ", "ZEST PRIME SPOT") + '</h2>' + primeGrid(false).replace('class="zpg"', 'class="zpg" data-noi18n') + '</div>';
     if (ci) ci.after(pv); else document.body.appendChild(pv); wirePrime(pv);
+    /* CTA buttons under PRIME SPOT and Projects (home) */
+    function zcta(label, onGo) { var d = document.createElement("div"); d.className = "zu-more zcta"; d.setAttribute("data-noi18n", ""); d.innerHTML = '<a href="#">' + label + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'; d.querySelector("a").onclick = function (e) { e.preventDefault(); onGo(); }; return d; }
+    pv.querySelector(".wrap").appendChild(zcta(T("പ്രൈം സേവനങ്ങൾ കാണാം", "VIEW PRIME SERVICES"), function () { location.hash = "#tab-prime"; scrollTo(0, 0); }));
+    (function () { var pg = document.querySelector("#programs .wrap"); if (!pg || pg.querySelector(".zcta")) return;
+      pg.appendChild(zcta(T("പദ്ധതികൾ വിശദമായി കാണാം", "VIEW PROJECT DETAILS"), function () { location.hash = "#tab-zest"; setTimeout(function () { var z = document.getElementById("zproj"); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); else scrollTo(0, 0); }, 120); })); })();
     /* suggestion box at the end of Home */
     var hs = document.createElement("section"); hs.id = "zsg-home"; hs.className = "zsgw"; hs.appendChild(sgBox(T("ഹോം", "Home"))); document.body.appendChild(hs);
     /* ZEST gallery (Telegram #ഗാലറി) – sits just above the suggestion box */
-    var gs = document.createElement("script"); gs.src = "/gallery.js?v=7"; document.body.appendChild(gs);
+    var gs = document.createElement("script"); gs.src = "/gallery.js?v=8"; document.body.appendChild(gs);
     /* PRIME page */
     var vp = document.createElement("div"); vp.className = "zview"; vp.id = "zv-prime";
     vp.innerHTML = hero("/img/hero/prime.svg?v=2", "ZEST PRIME", T("APP EXCLUSIVE സേവനങ്ങൾ", "APP EXCLUSIVE services")) + '<div class="in" data-noi18n>' + primeGrid(true) +
