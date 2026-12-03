@@ -536,7 +536,7 @@
     (function () {
       var st = document.getElementById("stories"); if (!st || st.querySelector(".zgh")) return;
       var tg = st.querySelector(".tag"), ig = st.querySelector(".igw"), bt = st.querySelector(".zig-btn");
-      if (tg) tg.insertAdjacentHTML("afterend", '<h2 class="ml zh2 in zgh" data-noi18n="">' + T("ZEST-ലെ ദൈനംദിന കാഴ്ചകൾ", "Daily moments at ZEST") + '</h2>');
+      if (tg) { tg.setAttribute("data-noi18n", ""); tg.textContent = T("ഇന്നത്തെ ZEST", "ZEST Today"); tg.insertAdjacentHTML("afterend", '<h2 class="ml zh2 in zgh" data-noi18n="" style="white-space:normal!important;overflow:visible!important;text-overflow:clip!important">' + T("ഇൻസ്റ്റാഗ്രാം പേജിലെ അപ്ഡേറ്റ്സ്", "Updates from Instagram") + '</h2>'); }
       if (ig && bt) ig.after(bt);
     })();
     /* ZEST tab About: first heading = “What is Zest for Peace?” */
@@ -557,7 +557,7 @@
     /* suggestion box at the end of Home */
     var hs = document.createElement("section"); hs.id = "zsg-home"; hs.className = "zsgw"; hs.appendChild(sgBox(T("ഹോം", "Home"))); document.body.appendChild(hs);
     /* ZEST gallery (Telegram #ഗാലറി) – sits just above the suggestion box */
-    var gs = document.createElement("script"); gs.src = "/gallery.js?v=8"; document.body.appendChild(gs);
+    var gs = document.createElement("script"); gs.src = "/gallery.js?v=9"; document.body.appendChild(gs);
     /* PRIME page */
     var vp = document.createElement("div"); vp.className = "zview"; vp.id = "zv-prime";
     vp.innerHTML = hero("/img/hero/prime.svg?v=2", "ZEST PRIME", T("APP EXCLUSIVE സേവനങ്ങൾ", "APP EXCLUSIVE services")) + '<div class="in" data-noi18n>' + primeGrid(true) +
