@@ -3,12 +3,12 @@
    scripts, images, video covers, fonts: saved copy first
    App code lives in a versioned cache (replaced on each update); posts, gallery and pictures live in a
    separate data cache that survives updates, so everything seen once still shows with the net off. */
-const CACHE = 'zest-app-v268';
+const CACHE = 'zest-app-v269';
 const DATA = 'zest-data-1';
-const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/i18n.js?v=41', '/gate.js?v=38', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=128', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/gallery.js?v=10', '/popup.js?v=9', '/media/logowhite-450.webp', '/media/logo-43befde6bc-v2.webp', '/icons/icon-192.png', '/icons/icon-512.png',
+const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/data.js?v=1', '/i18n.js?v=41', '/gate.js?v=38', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=128', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/gallery.js?v=10', '/popup.js?v=9', '/media/logowhite-450.webp', '/media/logo-43befde6bc-v2.webp', '/icons/icon-192.png', '/icons/icon-512.png',
   '/img/hero/gallery.svg', '/img/hero/info.svg?v=2', '/img/hero/me.svg?v=2', '/img/hero/prime.svg?v=2', '/img/hero/zest.svg?v=1', '/img/hero/students.svg', '/img/hero/library.svg', '/img/hero/money.svg', '/img/hero/revision.svg'];
 const WAIT = 2500;
-const MAX_DATA = 600;
+const MAX_DATA = 300;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
@@ -48,6 +48,19 @@ function savedFirst(req, store, cors) {
   });
 }
 
+/* app data files (zestforpeace.com/data/*.json): network first, saved copy when offline or slow; one saved copy per file */
+function dataFile(req, url) {
+  const key = url.origin + url.pathname;
+  return new Promise(resolve => {
+    let done = false;
+    const finish = r => { if (!done && r) { done = true; resolve(r); } };
+    const t = setTimeout(() => caches.match(key).then(finish), WAIT);
+    fetch(new Request(req.url, { mode: 'cors', credentials: 'omit' }))
+      .then(res => { clearTimeout(t); if (res.ok) { const c = res.clone(); caches.open(DATA).then(x => x.put(key, c)).catch(() => {}); } finish(res); })
+      .catch(() => { clearTimeout(t); caches.match(key).then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
+  });
+}
+
 /* pictures from other ZEST addresses (zestforpeace.com photos, Supabase storage, YouTube covers) */
 const PIC_HOSTS = ['zestforpeace.com', 'www.zestforpeace.com', 'zestcenter.github.io', 'i.ytimg.com', 'img.youtube.com'];
 
@@ -65,6 +78,8 @@ self.addEventListener('fetch', e => {
   }
   // Google fonts
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { e.respondWith(savedFirst(req, DATA)); return; }
+  // app data files
+  if (/^(www\.)?zestforpeace\.com$/.test(url.hostname) && url.pathname.startsWith('/data/')) { e.respondWith(dataFile(req, url)); return; }
   // pictures from other ZEST addresses
   if (!same) {
     if (PIC_HOSTS.indexOf(url.hostname) >= 0 && (req.destination === 'image' || /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(url.pathname))) { e.respondWith(savedFirst(req, DATA, true)); return; }
