@@ -1,9 +1,14 @@
-/* Zest App service worker – fast start:
-   pages & posts: network, but fall back to the saved copy if the network is slow (2.5 s)
-   scripts, images, video, fonts: saved copy first (they change name/version when updated) */
-const CACHE = 'zest-app-v267';
-const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/i18n.js?v=41', '/gate.js?v=38', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=127', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/media/logowhite-450.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
+/* Zest App service worker – fast start + works offline:
+   pages & posts: network, but fall back to the saved copy if the network is slow (2.5 s) or off
+   scripts, images, video covers, fonts: saved copy first
+   App code lives in a versioned cache (replaced on each update); posts, gallery and pictures live in a
+   separate data cache that survives updates, so everything seen once still shows with the net off. */
+const CACHE = 'zest-app-v268';
+const DATA = 'zest-data-1';
+const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/i18n.js?v=41', '/gate.js?v=38', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=128', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/gallery.js?v=10', '/popup.js?v=9', '/media/logowhite-450.webp', '/media/logo-43befde6bc-v2.webp', '/icons/icon-192.png', '/icons/icon-512.png',
+  '/img/hero/gallery.svg', '/img/hero/info.svg?v=2', '/img/hero/me.svg?v=2', '/img/hero/prime.svg?v=2', '/img/hero/zest.svg?v=1', '/img/hero/students.svg', '/img/hero/library.svg', '/img/hero/money.svg', '/img/hero/revision.svg'];
 const WAIT = 2500;
+const MAX_DATA = 600;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
@@ -12,33 +17,39 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== DATA).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-const put = (req, res) => { if (res && (res.ok || res.type === 'opaque')) { const c = res.clone(); caches.open(CACHE).then(x => x.put(req, c)).catch(() => {}); } return res; };
+let trimT = 0;
+function trim() { clearTimeout(trimT); trimT = setTimeout(() => caches.open(DATA).then(c => c.keys().then(k => { const extra = k.length - MAX_DATA; for (let i = 0; i < extra; i++) c.delete(k[i]); })).catch(() => {}), 4000); }
+const put = (req, res, store) => { if (res && (res.ok || res.type === 'opaque')) { const c = res.clone(); caches.open(store || CACHE).then(x => x.put(req, c)).then(() => { if (store === DATA) trim(); }).catch(() => {}); } return res; };
 const saved = req => caches.match(req, { ignoreVary: true });
 
 /* network, but answer from the saved copy if the network is slower than WAIT */
-function netOrSaved(req, fallback) {
+function netOrSaved(req, fallback, store) {
   return new Promise(resolve => {
     let done = false;
     const finish = r => { if (!done && r) { done = true; resolve(r); } };
     const t = setTimeout(() => saved(req).then(finish), WAIT);
     fetch(req, { cache: 'no-cache' })
-      .then(res => { clearTimeout(t); put(req, res); finish(res); if (!done) resolve(res); })
+      .then(res => { clearTimeout(t); put(req, res, store); finish(res); if (!done) resolve(res); })
       .catch(() => { clearTimeout(t); saved(req).then(r => r || (fallback ? fallback() : undefined)).then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
   });
 }
 
 /* saved copy first, update in the background */
-function savedFirst(req) {
+function savedFirst(req, store, cors) {
   return saved(req).then(r => {
-    const net = fetch(req).then(res => put(req, res)).catch(() => r);
+    const get = cors ? fetch(new Request(req.url, { mode: 'cors', credentials: 'omit' })).catch(() => fetch(req)) : fetch(req);
+    const net = get.then(res => put(req, res, store)).catch(() => r);
     return r || net;
   });
 }
+
+/* pictures from other ZEST addresses (zestforpeace.com photos, Supabase storage, YouTube covers) */
+const PIC_HOSTS = ['zestforpeace.com', 'www.zestforpeace.com', 'zestcenter.github.io', 'i.ytimg.com', 'img.youtube.com'];
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -46,22 +57,27 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const same = url.origin === location.origin;
 
-  // ZEST posts from Supabase
+  // ZEST posts & gallery from Supabase (kept for offline)
   if (url.hostname.endsWith('supabase.co')) {
-    if (url.pathname.includes('/storage/v1/object/public/')) { e.respondWith(savedFirst(req)); return; }
-    if (url.pathname.startsWith('/rest/v1/posts')) { e.respondWith(netOrSaved(req)); return; }
+    if (url.pathname.includes('/storage/v1/object/public/')) { e.respondWith(savedFirst(req, DATA, true)); return; }
+    if (url.pathname.startsWith('/rest/v1/posts') || url.pathname.startsWith('/rest/v1/gallery')) { e.respondWith(netOrSaved(req, null, DATA)); return; }
     return;
   }
   // Google fonts
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { e.respondWith(savedFirst(req)); return; }
-  if (!same) return;
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { e.respondWith(savedFirst(req, DATA)); return; }
+  // pictures from other ZEST addresses
+  if (!same) {
+    if (PIC_HOSTS.indexOf(url.hostname) >= 0 && (req.destination === 'image' || /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(url.pathname))) { e.respondWith(savedFirst(req, DATA, true)); return; }
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(netOrSaved(req, () => caches.match(url.pathname.startsWith('/centreinfo') ? '/centreinfo/' : url.pathname.startsWith('/zest-admin') ? '/zest-admin-r01pm/' : '/')));
     return;
   }
   if (/\.(mp4|webm)$/i.test(url.pathname)) return; // video: browser handles
-  if (url.search.includes('v=') || /^\/(media|icons)\//.test(url.pathname) || /\.(png|jpe?g|webp|svg|woff2?)$/i.test(url.pathname)) {
+  if (/^\/(media|icons|img)\//.test(url.pathname) || /\.(png|jpe?g|webp|gif|svg|woff2?)$/i.test(url.pathname)) { e.respondWith(savedFirst(req, DATA)); return; }
+  if (url.search.includes('v=')) {
     e.respondWith(savedFirst(req));
     return;
   }
