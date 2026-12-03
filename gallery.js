@@ -17,6 +17,12 @@
   function dt(d) { if (!d) return ""; var p = d.split("-"); return +p[2] + " " + MON[+p[1] - 1] + " " + p[0]; }
   function mk(d) { var x = new Date(d), q = Math.floor(x.getMonth() / 3) * 3; return (ML ? MON[q] + " - " + MON[q + 2] : (MON[q] + " - " + MON[q + 2]).toUpperCase()) + " " + x.getFullYear(); }
   function photos(it) { return (it.gallery_photos || []).slice().sort(function (a, b) { return a.tg_message_id - b.tg_message_id; }).map(function (p) { return p.url; }); }
+  /* YouTube makes the HD cover only after HD processing; until then maxres/oar give a grey 120px placeholder → step down */
+  function ytFix(e) { var im = e.target; if (!im || im.tagName !== "IMG" || im.src.indexOf("i.ytimg.com/vi/") < 0) return;
+    if (e.type === "load" && im.naturalWidth > 120) return;
+    var n = { "oardefault": "maxresdefault", "maxresdefault": "sddefault", "sddefault": "hqdefault" }, m = im.src.match(/\/(oardefault|maxresdefault|sddefault)\.jpg/);
+    if (m) { im.src = im.src.replace(m[1], n[m[1]]); var bg = im.parentNode && im.parentNode.querySelector(".b"); if (bg) bg.style.backgroundImage = "url('" + im.src + "')"; } }
+  document.addEventListener("load", ytFix, true); document.addEventListener("error", ytFix, true);
   function thumb(it) { return "https://i.ytimg.com/vi/" + it.yt_id + (it.vertical ? "/oardefault.jpg" : "/maxresdefault.jpg"); }
   function ready(it) { return it.kind === "video" ? !!it.yt_id : photos(it).length > 0; }
 
