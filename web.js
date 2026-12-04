@@ -91,4 +91,8 @@
       fix();
     })();
   });
+  /* ZEST Gallery (Telegram #gallery) on the website too: shown right after the Instagram section */
+  if (!CI) { var gx = document.createElement("style"); gx.textContent = "html.zweb #zgz.on{display:block!important}html.zweb #zgh{display:none!important}@media(min-width:760px){html.zweb #zgz{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}html.zweb #zgz .zg-ac,html.zweb #zgz .zg-vc{flex:0 0 300px!important}}@media(min-width:900px){html.zweb #zgal{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding-left:max(24px,calc((100vw - 1180px)/2))!important;padding-right:max(24px,calc((100vw - 1180px)/2))!important}html.zweb #zgal :is(.zg-hero,.zg-hd){max-height:340px!important;height:340px!important;border-radius:0 0 30px 30px!important}html.zweb #zgal :is(.zg-hero,.zg-hd) img{object-fit:cover;height:100%!important}}"; document.head.appendChild(gx);
+    var gl = function () { if (window.ZestGallery || document.querySelector('script[src^="/gallery.js"]')) return; var gs = document.createElement("script"); gs.src = "/gallery.js?v=11"; document.body.appendChild(gs); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", gl); else gl(); }
 })();
