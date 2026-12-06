@@ -3,7 +3,7 @@
    scripts, images, video covers, fonts: saved copy first
    App code lives in a versioned cache (replaced on each update); posts, gallery and pictures live in a
    separate data cache that survives updates, so everything seen once still shows with the net off. */
-const CACHE = 'zest-app-v273';
+const CACHE = 'zest-app-v274';
 const DATA = 'zest-data-1';
 const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/data.js?v=1', '/infocard.js?v=1', '/i18n.js?v=41', '/gate.js?v=40', '/notify.js?v=42', '/drawer.js?v=76', '/app.js?v=129', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/gallery.js?v=11', '/popup.js?v=9', '/media/logowhite-450.webp', '/media/logo-43befde6bc-v2.webp', '/icons/icon-192.png', '/icons/icon-512.png',
   '/img/hero/gallery.svg', '/img/hero/info.svg?v=2', '/img/hero/me.svg?v=2', '/img/hero/prime.svg?v=2', '/img/hero/zest.svg?v=1', '/img/hero/students.svg', '/img/hero/library.svg', '/img/hero/money.svg', '/img/hero/revision.svg'];
@@ -104,7 +104,7 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Zest App', {
     body: d.body || 'New update from ZEST',
-    icon: '/icons/icon-192.png',
+    badge: '/icons/badge-96.png', /* ZEST doves shape for the small icon on the left (Android shows it as a silhouette) */
     tag: d.tag || 'zest',
     renotify: true,
     data: { url: d.url || '/centreinfo/' }
