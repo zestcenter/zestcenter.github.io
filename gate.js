@@ -84,7 +84,17 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       }, 1500);
       return;
     }
-    if (Notification.permission === "granted") { subscribe().catch(function () {}); return; }
+    if (Notification.permission === "granted") {
+      set("zestNotifOk", "1");
+      /* already subscribed → just refresh it. Not subscribed yet → try at most once a week, because in the
+         Play Store app a new subscription can bring up the phone's Allow pop-up again */
+      navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
+        var t = +get("zestSubTry") || 0;
+        if (sub || Date.now() - t > 7 * 864e5) { if (!sub) set("zestSubTry", String(Date.now())); subscribe().catch(function () {}); }
+      }).catch(function () {});
+      return;
+    }
+    if (get("zestNotifOk")) return; /* already allowed once on this phone: never ask again (the Play Store app can forget the answer) */
     var no = +get("zestNotifNo") || 0, cnt = +get("zestNotifCnt") || 0;
     /* "Not now" or closing the phone's pop-up → ask again only after 7 days, and at most 2 times in all
        (after that, notifications can still be turned on from the Me page) */
@@ -100,11 +110,12 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     box.innerHTML = '<div class="zn-top"><img src="/icons/icon-192.png" alt=""><div><b>Turn on notifications?</b><span>പുതിയ പരിപാടികൾ, അറിയിപ്പുകൾ, ജോലി ഒഴിവുകൾ – ഉടൻ അറിയാം.</span></div></div>' +
       '<div class="zn-row"><button type="button" class="zn-no">NOT NOW</button><button type="button" class="zn-on">TURN ON</button></div>';
     var show = function () { if (!document.getElementById("zgate")) document.body.appendChild(box); };
-    setTimeout(show, 1500);
+    /* if this phone already has a notification subscription, it was allowed before: do not ask */
+    setTimeout(function () { navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) { if (sub) { set("zestNotifOk", "1"); return; } show(); }).catch(show); }, 1500);
     box.querySelector(".zn-no").addEventListener("click", function () { later(); box.remove(); });
     box.querySelector(".zn-on").addEventListener("click", function () {
       box.remove();
-      Notification.requestPermission().then(function (p) { if (p === "granted") subscribe().catch(function () {}); else later(); });
+      Notification.requestPermission().then(function (p) { if (p === "granted") { set("zestNotifOk", "1"); subscribe().catch(function () {}); } else later(); });
     });
   }
   if (get("zestAuth")) { document.documentElement.classList.remove("zg-lock"); if (document.body) notif(); else document.addEventListener("DOMContentLoaded", notif); return; }
