@@ -11,17 +11,18 @@
 
   var css =
     "@font-face{font-family:'ZestAiP';font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}" +
+    "@font-face{font-family:'ZestAiN';font-weight:800;font-display:swap;src:url(/fonts/nunito-800.woff2) format('woff2')}@font-face{font-family:'ZestAiQ';font-weight:700;font-display:swap;src:url(/fonts/quicksand-700.woff2) format('woff2')}" +
     '#zaiB{position:fixed!important;right:12px!important;bottom:calc(102px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;width:48px!important;height:48px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:none!important;box-shadow:none!important;display:block!important;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '#zaiB svg.m{display:block;overflow:visible;width:48px;height:48px;filter:drop-shadow(0 4px 8px rgba(91,108,232,.3));animation:zaiBob 3s ease-in-out infinite}@keyframes zaiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
+    '#zaiB img.m{display:block;width:48px;height:48px;border-radius:50%;box-shadow:0 4px 10px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}#zaiB .ab{position:absolute;right:-9px;top:-7px;font:700 9px/1 ZestAiQ,Inter,sans-serif;color:#fff;padding:3px 6px;border-radius:999px;border:1.5px solid #fff;background:linear-gradient(135deg,#1A7FC1,#7B5CE6);box-shadow:0 2px 6px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}@keyframes zaiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
     '@keyframes zaiTw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.65);opacity:.6}}' +
     '#zaiB:active{transform:scale(.94)}html.zai-open #zaiB,html.zai-open .znav{display:none!important}html.zai-open body{overflow:hidden}' +
     '#zaiS{position:fixed;inset:0;z-index:2147483000;background:rgba(8,30,50,.45);display:none;align-items:flex-end;justify-content:center}html.zai-open #zaiS{display:flex}' +
     '#zaiP{width:100%;max-width:520px;height:calc(100% - 40px);background:linear-gradient(180deg,#F3F0FF 0%,#EAF4FD 55%,#F5F9FD 100%);border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:zaiUp .28s ease;font-family:Inter,"Noto Sans Malayalam",sans-serif}' +
     '@keyframes zaiUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}' +
     '#zaiP .zh{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}' +
-    '#zaiP .zh .t{flex:1;font-family:ZestAiP,Inter,sans-serif;font-weight:600;font-size:21px;background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '#zaiP .zh .t{flex:1;font:800 23px ZestAiN,Inter,sans-serif;color:#22306B;letter-spacing:.3px}#zaiP .zh .t .g{background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}#zaiP .zh .t sup{font-size:11px;color:#F5B83D;margin-left:2px;vertical-align:12px}' +
     '#zaiP .zh button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#5B6CE8;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(91,108,232,.15);display:flex;align-items:center;justify-content:center;padding:0}#zaiP .zh .zclr{display:none}html.zai-has #zaiP .zh .zclr{display:flex}' +
-    '.zmas{flex:none;width:56px;height:56px}.zmas.sx{width:40px;height:40px}.zmas svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(91,108,232,.25))}' +
+    '.zmas{flex:none;width:56px;height:56px}.zmas.sx{width:40px;height:40px}.zmas img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 3px 8px rgba(91,108,232,.3)}' +
     '#zaiM .hi{display:flex;gap:10px;align-items:flex-end;margin:16px 0 6px;align-self:stretch}' +
     '#zaiM .hi .zbb{flex:1;background:#fff;border-radius:20px 20px 20px 6px;padding:15px 16px 10px;box-shadow:0 3px 14px rgba(91,108,232,.12)}' +
     '#zaiM .hi h4{margin:0;font:700 17px Inter,"Noto Sans Malayalam",sans-serif;color:#2B2F6B}#zaiM .hi h4 b{font-family:ZestAiP,Inter,sans-serif;font-weight:600;background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}' +
@@ -40,9 +41,8 @@
     '#zaiF input{flex:1;min-width:0;border:0;background:#fff;border-radius:999px;padding:13px 16px;font:15px Inter,"Noto Sans Malayalam",sans-serif;color:#16324a;outline:none;box-shadow:0 3px 12px rgba(91,108,232,.12)}' +
     '#zaiF button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:linear-gradient(135deg,#1A7FC1,#8A5CE6);box-shadow:0 4px 12px rgba(91,108,232,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}#zaiF button:disabled{opacity:.5}';
 
-  var DOVE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="§g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FB3F2"/><stop offset=".6" stop-color="#5B6CE8"/><stop offset="1" stop-color="#7B52D8"/></linearGradient><radialGradient id="§be" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E9FB"/></radialGradient><radialGradient id="§wb" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#EEF3FF"/><stop offset="1" stop-color="#C7D4F7"/></radialGradient><linearGradient id="§hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="100" cy="112" r="92" fill="#E3EDFF"/><ellipse cx="100" cy="188" rx="50" ry="7" fill="#5B6CE8" opacity=".2"/><path d="M64 172q-14 10-6 16 12-2 16-12zM136 172q14 10 6 16-12-2-16-12z" fill="url(#§g)"/><path d="M100 44c44 0 66 34 66 76 0 40-28 64-66 64s-66-24-66-64c0-42 22-76 66-76z" fill="url(#§wb)"/><path d="M96 46q-6-16 6-22-2 10 8 14q-6 2-14 8z" fill="url(#§g)"/><ellipse cx="100" cy="152" rx="30" ry="26" fill="#FFFFFF" opacity=".9"/><path d="M36 116c-14 8-18 30-6 42 10-4 16-20 14-36z" fill="url(#§g)"/><path d="M164 116c14 8 18 30 6 42-10-4-16-20-14-36z" fill="url(#§g)"/><ellipse cx="78" cy="106" rx="11" ry="12.32" fill="#1C1E3A"/><circle cx="81.85" cy="101.05" r="4.62" fill="#fff"/><circle cx="74.15" cy="110.4" r="1.98" fill="#fff"/><ellipse cx="122" cy="106" rx="11" ry="12.32" fill="#1C1E3A"/><circle cx="125.85" cy="101.05" r="4.62" fill="#fff"/><circle cx="118.15" cy="110.4" r="1.98" fill="#fff"/><ellipse cx="62" cy="128" rx="9" ry="5.5" fill="#FF9DB5" opacity=".75"/><ellipse cx="138" cy="128" rx="9" ry="5.5" fill="#FF9DB5" opacity=".75"/><path d="M92 120q8-6 16 0-8 10-16 0z" fill="#FFB547"/><path d="M95 120q5 3 10 0" stroke="#E8952A" stroke-width="1.5" fill="none"/><g transform="translate(28 70) scale(.55)"><path d="M0-12C1.3-3 3-1.3 12 0 3 1.3 1.3 3 0 12-1.3 3-3 1.3-12 0-3-1.3-1.3-3 0-12z" fill="#FFC94D"/></g></svg>';
-  function dv(p, bub) { var x = DOVE; if (bub) x = x.replace('</svg>', '<g transform="translate(124 -2) scale(1.21)"><rect width="56" height="36" rx="14" fill="url(#§g)" stroke="#fff" stroke-width="3"/><path d="M16 34l-8 12 18-10z" fill="#5B6CE8"/><text x="28" y="26" font-family="ZestAiP,Poppins,Arial" font-weight="600" font-size="22" fill="#fff" text-anchor="middle">Ai</text></g></svg>'); return x.split('§').join(p); }
-  var ICON = dv('zdb', 1).replace('<svg ', '<svg class="m" aria-hidden="true" ');
+  var BIRD = '/icons/zest-ai-bird.webp?v=1';
+  var ICON = '<img class="m" src="' + BIRD + '" alt="" draggable="false"><span class="ab">Ai</span>';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var SEC = {
@@ -70,15 +70,14 @@
     return h + '<small class="zn">' + "This is an AI, it may sometimes make mistakes." + "</small>";
   }
   var STAR = '<svg viewBox="0 0 32 32"><path d="M16 2c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" fill="#FFC85C"/></svg>';
-  var MN = 0;
-  function mas(sm) { MN++; return '<div class="zmas' + (sm ? " " + sm : "") + '">' + dv('zm' + MN) + "</div>"; }
+  function mas(sm) { return '<div class="zmas' + (sm ? " " + sm : "") + '"><img src="' + BIRD + '" alt=""></div>'; }
   var root, M, I, S;
   function build() {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var b = document.createElement("button"); b.id = "zaiB"; b.setAttribute("data-noi18n", ""); b.type = "button"; b.setAttribute("aria-label", "ZEST Ai"); b.innerHTML = ICON;
     b.addEventListener("click", open); document.body.appendChild(b);
     root = document.createElement("div"); root.id = "zaiS"; root.setAttribute("data-noi18n", ""); root.setAttribute("role", "dialog"); root.setAttribute("aria-label", "ZEST Ai");
-    root.innerHTML = '<div id="zaiP"><div class="zh">' + mas("sx") + '<div class="t">ZEST Ai</div><button type="button" class="zclr" aria-label="Clear chat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" class="zx" aria-label="Close">×</button></div>' +
+    root.innerHTML = '<div id="zaiP"><div class="zh">' + mas("sx") + '<div class="t">ZEST <span class="g">Ai</span><sup>✦</sup></div><button type="button" class="zclr" aria-label="Clear chat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" class="zx" aria-label="Close">×</button></div>' +
       '<div id="zaiM"></div><form id="zaiF"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="#fff"/></svg></button></form></div>';
     document.body.appendChild(root);
     M = root.querySelector("#zaiM"); I = root.querySelector("input"); S = root.querySelector("#zaiF button");
