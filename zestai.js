@@ -41,22 +41,40 @@
     '#zaiM .u{align-self:flex-end;background:linear-gradient(135deg,#5B6CE8,#8A5CE6);color:#fff;padding:10px 14px;border-radius:18px 18px 6px 18px;font-size:14.5px;max-width:80%;word-wrap:break-word}' +
     '#zaiM .b{align-self:flex-start;background:#fff;color:#16324a;padding:11px 14px;border-radius:18px 18px 18px 6px;font-size:14.3px;line-height:1.6;max-width:86%;box-shadow:0 2px 10px rgba(91,108,232,.1);word-wrap:break-word}' +
     '#zaiM .b a.zl{display:inline-block;margin:2px 0 2px 4px;color:#5B6CE8;font-weight:800;text-decoration:none;background:#EDEBFD;padding:2px 9px;border-radius:999px;font-size:12px;white-space:nowrap;vertical-align:1px}' +
+    '#zaiM .b a.zsec{display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;border-radius:12px;background:linear-gradient(135deg,#EAF2FD,#EEE9FE);color:#3B3F8F;font-weight:700;font-size:13px;text-decoration:none;width:fit-content}' +
+    '#zaiM .b small.zn{display:block;margin-top:6px;font-size:10px;line-height:1.3;color:#A0A8BF}' +
     '#zaiM .dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9C8CF0;animation:zaiD 1s infinite}#zaiM .dots span:nth-child(2){animation-delay:.15s}#zaiM .dots span:nth-child(3){animation-delay:.3s}' +
     '@keyframes zaiD{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}' +
-    '#zaiF{display:flex;gap:8px;padding:10px 14px calc(16px + env(safe-area-inset-bottom,0px));align-items:center}' +
+    '#zaiF{display:flex;gap:8px;padding:6px 14px calc(16px + env(safe-area-inset-bottom,0px));align-items:center}' +
     '#zaiF input{flex:1;min-width:0;border:0;background:#fff;border-radius:999px;padding:13px 16px;font:15px Inter,"Noto Sans Malayalam",sans-serif;color:#16324a;outline:none;box-shadow:0 3px 12px rgba(91,108,232,.12)}' +
     '#zaiF button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:linear-gradient(135deg,#1A7FC1,#8A5CE6);box-shadow:0 4px 12px rgba(91,108,232,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}#zaiF button:disabled{opacity:.5}';
 
   var ICON = '<span class="bub"><i></i><i></i><i></i></span><span class="st"><svg viewBox="0 0 32 32"><path d="M16 2c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" fill="#FFD47E"/></svg></span><span class="tg"><b>ZEST Ai</b></span>';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var SEC = {
+    about: ["ℹ️", "ZEST-നെ കുറിച്ച്", "About ZEST", "#zgo-zest-about"], projects: ["📚", "ZEST പ്രോജക്ടുകൾ", "ZEST projects", "#zgo-zest-zproj"],
+    clubs: ["👥", "ZEST ക്ലബ്ബുകൾ", "ZEST clubs", "#zgo-home-clubs"], prime: ["⭐", "പ്രൈം സേവനങ്ങൾ", "PRIME services", "#zgo-home-zprime2"],
+    programs: ["📅", "ZEST പ്രോഗ്രാമുകൾ", "ZEST programmes", "ci-program"], info: ["📢", "പ്രധാന അറിയിപ്പുകൾ", "Info Centre", "ci-info"],
+    jobs: ["💼", "ജോലി ഒഴിവുകൾ", "Job updates", "ci-job"], blood: ["🩸", "ബ്ലഡ് ബാങ്ക്", "Blood Bank", "#med-blood"],
+    medical: ["🦽", "മെഡിക്കൽ ഉപകരണങ്ങൾ", "Medical equipment", "#med-eq"], library: ["📖", "ZEST ലൈബ്രറി", "ZEST Library", "#zlib"]
+  };
+  function go(k) {
+    var x = SEC[k]; if (!x) return; close();
+    setTimeout(function () {
+      var a = document.querySelector('.zdw a[href$="' + x[3] + '"], a.zdw-tl[href$="' + x[3] + '"], a.zdw-mn[href$="' + x[3] + '"]');
+      if (a) a.click(); else location.hash = x[3].replace(/^#/, "");
+    }, 120);
+  }
   function fmt(t) {
-    var ids = [];
+    var ids = [], sec = "";
+    t = String(t).replace(/\[{1,2}\s*sec[:\s]+([a-z]+)\s*\]{1,2}/gi, function (_, k) { k = k.toLowerCase(); if (!sec && SEC[k]) sec = k; return ""; }).trim();
     t = String(t).replace(/\[{1,2}\s*post[:\s]+([0-9a-f-]{36})\s*\]{1,2}/gi, function (_, id) { if (ids.length >= 3) return ""; ids.push(id); return "\u0003" + (ids.length - 1) + "\u0004"; });
     var h = esc(t.replace(/\*\*(.+?)\*\*/g, "\u0001$1\u0002").replace(/^\s*[\*\-]\s+/gm, "• ")).replace(/\u0001/g, "<b>").replace(/\u0002/g, "</b>").replace(/\n/g, "<br>");
     h = h.replace(/(\+91[\s\d]{10,14}\d)/g, function (n) { return '<a href="https://wa.me/' + n.replace(/\D/g, "") + '" target="_blank" rel="noopener" style="color:#1A7FC1;font-weight:700">' + n + "</a>"; });
     h = h.replace(/\s*\u0003(\d)\u0004/g, function (_, k) { return ' <a class="zl" href="/centreinfo/#p-' + encodeURIComponent(ids[+k]) + '">' + T("കാണുക →", "View →") + "</a>"; });
-    return h;
+    if (sec && SEC[sec]) h += '<a class="zsec" href="#" data-sec="' + sec + '">' + SEC[sec][0] + " " + T(SEC[sec][1], SEC[sec][2]) + " →</a>";
+    return h + '<small class="zn">' + "This is an AI, it may sometimes make mistakes." + "</small>";
   }
   var STAR = '<svg viewBox="0 0 32 32"><path d="M16 2c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" fill="#FFC85C"/></svg>';
   function mas(sm) { return '<div class="zmas' + (sm ? " " + sm : "") + '"><div class="bd"></div><div class="fc"><div class="ey"><i></i><i></i></div><div class="sm"></div></div>' + (sm === "sx" ? "" : '<span class="ck" style="left:' + (sm ? 13 : 24) + 'px"></span><span class="ck" style="right:' + (sm ? 13 : 24) + 'px"></span>' + STAR) + "</div>"; }
@@ -74,7 +92,7 @@
     root.querySelector(".zh .zclr").addEventListener("click", function () { if (busy || !H.length) return; H = []; save(); render(); });
     root.addEventListener("click", function (e) { if (e.target === root) close(); });
     root.querySelector("#zaiF").addEventListener("submit", function (e) { e.preventDefault(); ask(I.value); });
-    M.addEventListener("click", function (e) { var l = e.target.closest("a.zl"); if (l) close(); });
+    M.addEventListener("click", function (e) { var l = e.target.closest("a.zl"); if (l) close(); var g = e.target.closest("a.zsec"); if (g) { e.preventDefault(); go(g.getAttribute("data-sec")); } });
     addEventListener("popstate", function () { if (document.documentElement.classList.contains("zai-open")) close(true); });
   }
   function render() {
@@ -106,7 +124,7 @@
     M.scrollTop = M.scrollHeight;
     var dots = M.querySelector(".dots:last-child");
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-    fetch(URL_, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q: q, h: prev, lang: ml() ? "ml" : "en" }), signal: ctl ? ctl.signal : undefined })
+    fetch(URL_, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q: q, h: prev, lang: ml() ? "ml" : "en", v: 2 }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && j.a ? j.a : null; })
       .catch(function () { return null; })
