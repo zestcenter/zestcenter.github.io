@@ -11,9 +11,9 @@
 
   var css =
     "@font-face{font-family:'ZestAiP';font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}" +
-    "@font-face{font-family:'ZestAiN';font-weight:800;font-display:swap;src:url(/fonts/nunito-800.woff2) format('woff2')}@font-face{font-family:'ZestAiQ';font-weight:700;font-display:swap;src:url(/fonts/quicksand-700.woff2) format('woff2')}" +
+    "@font-face{font-family:'ZestAiN';font-weight:800;font-display:swap;src:url(/fonts/nunito-800.woff2) format('woff2')}@font-face{font-family:'ZestAiF';font-weight:500;font-display:swap;src:url(/fonts/ai-fredoka.woff2) format('woff2')}@font-face{font-family:'ZestAiQ';font-weight:700;font-display:swap;src:url(/fonts/quicksand-700.woff2) format('woff2')}" +
     '#zaiB{position:fixed!important;right:12px!important;bottom:calc(102px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;width:42px!important;height:42px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:none!important;box-shadow:none!important;display:block!important;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '#zaiB img.m{display:block;width:42px;height:42px;border-radius:50%;box-shadow:0 4px 10px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}#zaiB .ab{position:absolute;right:-7px;top:-6px;font:700 7.5px/1 ZestAiQ,Inter,sans-serif;color:#fff;padding:2px 4.5px;border-radius:999px;border:1.2px solid #fff;background:linear-gradient(135deg,#1A7FC1,#7B5CE6);box-shadow:0 2px 6px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}@keyframes zaiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
+    '#zaiB img.m{display:block;width:42px;height:42px;border-radius:50%;box-shadow:0 4px 10px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}#zaiB .ab{position:absolute;right:-4px;top:-4px;font:500 6.4px/1 ZestAiF,Inter,sans-serif;color:#fff;padding:2px 3.5px 1.8px;border-radius:999px;border:1px solid #fff;background:linear-gradient(135deg,#1A7FC1,#7B5CE6);box-shadow:0 2px 6px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}#zaiB .ab .ai{position:relative;display:inline-block}#zaiB .ab svg{position:absolute;left:50%;top:-2.4px;width:4.5px;height:4.5px;transform:translateX(-50%)}@keyframes zaiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
     '@keyframes zaiTw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.65);opacity:.6}}' +
     '#zaiB:active{transform:scale(.94)}html.zai-open #zaiB,html.zai-open .znav{display:none!important}html.zai-open body{overflow:hidden}' +
     '#zaiS{position:fixed;inset:0;z-index:2147483000;background:rgba(8,30,50,.45);display:none;align-items:flex-end;justify-content:center}html.zai-open #zaiS{display:flex}' +
@@ -42,7 +42,7 @@
     '#zaiF button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:linear-gradient(135deg,#1A7FC1,#8A5CE6);box-shadow:0 4px 12px rgba(91,108,232,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}#zaiF button:disabled{opacity:.5}';
 
   var BIRD = '/icons/zest-ai-bird.webp?v=1';
-  var ICON = '<img class="m" src="' + BIRD + '" alt="" draggable="false"><span class="ab">Ai</span>';
+  var ICON = '<img class="m" src="' + BIRD + '" alt="" draggable="false"><span class="ab">A<span class="ai">\u0131<svg viewBox="0 0 32 32"><path d="M16 1c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z" fill="#FFD36E"/></svg></span></span>';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var SEC = {
