@@ -329,7 +329,7 @@
       var v = vals(cd); if (!v.title) { cd.querySelector(".t").focus(); toast("തലക്കെട്ട് വേണം"); return; }
       confirmRow("✅ ഉറപ്പാണ്, പോസ്റ്റ് ചെയ്യുക", "y", function () {
         v.action = "approve"; v.id = cd.dataset.id;
-        call(v).then(function (j) { if (j.ok) { cd.outerHTML = '<div class="cd"><div class="done">✅<span>' + esc(v.title) + '<small>Info-യിൽ പോസ്റ്റ് ചെയ്തു · ' + (j.sent || 0) + ' പേർക്ക് നോട്ടിഫിക്കേഷൻ പോയി</small></span></div></div>'; toast("പോസ്റ്റ് ചെയ്തു ✅"); } else { toast("പോസ്റ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല"); gov("pending"); } }).catch(function () { toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); });
+        call(v).then(function (j) { if (j.ok) { cd.outerHTML = '<div class="cd"><div class="done">✅<span>' + esc(v.title) + '<small>Info-യിൽ പോസ്റ്റ് ചെയ്തു · എല്ലാവർക്കും നോട്ടിഫിക്കേഷൻ അയച്ചു</small></span></div></div>'; toast("പോസ്റ്റ് ചെയ്തു ✅"); } else { toast("പോസ്റ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല"); gov("pending"); } }).catch(function () { toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); });
       });
     };
     n.onclick = function () {
