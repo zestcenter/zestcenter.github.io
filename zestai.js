@@ -19,22 +19,33 @@
     '@keyframes zaiTw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.65);opacity:.6}}' +
     '#zaiB:active{transform:scale(.94)}html.zai-open #zaiB,html.zai-open .znav{display:none!important}html.zai-open body{overflow:hidden}' +
     '#zaiS{position:fixed;inset:0;z-index:2147483000;background:rgba(8,30,50,.45);display:none;align-items:flex-end;justify-content:center}html.zai-open #zaiS{display:flex}' +
-    '#zaiP{width:100%;max-width:520px;height:calc(100% - 40px);background:#f4f8fc;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:zaiUp .28s ease;font-family:Inter,"Noto Sans Malayalam",sans-serif}' +
+    '#zaiP{width:100%;max-width:520px;height:calc(100% - 40px);background:linear-gradient(180deg,#F3F0FF 0%,#EAF4FD 55%,#F5F9FD 100%);border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:zaiUp .28s ease;font-family:Inter,"Noto Sans Malayalam",sans-serif}' +
     '@keyframes zaiUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}' +
-    '#zaiP .zh{background:linear-gradient(135deg,#0E5A8F,#1A7FC1);color:#fff;padding:14px 14px 12px;display:flex;align-items:center;gap:10px}' +
-    '#zaiP .zh img{width:40px;height:40px;border-radius:12px;background:#fff;padding:3px}#zaiP .zh .t{flex:1;min-width:0}#zaiP .zh b{display:block;font-size:17px;font-weight:800}' +
-    '#zaiP .zh span{font-size:11.5px;opacity:.88}#zaiP .zh button{background:rgba(255,255,255,.18);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}' +
-    '#zaiM{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}' +
-    '#zaiM .u{align-self:flex-end;background:#1A7FC1;color:#fff;padding:9px 13px;border-radius:16px 16px 4px 16px;font-size:14.5px;max-width:80%;word-wrap:break-word}' +
-    '#zaiM .b{align-self:flex-start;background:#fff;color:#16324a;padding:10px 13px;border-radius:16px 16px 16px 4px;font-size:14.2px;line-height:1.6;max-width:88%;box-shadow:0 2px 8px rgba(11,61,102,.08);word-wrap:break-word}' +
-    '#zaiM .b a.zl{display:inline-block;margin:2px 0 2px 4px;color:#0E5A8F;font-weight:800;text-decoration:none;background:#E3F0FA;padding:2px 9px;border-radius:999px;font-size:12px;white-space:nowrap;vertical-align:1px}' +
-    '#zaiM .dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#7FB2D8;animation:zaiD 1s infinite}#zaiM .dots span:nth-child(2){animation-delay:.15s}#zaiM .dots span:nth-child(3){animation-delay:.3s}' +
+    '#zaiP .zh{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}' +
+    '#zaiP .zh .t{flex:1;font-family:ZestAiP,Inter,sans-serif;font-weight:600;font-size:21px;background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '#zaiP .zh button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#5B6CE8;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(91,108,232,.15)}' +
+    '.zmas{position:relative;width:96px;height:80px;flex:none}.zmas .bd{position:absolute;inset:0;border-radius:30px 30px 30px 10px;background:linear-gradient(135deg,#1A7FC1,#5B6CE8 60%,#8A5CE6);box-shadow:0 10px 26px rgba(91,108,232,.35)}' +
+    '.zmas .fc{position:absolute;left:15%;right:15%;top:17%;bottom:17%;border-radius:25% 25% 25% 10%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column}' +
+    '.zmas .ey{display:flex;gap:14px;margin-top:4px}.zmas .ey i{width:9px;height:12px;border-radius:6px;background:#3B3F8F;display:block;animation:zaiBl 4s infinite}' +
+    '.zmas .sm{width:16px;height:8px;border:3px solid #3B3F8F;border-top:0;border-radius:0 0 12px 12px;margin-top:5px}.zmas .ck{position:absolute;width:8px;height:5px;border-radius:50%;background:#FFB3C7;top:45%}' +
+    '.zmas svg{position:absolute;right:-8px;top:-10px;width:22px;animation:zaiTw 2.4s ease-in-out infinite}@keyframes zaiBl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}' +
+    '.zmas.sx{width:38px;height:32px}.zmas.sx .bd{border-radius:13px 13px 13px 5px;box-shadow:0 4px 10px rgba(91,108,232,.3)}.zmas.sx .ey{gap:6px;margin-top:2px}.zmas.sx .ey i{width:4px;height:5px}.zmas.sx .sm{width:7px;height:3px;border-width:1.5px;margin-top:2px}' +
+    '.zmas.md{width:52px;height:44px}.zmas.md .bd{border-radius:17px 17px 17px 6px;box-shadow:0 6px 14px rgba(91,108,232,.3)}.zmas.md .ey{gap:8px;margin-top:2px}.zmas.md .ey i{width:5px;height:7px}.zmas.md .sm{width:9px;height:4.5px;border-width:2px;margin-top:3px}.zmas.md .ck{width:5px;height:3px;top:46%}.zmas.md svg{width:14px;right:-5px;top:-7px}' +
+    '#zaiM .hi{display:flex;gap:10px;align-items:flex-end;margin:16px 0 6px;align-self:stretch}' +
+    '#zaiM .hi .zbb{flex:1;background:#fff;border-radius:20px 20px 20px 6px;padding:15px 16px 10px;box-shadow:0 3px 14px rgba(91,108,232,.12)}' +
+    '#zaiM .hi h4{margin:0;font:700 17px Inter,"Noto Sans Malayalam",sans-serif;color:#2B2F6B}#zaiM .hi h4 b{font-family:ZestAiP,Inter,sans-serif;font-weight:600;background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '#zaiM .hi p{margin:5px 0 8px;font-size:13.5px;color:#6A7A99}#zaiM .hi ul{list-style:none;margin:0;padding:0}' +
+    '#zaiM .hi li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed #E6E3FA;font:600 14px Inter,"Noto Sans Malayalam",sans-serif;color:#3B3F8F}' +
+    '#zaiM .hi li i{font-style:normal;width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(135deg,#EAF2FD,#EEE9FE);display:flex;align-items:center;justify-content:center;font-size:15px}' +
+    '#zaiM{flex:1;overflow-y:auto;padding:8px 14px 16px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}' +
+    '#zaiM .u{align-self:flex-end;background:linear-gradient(135deg,#5B6CE8,#8A5CE6);color:#fff;padding:10px 14px;border-radius:18px 18px 6px 18px;font-size:14.5px;max-width:80%;word-wrap:break-word}' +
+    '#zaiM .b{align-self:flex-start;background:#fff;color:#16324a;padding:11px 14px;border-radius:18px 18px 18px 6px;font-size:14.3px;line-height:1.6;max-width:86%;box-shadow:0 2px 10px rgba(91,108,232,.1);word-wrap:break-word}' +
+    '#zaiM .b a.zl{display:inline-block;margin:2px 0 2px 4px;color:#5B6CE8;font-weight:800;text-decoration:none;background:#EDEBFD;padding:2px 9px;border-radius:999px;font-size:12px;white-space:nowrap;vertical-align:1px}' +
+    '#zaiM .dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9C8CF0;animation:zaiD 1s infinite}#zaiM .dots span:nth-child(2){animation-delay:.15s}#zaiM .dots span:nth-child(3){animation-delay:.3s}' +
     '@keyframes zaiD{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}' +
-    '#zaiC{display:flex;flex-wrap:wrap;gap:6px}#zaiC button{background:#fff;border:1.5px solid #BFDCF1;color:#0E5A8F;font:700 13px Inter,"Noto Sans Malayalam",sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}' +
-    '#zaiP .zn{font-size:11px;color:#7a93a8;text-align:center;padding:4px 10px 0}' +
-    '#zaiF{display:flex;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e3ecf4;align-items:center}' +
-    '#zaiF input{flex:1;min-width:0;border:0;background:#f1f6fb;border-radius:999px;padding:12px 15px;font:15px Inter,"Noto Sans Malayalam",sans-serif;color:#16324a;outline:none}' +
-    '#zaiF button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#1A7FC1;display:flex;align-items:center;justify-content:center;cursor:pointer}#zaiF button:disabled{opacity:.5}';
+    '#zaiF{display:flex;gap:8px;padding:10px 14px calc(16px + env(safe-area-inset-bottom,0px));align-items:center}' +
+    '#zaiF input{flex:1;min-width:0;border:0;background:#fff;border-radius:999px;padding:13px 16px;font:15px Inter,"Noto Sans Malayalam",sans-serif;color:#16324a;outline:none;box-shadow:0 3px 12px rgba(91,108,232,.12)}' +
+    '#zaiF button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:linear-gradient(135deg,#1A7FC1,#8A5CE6);box-shadow:0 4px 12px rgba(91,108,232,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}#zaiF button:disabled{opacity:.5}';
 
   var ICON = '<span class="bub"><i></i><i></i><i></i></span><span class="st"><svg viewBox="0 0 32 32"><path d="M16 2c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" fill="#FFD47E"/></svg></span><span class="tg"><b>ZEST Ai</b></span>';
 
@@ -47,32 +58,31 @@
     h = h.replace(/\s*\u0003(\d)\u0004/g, function (_, k) { return ' <a class="zl" href="/centreinfo/#p-' + encodeURIComponent(ids[+k]) + '">' + T("കാണുക →", "View →") + "</a>"; });
     return h;
   }
-  function chips() {
-    return [T("എന്താണ് ZEST?", "What is ZEST?"), T("ZEST-ന്റെ പ്രോജക്ടുകൾ", "ZEST projects"), T("പുതിയ സ്കോളർഷിപ്പുകൾ", "New scholarships"),
-      T("ജോലി ഒഴിവുകൾ", "Job openings"), T("ബ്ലഡ് എങ്ങനെ കിട്ടും?", "How to get blood?"), T("കളിമുറ്റം എപ്പോൾ?", "When is Kalimuttam?")];
-  }
+  var STAR = '<svg viewBox="0 0 32 32"><path d="M16 2c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" fill="#FFC85C"/></svg>';
+  function mas(sm) { return '<div class="zmas' + (sm ? " " + sm : "") + '"><div class="bd"></div><div class="fc"><div class="ey"><i></i><i></i></div><div class="sm"></div></div>' + (sm === "sx" ? "" : '<span class="ck" style="left:' + (sm ? 13 : 24) + 'px"></span><span class="ck" style="right:' + (sm ? 13 : 24) + 'px"></span>' + STAR) + "</div>"; }
   var root, M, I, S;
   function build() {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var b = document.createElement("button"); b.id = "zaiB"; b.setAttribute("data-noi18n", ""); b.type = "button"; b.setAttribute("aria-label", "ZEST Ai"); b.innerHTML = ICON;
     b.addEventListener("click", open); document.body.appendChild(b);
     root = document.createElement("div"); root.id = "zaiS"; root.setAttribute("data-noi18n", ""); root.setAttribute("role", "dialog"); root.setAttribute("aria-label", "ZEST Ai");
-    root.innerHTML = '<div id="zaiP"><div class="zh"><img src="/icons/icon-192.png" alt=""><div class="t"><b>ZEST Ai</b><span></span></div><button type="button" aria-label="Close">×</button></div>' +
-      '<div id="zaiM"></div><p class="zn"></p><form id="zaiF"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="#fff"/></svg></button></form></div>';
+    root.innerHTML = '<div id="zaiP"><div class="zh">' + mas("sx") + '<div class="t">ZEST Ai</div><button type="button" aria-label="Close">×</button></div>' +
+      '<div id="zaiM"></div><form id="zaiF"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="#fff"/></svg></button></form></div>';
     document.body.appendChild(root);
     M = root.querySelector("#zaiM"); I = root.querySelector("input"); S = root.querySelector("#zaiF button");
     root.querySelector(".zh button").addEventListener("click", close);
     root.addEventListener("click", function (e) { if (e.target === root) close(); });
     root.querySelector("#zaiF").addEventListener("submit", function (e) { e.preventDefault(); ask(I.value); });
-    M.addEventListener("click", function (e) { var c = e.target.closest("#zaiC button"); if (c) ask(c.textContent); var l = e.target.closest("a.zl"); if (l) close(); });
+    M.addEventListener("click", function (e) { var l = e.target.closest("a.zl"); if (l) close(); });
     addEventListener("popstate", function () { if (document.documentElement.classList.contains("zai-open")) close(true); });
   }
   function render() {
-    root.querySelector(".zh span").textContent = T("ആപ്പിലെ വിവരങ്ങളിൽ നിന്ന് മാത്രം മറുപടി", "Answers only from the app");
-    root.querySelector(".zn").textContent = T("സ്വകാര്യ വിവരങ്ങൾ (ഫോൺ, വിലാസം) ഇവിടെ ടൈപ്പ് ചെയ്യരുത്", "Please don't type private details (phone, address) here");
     I.placeholder = T("എന്തും ചോദിക്കൂ…", "Ask anything…");
-    var h = '<div class="b">' + T("നമസ്കാരം! 👋 ഞാൻ ZEST Ai. ZEST-നെ കുറിച്ചും ആപ്പിലെ പരിപാടികൾ, അറിയിപ്പുകൾ, ജോലി ഒഴിവുകൾ എന്നിവയെ കുറിച്ചും ചോദിക്കാം.", "Hi! 👋 I'm ZEST Ai. Ask me about ZEST and the programmes, notices and job updates in the app.") + "</div>" +
-      '<div id="zaiC">' + chips().map(function (c) { return '<button type="button">' + esc(c) + "</button>"; }).join("") + "</div>";
+    var L = ml() ? [["🏛️", "ZEST-നെ കുറിച്ച്"], ["📅", "ZEST CENTRE-ലെ പരിപാടികൾ"], ["📢", "ഗവണ്മെന്റ് അറിയിപ്പുകൾ"], ["📝", "അപേക്ഷകൾ"], ["💼", "ജോലി ഒഴിവുകൾ"]]
+      : [["🏛️", "About ZEST"], ["📅", "Programmes at ZEST CENTRE"], ["📢", "Government notices"], ["📝", "Applications"], ["💼", "Job openings"]];
+    var h = '<div class="hi">' + mas("md") + '<div class="zbb"><h4>' + T("ഹായ് 👋 ഞാൻ ", "Hi 👋 I'm ") + "<b>ZEST Ai</b></h4><p>" +
+      T("ഇവയെ കുറിച്ച് എന്നോട് ചോദിക്കാം:", "You can ask me about:") + "</p><ul>" +
+      L.map(function (x) { return "<li><i>" + x[0] + "</i>" + x[1] + "</li>"; }).join("") + "</ul></div></div>";
     H.forEach(function (m) { h += '<div class="' + (m.r === "u" ? "u" : "b") + '">' + (m.r === "u" ? esc(m.t) : fmt(m.t)) + "</div>"; });
     M.innerHTML = h; M.scrollTop = M.scrollHeight;
   }
