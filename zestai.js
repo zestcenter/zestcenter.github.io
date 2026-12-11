@@ -23,7 +23,7 @@
     '@keyframes zaiUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}' +
     '#zaiP .zh{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}' +
     '#zaiP .zh .t{flex:1;font-family:ZestAiP,Inter,sans-serif;font-weight:600;font-size:21px;background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}' +
-    '#zaiP .zh button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#5B6CE8;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(91,108,232,.15)}' +
+    '#zaiP .zh button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#5B6CE8;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(91,108,232,.15);display:flex;align-items:center;justify-content:center;padding:0}#zaiP .zh .zclr{display:none}html.zai-has #zaiP .zh .zclr{display:flex}' +
     '.zmas{position:relative;width:96px;height:80px;flex:none}.zmas .bd{position:absolute;inset:0;border-radius:30px 30px 30px 10px;background:linear-gradient(135deg,#1A7FC1,#5B6CE8 60%,#8A5CE6);box-shadow:0 10px 26px rgba(91,108,232,.35)}' +
     '.zmas .fc{position:absolute;left:15%;right:15%;top:17%;bottom:17%;border-radius:25% 25% 25% 10%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column}' +
     '.zmas .ey{display:flex;gap:14px;margin-top:4px}.zmas .ey i{width:9px;height:12px;border-radius:6px;background:#3B3F8F;display:block;animation:zaiBl 4s infinite}' +
@@ -66,11 +66,12 @@
     var b = document.createElement("button"); b.id = "zaiB"; b.setAttribute("data-noi18n", ""); b.type = "button"; b.setAttribute("aria-label", "ZEST Ai"); b.innerHTML = ICON;
     b.addEventListener("click", open); document.body.appendChild(b);
     root = document.createElement("div"); root.id = "zaiS"; root.setAttribute("data-noi18n", ""); root.setAttribute("role", "dialog"); root.setAttribute("aria-label", "ZEST Ai");
-    root.innerHTML = '<div id="zaiP"><div class="zh">' + mas("sx") + '<div class="t">ZEST Ai</div><button type="button" aria-label="Close">×</button></div>' +
+    root.innerHTML = '<div id="zaiP"><div class="zh">' + mas("sx") + '<div class="t">ZEST Ai</div><button type="button" class="zclr" aria-label="Clear chat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" class="zx" aria-label="Close">×</button></div>' +
       '<div id="zaiM"></div><form id="zaiF"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="#fff"/></svg></button></form></div>';
     document.body.appendChild(root);
     M = root.querySelector("#zaiM"); I = root.querySelector("input"); S = root.querySelector("#zaiF button");
-    root.querySelector(".zh button").addEventListener("click", close);
+    root.querySelector(".zh .zx").addEventListener("click", close);
+    root.querySelector(".zh .zclr").addEventListener("click", function () { if (busy || !H.length) return; H = []; save(); render(); });
     root.addEventListener("click", function (e) { if (e.target === root) close(); });
     root.querySelector("#zaiF").addEventListener("submit", function (e) { e.preventDefault(); ask(I.value); });
     M.addEventListener("click", function (e) { var l = e.target.closest("a.zl"); if (l) close(); });
@@ -85,6 +86,7 @@
       L.map(function (x) { return "<li><i>" + x[0] + "</i>" + x[1] + "</li>"; }).join("") + "</ul></div></div>";
     H.forEach(function (m) { h += '<div class="' + (m.r === "u" ? "u" : "b") + '">' + (m.r === "u" ? esc(m.t) : fmt(m.t)) + "</div>"; });
     M.innerHTML = h; M.scrollTop = M.scrollHeight;
+    document.documentElement.classList.toggle("zai-has", H.length > 0);
   }
   function open() {
     if (!root) build();
@@ -111,7 +113,7 @@
       .then(function (a) {
         clearTimeout(tm); busy = false; S.disabled = false;
         if (!a) a = navigator.onLine ? T("ക്ഷമിക്കണം, ഇപ്പോൾ മറുപടി കിട്ടിയില്ല. അൽപം കഴിഞ്ഞ് വീണ്ടും ചോദിക്കൂ.", "Sorry, no answer right now. Please try again in a moment.") : T("Internet connection ആവശ്യമാണ്.", "Please connect to the internet.");
-        else { H.push({ r: "b", t: a }); save(); }
+        else { H.push({ r: "b", t: a }); save(); document.documentElement.classList.add("zai-has"); }
         if (dots) dots.outerHTML = '<div class="b">' + fmt(a) + "</div>";
         M.scrollTop = M.scrollHeight;
       });
