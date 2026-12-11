@@ -3,9 +3,9 @@
    scripts, images, video covers, fonts: saved copy first
    App code lives in a versioned cache (replaced on each update); posts, gallery and pictures live in a
    separate data cache that survives updates, so everything seen once still shows with the net off. */
-const CACHE = 'zest-app-v287';
+const CACHE = 'zest-app-v288';
 const DATA = 'zest-data-1';
-const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/data.js?v=1', '/infocard.js?v=2', '/zestai.js?v=10', '/i18n.js?v=41', '/gate.js?v=40', '/notify.js?v=42', '/drawer.js?v=77', '/app.js?v=129', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/gallery.js?v=11', '/popup.js?v=9', '/media/logowhite-450.webp', '/media/logo-43befde6bc-v2.webp', '/icons/icon-192.png', '/icons/icon-512.png',
+const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/data.js?v=1', '/infocard.js?v=2', '/zestai.js?v=11', '/i18n.js?v=41', '/gate.js?v=40', '/notify.js?v=42', '/drawer.js?v=77', '/app.js?v=129', '/prime.js?v=41', '/library.js?v=24', '/medical.js?v=22', '/corner.js?v=18', '/gallery.js?v=11', '/popup.js?v=9', '/media/logowhite-450.webp', '/media/logo-43befde6bc-v2.webp', '/icons/icon-192.png', '/icons/icon-512.png',
   '/img/hero/gallery.svg', '/img/hero/info.svg?v=2', '/img/hero/me.svg?v=2', '/img/hero/prime.svg?v=2', '/img/hero/zest.svg?v=1', '/img/hero/students.svg', '/img/hero/library.svg', '/img/hero/money.svg', '/img/hero/revision.svg'];
 const WAIT = 2500;
 const MAX_DATA = 300;
