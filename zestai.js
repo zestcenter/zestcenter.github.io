@@ -12,8 +12,8 @@
   var css =
     "@font-face{font-family:'ZestAiP';font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}" +
     "@font-face{font-family:'ZestAiN';font-weight:800;font-display:swap;src:url(/fonts/nunito-800.woff2) format('woff2')}@font-face{font-family:'ZestAiF';font-weight:500;font-display:swap;src:url(/fonts/ai-fredoka.woff2) format('woff2')}@font-face{font-family:'ZestAiQ';font-weight:700;font-display:swap;src:url(/fonts/quicksand-700.woff2) format('woff2')}" +
-    '#zaiB{position:fixed!important;right:12px!important;bottom:calc(102px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;width:42px!important;height:42px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:none!important;box-shadow:none!important;display:block!important;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '#zaiB img.m{display:block;width:42px;height:42px;border-radius:50%;box-shadow:0 4px 10px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}#zaiB .ab{position:absolute;right:-4px;top:-4px;font:500 6.4px/1 ZestAiF,Inter,sans-serif;color:#fff;padding:2px 3.5px 1.8px;border-radius:999px;border:1px solid #fff;background:linear-gradient(135deg,#1A7FC1,#7B5CE6);box-shadow:0 2px 6px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}#zaiB .ab .ai{position:relative;display:inline-block}#zaiB .ab svg{position:absolute;left:50%;top:-2.4px;width:4.5px;height:4.5px;transform:translateX(-50%)}@keyframes zaiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
+    '#zaiB{position:fixed!important;right:12px!important;bottom:calc(102px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;width:48px!important;height:48px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:none!important;box-shadow:none!important;display:block!important;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#zaiB img.m{display:block;width:48px;height:48px;filter:drop-shadow(0 3px 5px rgba(60,80,160,.3));animation:zaiBob 3s ease-in-out infinite}#zaiB .ab{position:absolute;right:-4px;top:-4px;font:500 6.4px/1 ZestAiF,Inter,sans-serif;color:#fff;padding:2px 3.5px 1.8px;border-radius:999px;border:1px solid #fff;background:linear-gradient(135deg,#1A7FC1,#7B5CE6);box-shadow:0 2px 6px rgba(91,108,232,.35);animation:zaiBob 3s ease-in-out infinite}#zaiB .ab .ai{position:relative;display:inline-block}#zaiB .ab svg{position:absolute;left:50%;top:-2.4px;width:4.5px;height:4.5px;transform:translateX(-50%)}@keyframes zaiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
     '@keyframes zaiTw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.65);opacity:.6}}' +
     '#zaiB:active{transform:scale(.94)}html.zai-open #zaiB,html.zai-open .znav{display:none!important}html.zai-open body{overflow:hidden}' +
     '#zaiS{position:fixed;inset:0;z-index:2147483000;background:rgba(8,30,50,.45);display:none;align-items:flex-end;justify-content:center}html.zai-open #zaiS{display:flex}' +
@@ -22,7 +22,7 @@
     '#zaiP .zh{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}' +
     '#zaiP .zh .t{flex:1;font:800 23px ZestAiN,Inter,sans-serif;color:#22306B;letter-spacing:.3px}#zaiP .zh .t .g{background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}#zaiP .zh .t sup{font-size:11px;color:#F5B83D;margin-left:2px;vertical-align:12px}' +
     '#zaiP .zh button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#5B6CE8;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(91,108,232,.15);display:flex;align-items:center;justify-content:center;padding:0}#zaiP .zh .zclr{display:none}html.zai-has #zaiP .zh .zclr{display:flex}' +
-    '.zmas{flex:none;width:56px;height:56px}.zmas.sx{width:40px;height:40px}.zmas img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 3px 8px rgba(91,108,232,.3)}' +
+    '.zmas{flex:none;width:56px;height:56px}.zmas.sx{width:40px;height:40px}.zmas img{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 5px rgba(60,80,160,.25))}' +
     '#zaiM .hi{display:flex;gap:10px;align-items:flex-end;margin:16px 0 6px;align-self:stretch}' +
     '#zaiM .hi .zbb{flex:1;background:#fff;border-radius:20px 20px 20px 6px;padding:15px 16px 10px;box-shadow:0 3px 14px rgba(91,108,232,.12)}' +
     '#zaiM .hi h4{margin:0;font:700 17px Inter,"Noto Sans Malayalam",sans-serif;color:#2B2F6B}#zaiM .hi h4 b{font-family:ZestAiP,Inter,sans-serif;font-weight:600;background:linear-gradient(90deg,#1A7FC1,#7B5CE6);-webkit-background-clip:text;background-clip:text;color:transparent}' +
@@ -41,8 +41,8 @@
     '#zaiF input{flex:1;min-width:0;border:0;background:#fff;border-radius:999px;padding:13px 16px;font:15px Inter,"Noto Sans Malayalam",sans-serif;color:#16324a;outline:none;box-shadow:0 3px 12px rgba(91,108,232,.12)}' +
     '#zaiF button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:linear-gradient(135deg,#1A7FC1,#8A5CE6);box-shadow:0 4px 12px rgba(91,108,232,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}#zaiF button:disabled{opacity:.5}';
 
-  var BIRD = '/icons/zest-ai-bird.webp?v=1';
-  var ICON = '<img class="m" src="' + BIRD + '" alt="" draggable="false"><span class="ab">A<span class="ai">\u0131<svg viewBox="0 0 32 32"><path d="M16 1c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z" fill="#FFD36E"/></svg></span></span>';
+  var BIRD = '/icons/zest-ai-bird.webp?v=2';
+  var ICON = '<img class="m" src="' + BIRD + '" alt="ZEST Ai" draggable="false">';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var SEC = {
