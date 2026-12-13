@@ -161,8 +161,8 @@
     '.zpG .c .ph{height:40%;background:linear-gradient(135deg,#8a8a8a,#c9c9c9);flex:none}' +
     '.zpG .c0{grid-column:1/3}.zpG .c4{grid-row:2/4}' +
     '.zpG .dim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(20,20,20,.3))}' +
-    '.zpG .cut{position:absolute;left:7%;right:7%;top:11%;bottom:-30%;overflow:hidden;background:#F4F3EE;padding:9px 10px 0;box-shadow:0 12px 26px rgba(0,0,0,.42);clip-path:polygon(0 1.4%,6% 0,14% 1.4%,24% .3%,36% 1.4%,48% 0,60% 1.4%,72% .3%,84% 1.4%,94% 0,100% 1.2%,100% 100%,0 100%)}' +
-    '.zpG .cut:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(0,0,0,.05) .7px,transparent .9px) 0 0/2.5px 2.5px,linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.03));mix-blend-mode:multiply}' +
+    '.zpG .cut{position:absolute;left:7%;right:7%;top:11%;bottom:-30%;overflow:hidden;background:#FCFCFA;padding:9px 10px 0;box-shadow:0 12px 26px rgba(0,0,0,.42);clip-path:polygon(0 1.4%,6% 0,14% 1.4%,24% .3%,36% 1.4%,48% 0,60% 1.4%,72% .3%,84% 1.4%,94% 0,100% 1.2%,100% 100%,0 100%)}' +
+    '.zpG .cut:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(0,0,0,.035) .7px,transparent .9px) 0 0/2.5px 2.5px;mix-blend-mode:multiply}' +
     '.zpG .tp{position:absolute;top:-4px;left:50%;width:56px;height:16px;margin-left:-28px;background:rgba(147,197,253,.75);transform:rotate(-4deg);z-index:1}' +
     S + ' h3{position:relative;margin:0 0 7px;padding:0;font-family:ZAnek,"Noto Sans Malayalam",sans-serif!important;font-weight:800!important;font-stretch:75%!important;font-size:clamp(18px,7.8cqw,34px)!important;line-height:1.06!important;letter-spacing:-.01em;text-align:center;color:#121212;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
     S + ' h3 span{color:#121212;font:inherit!important}' +
