@@ -121,3 +121,53 @@
   var st = document.createElement("style"); st.textContent = css; (document.head || document.documentElement).appendChild(st);
   window.ZestInfoArt = hero;
 })();
+/* Newspaper-cutting look for posts without a poster (Dec 2026): a blurred collage of news
+   in the back, with the post pasted on top as a news cutting (black + red headline, 2 columns). */
+(function () {
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function clean(s) { return String(s || "").replace(/[*_~`]/g, "").replace(/^[\s••\-–—:🔹🔸▪️◼️🟢✅👉📢📌🔴⭕️]+/u, "").trim(); }
+  function lines(b) { return String(b || "").split(/\n+/).map(clean).filter(function (x) { return x && !/^(zest|zest for peace|zest centre|zest center)$/i.test(x); }); }
+  function kind(p) { var t = String(p.body || ""); if (p.kind === "job" || /ജോലി|ഒഴിവ്|job|PSC/i.test(t)) return "job"; if (p.kind === "program") return "prog"; if (/സ്കോളർ|പരീക്ഷ|exam|scholar|കോഴ്സ്|വിദ്യാ|പഠന/i.test(t)) return "edu"; return "info"; }
+  var HW = {
+    edu: ["സ്കോളർഷിപ്പ് പരീക്ഷ", "പ്രവേശന പരീക്ഷ", "ഫലം പ്രഖ്യാപിച്ചു", "അപേക്ഷ ക്ഷണിച്ചു", "പുതിയ കോഴ്സുകൾ", "വിദ്യാർത്ഥികൾക്ക് അവസരം", "ക്ലാസുകൾ ആരംഭിക്കുന്നു", "റാങ്ക് ലിസ്റ്റ്", "പരീക്ഷാ തീയതി"],
+    job: ["PSC വിജ്ഞാപനം", "ഒഴിവുകൾ", "അപേക്ഷ ക്ഷണിച്ചു", "റാങ്ക് ലിസ്റ്റ്", "നിയമനം", "ഇന്റർവ്യൂ", "തൊഴിൽ മേള", "താൽക്കാലിക നിയമനം", "അവസാന തീയതി"],
+    prog: ["ഉദ്ഘാടനം", "പരിപാടി", "ക്യാമ്പ്", "ആഘോഷം", "മത്സരം", "സംഗമം", "ക്ലാസ്", "പരിശീലനം", "പ്രദർശനം"],
+    info: ["അറിയിപ്പ്", "പദ്ധതി", "ധനസഹായം", "അപേക്ഷ", "പുതിയ നിയമം", "സർക്കാർ", "പഞ്ചായത്ത്", "ആനുകൂല്യം", "ശ്രദ്ധിക്കുക"]
+  };
+  var CL = ["#111", "#ED0101", "#0E49B5", "#111", "#111", "#ED0101", "#111", "#0E49B5", "#111"], n = 0;
+  function collage(k) {
+    var w = HW[k] || HW.info, h = "";
+    for (var i = 0; i < 12; i++) h += '<div class="c c' + i + '"><em style="color:' + CL[(i + n) % CL.length] + '">' + w[(i + n) % w.length] + '</em>' + (i % 3 == 1 ? '<span class="ph"></span>' : '') + '<i></i></div>';
+    return h;
+  }
+  function news(p) {
+    var ls = lines(p.body), t = ls[0] || "ZEST", k = kind(p); n++;
+    var w = t.split(/\s+/), h = Math.ceil(w.length / 2), t1 = w.slice(0, h).join(" "), t2 = w.slice(h).join(" ");
+    var body = ls.slice(1).join(" ") || t;
+    return '<div class="aic zic zpF zpG" data-zfs><div class="bg">' + collage(k) + '</div><div class="dim"></div>' +
+      '<div class="cut" style="transform:rotate(' + (n % 2 ? -1.2 : 1) + 'deg)"><span class="tp"></span>' +
+      '<h3><span>' + esc(t1) + '</span> ' + (t2 ? '<em>' + esc(t2) + '</em>' : '') + '</h3>' +
+      '<p class="l">' + esc(body) + '</p></div></div>';
+  }
+  var S = ":root body .zpG.zpG.zpG.zpG.zpG";
+  var css = '@font-face{font-family:ZAnek;src:url(/fonts/anek-ml.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}' +
+    '@font-face{font-family:ZAnek;src:url(/fonts/anek-lat.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+20B9}' +
+    '.aic.zic.zpG{position:absolute;inset:0;display:block;overflow:hidden;container-type:size;background:#EDEAE3!important}' +
+    '.z3im:has(.zpG){height:auto!important;aspect-ratio:4/3!important}' +
+    '.zpG .bg{position:absolute;inset:-6%;display:grid;grid-template-columns:1.2fr 1fr 1.1fr 1fr;grid-template-rows:1fr 1.1fr 1fr;gap:4px;padding:4px;filter:blur(1.1px);transform:rotate(-2deg) scale(1.06)}' +
+    '.zpG .c{background:#FAF8F3;padding:5px 6px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.15);display:flex;flex-direction:column;gap:3px}' +
+    S + ' .c em{font:900 clamp(10px,3.4cqw,14px)/1.15 "Noto Sans Malayalam",sans-serif!important;font-style:normal!important}' +
+    '.zpG .c i{flex:1;min-height:10px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.42) 0 1.4px,transparent 1.4px 4.5px)}' +
+    '.zpG .c .ph{height:40%;background:linear-gradient(135deg,#8a8a8a,#c9c9c9);flex:none}' +
+    '.zpG .c0{grid-column:1/3}.zpG .c4{grid-row:2/4}' +
+    '.zpG .dim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(20,20,20,.3))}' +
+    '.zpG .cut{position:absolute;left:7%;right:7%;top:11%;bottom:-30%;overflow:hidden;background:#F4F3EE;padding:9px 10px 0;box-shadow:0 12px 26px rgba(0,0,0,.42);clip-path:polygon(0 1.4%,6% 0,14% 1.4%,24% .3%,36% 1.4%,48% 0,60% 1.4%,72% .3%,84% 1.4%,94% 0,100% 1.2%,100% 100%,0 100%)}' +
+    '.zpG .cut:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(0,0,0,.05) .7px,transparent .9px) 0 0/2.5px 2.5px,linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.03));mix-blend-mode:multiply}' +
+    '.zpG .tp{position:absolute;top:-4px;left:50%;width:56px;height:16px;margin-left:-28px;background:rgba(147,197,253,.75);transform:rotate(-4deg);z-index:1}' +
+    S + ' h3{position:relative;margin:0 0 7px;padding:0;font-family:ZAnek,"Noto Sans Malayalam",sans-serif!important;font-weight:800!important;font-stretch:75%!important;font-size:clamp(18px,7.8cqw,34px)!important;line-height:1.06!important;letter-spacing:-.01em;text-align:center;color:#121212;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+    S + ' h3 span{color:#121212;font:inherit!important}' +
+    S + ' h3 em{font:inherit!important;font-style:normal!important;color:#ED0101}' +
+    S + ' p.l{position:relative;margin:0;column-count:2;column-gap:10px;column-rule:1px solid #bbb;font-family:ZAnek,"Noto Sans Malayalam",sans-serif!important;font-weight:400!important;font-stretch:88%!important;font-size:clamp(7.5px,2.55cqw,10.5px)!important;line-height:1.42!important;color:#222;text-align:justify}';
+  var st = document.createElement("style"); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  window.ZestInfoArt = news;
+})();
