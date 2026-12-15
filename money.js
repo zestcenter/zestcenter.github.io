@@ -26,7 +26,7 @@
   var el, view = { m: mk(new Date()) };
   function shell() {
     if (!el) { el = document.createElement("div"); el.className = "zmy"; el.setAttribute("role", "dialog"); document.body.appendChild(el); }
-    el.innerHTML = '<div class="hd zhx"><button class="zx" aria-label="Close">✕</button><img class="zhimg" src="/img/hero/money.svg" alt=""><h2>Pocket Money</h2><p>Track spending, save for your goals</p></div><div class="wrap"></div>';
+    el.innerHTML = '<div class="hd zhx"><button class="zx" aria-label="Close">✕</button><img class="zhimg" src="/img/photo/money.webp?v=1" alt=""><h2>Pocket Money</h2><p>Track spending, save for your goals</p></div><div class="wrap"></div>';
     el.querySelector(".hd button").onclick = close;
     requestAnimationFrame(function () { el.classList.add("on"); });
     document.documentElement.style.overflow = "hidden";

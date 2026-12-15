@@ -199,7 +199,7 @@
     'html.zapp .card.tk{scroll-margin-top:110px}' +
     /* students corner – student space: same hero as every page, only "My tools" below */
     'html.zapp .zsc2 .zs-sum{display:none!important}' +
-    'html.zapp .zsc2 .zdh{position:relative!important;padding:0!important;aspect-ratio:780/430!important;background:#0b3d5c url(/img/hero/students.svg) center/cover no-repeat!important;border-radius:0 0 28px 28px!important;overflow:hidden!important}' +
+    'html.zapp .zsc2 .zdh{position:relative!important;padding:0!important;aspect-ratio:780/430!important;background:#0b3d5c url(/img/photo/students.webp?v=1) center/cover no-repeat!important;border-radius:0 0 28px 28px!important;overflow:hidden!important}' +
     'html.zapp .zsc2 .zdh::after{display:none!important}html.zapp .zsc2 .zdh::before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(180deg,rgba(6,34,54,0) 35%,rgba(6,34,54,.25) 55%,rgba(6,34,54,.7) 78%,rgba(6,34,54,.92) 100%)!important}' +
     'html.zapp .zsc2 .zdh .me{position:absolute!important;z-index:3!important;left:20px!important;right:20px!important;bottom:14px!important;max-width:none!important;margin:0!important;display:block!important}html.zapp .zsc2 .zdh .me>i{display:none!important}' +
     'html.zapp .zsc2 .zdh .me b{font:800 22px/1.25 ' + UF + '!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.35);margin-bottom:5px!important}html.zapp .zsc2 .zdh .me b::before{content:"";display:block;width:36px;height:4px;border-radius:4px;margin-bottom:8px;background:linear-gradient(90deg,#ffc44d,#3fa7d6)}' +
@@ -248,6 +248,7 @@
     nav.addEventListener("pointerup", function (e) { var d = zpd; zpd = null; if (!d || Math.abs(e.clientX - d.x) > 14 || Math.abs(e.clientY - d.y) > 14) return; nav._zt = Date.now(); d.a.click(); });
     nav.addEventListener("click", function (e) { if (e.isTrusted && Date.now() - (nav._zt || 0) < 700) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); }
   var zbk = document.createElement("style"); zbk.textContent = "html body .w2-hd .x0,html body .mh>.bk,html body .zhx .zx{left:14px!important;right:auto!important;top:14px!important;width:38px!important;height:38px!important;border-radius:50%!important;border:0!important;background:rgba(11,61,92,.55)!important;font-size:0!important;color:transparent!important}html body .w2-hd .x0::before,html body .mh>.bk::before,html body .zhx .zx::before{content:\"\u2039\";position:absolute;inset:0;color:#fff;font:700 26px/36px Inter,sans-serif;text-align:center}html body .w2-hd .zsecx,html body .mh>.lsw,html body .zhx .zsecx{left:auto!important;right:16px!important}"; document.head.appendChild(zbk);
+  var zfi = document.createElement("style"); zfi.textContent = "html body .zpg img,html body .zs-tc img,html body img.zhimg,html body #zpv .hh img{object-fit:cover!important}"; document.head.appendChild(zfi);
   function mark(t) { nav.querySelectorAll("a").forEach(function (a) { a.classList.toggle("on", a.dataset.t === t); }); }
 
   function hero(img, t, s, id) { return '<div class="zth"' + (id ? ' id="' + id + '"' : '') + ' data-noi18n>' + (img ? '<img src="' + img + '" alt="">' : '') + '<h2>' + t + '</h2><p>' + s + '</p></div>'; }
@@ -285,7 +286,7 @@
   ready(function () {
     document.body.appendChild(nav);
     if (CI) {
-      var hd = document.querySelector("header.zmh"); if (hd) { hd.insertAdjacentHTML("afterend", hero("/img/hero/info.svg?v=2", T("ZEST ബുള്ളറ്റിൻ", "ZEST Bulletin"), T("പരിപാടികൾ, അറിയിപ്പുകൾ, ജോലി ഒഴിവുകൾ", "Programs, announcements and job updates"))); bell(hd.querySelector(".wrap") || hd); }
+      var hd = document.querySelector("header.zmh"); if (hd) { hd.insertAdjacentHTML("afterend", hero("/img/photo/info.webp?v=1", T("ZEST ബുള്ളറ്റിൻ", "ZEST Bulletin"), T("പരിപാടികൾ, അറിയിപ്പുകൾ, ജോലി ഒഴിവുകൾ", "Programs, announcements and job updates"))); bell(hd.querySelector(".wrap") || hd); }
       var cf = document.querySelector("footer.addr"), cw = document.createElement("div"); cw.className = "zsgw"; cw.appendChild(sgBox(T("അറിയിപ്പ് പേജ്", "Updates page")));
       if (cf) cf.before(cw); else document.body.appendChild(cw);
       mark("info"); return;
@@ -332,8 +333,8 @@
     })();
   });
 
-  function loadMed(cb) { if (window.ZestMed) return cb(); var s = document.createElement("script"); s.src = "/medical.js?v=22"; s.onload = cb; document.head.appendChild(s); }
-  function loadLib(cb) { if (window.ZestLib) return cb(); var s = document.createElement("script"); s.src = "/library.js?v=24"; s.onload = cb; document.head.appendChild(s); }
+  function loadMed(cb) { if (window.ZestMed) return cb(); var s = document.createElement("script"); s.src = "/medical.js?v=23"; s.onload = cb; document.head.appendChild(s); }
+  function loadLib(cb) { if (window.ZestLib) return cb(); var s = document.createElement("script"); s.src = "/library.js?v=25"; s.onload = cb; document.head.appendChild(s); }
   function clickHash(h) { var a = document.createElement("a"); a.href = h; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); }
   /* ask name / house / mobile before sending a suggestion (nothing is saved on the phone) */
   function zWho(head, text) {
@@ -371,8 +372,8 @@
   }
   window.zWho = zWho;
   var SOONP = {
-    pv: { img: "pravasi.svg?v=1", t: T("പ്രവാസി കണക്ട്", "Pravasi Connect"), s: T("ഗൾഫിലും നമ്മൾ നാട്ടുകാർ ഒരുമിച്ച്", "Our village, together in the Gulf too"), nt: T("ഗൾഫിലുള്ള നമ്മുടെ നാട്ടുകാരെ ഒരുമിപ്പിക്കാനുള്ള പുതിയ സംവിധാനം ഉടൻ വരുന്നു.", "A new way to bring our people in the Gulf together is coming soon."), q: T("പ്രവാസി കണക്ടിൽ എന്തൊക്കെ സേവനങ്ങൾ വേണം?", "What services should Pravasi Connect have?"), hd: T("✈️ പ്രവാസി കണക്ട് – ആശയം", "✈️ Pravasi Connect – Idea") },
-    ch: { img: "challenge.svg?v=1", t: T("ചലഞ്ച് & വിൻ", "Challenge & Win"), s: T("പങ്കെടുക്കാം, ജയിക്കാം", "Take part, win"), nt: T("നാട്ടുകാർക്കായി രസകരമായ ചലഞ്ചുകളും സമ്മാനങ്ങളും ഉടൻ വരുന്നു.", "Fun challenges and prizes for our village are coming soon."), q: T("ചലഞ്ച് & വിൻ-ൽ എന്തൊക്കെ വേണം?", "What should Challenge & Win have?"), hd: T("🏆 ചലഞ്ച് & വിൻ – ആശയം", "🏆 Challenge & Win – Idea") }
+    pv: { img: "../photo/pravasi.webp?v=1", t: T("പ്രവാസി കണക്ട്", "Pravasi Connect"), s: T("ഗൾഫിലും നമ്മൾ നാട്ടുകാർ ഒരുമിച്ച്", "Our village, together in the Gulf too"), nt: T("ഗൾഫിലുള്ള നമ്മുടെ നാട്ടുകാരെ ഒരുമിപ്പിക്കാനുള്ള പുതിയ സംവിധാനം ഉടൻ വരുന്നു.", "A new way to bring our people in the Gulf together is coming soon."), q: T("പ്രവാസി കണക്ടിൽ എന്തൊക്കെ സേവനങ്ങൾ വേണം?", "What services should Pravasi Connect have?"), hd: T("✈️ പ്രവാസി കണക്ട് – ആശയം", "✈️ Pravasi Connect – Idea") },
+    ch: { img: "../photo/challenge.webp?v=1", t: T("ചലഞ്ച് & വിൻ", "Challenge & Win"), s: T("പങ്കെടുക്കാം, ജയിക്കാം", "Take part, win"), nt: T("നാട്ടുകാർക്കായി രസകരമായ ചലഞ്ചുകളും സമ്മാനങ്ങളും ഉടൻ വരുന്നു.", "Fun challenges and prizes for our village are coming soon."), q: T("ചലഞ്ച് & വിൻ-ൽ എന്തൊക്കെ വേണം?", "What should Challenge & Win have?"), hd: T("🏆 ചലഞ്ച് & വിൻ – ആശയം", "🏆 Challenge & Win – Idea") }
   };
   function openPV(k) {
     var C = SOONP[k] || SOONP.pv;
@@ -422,7 +423,7 @@
     ["pv", "pravasi", T("പ്രവാസി കണക്ട്", "Pravasi Connect"), T("ഗൾഫിലെ നാട്ടുകാരുടെ കൂട്ടായ്മ", "Our people in the Gulf"), 1],
     ["ch", "challenge", T("ചലഞ്ച് & വിൻ", "Challenge & Win"), T("പങ്കെടുക്കാം, ജയിക്കാം", "Take part, win"), 1]];
   function primeGrid(desc) {
-    function tile(p) { return '<button type="button" data-k="' + p[0] + '">' + (p[4] && !desc ? '<em class="zsn" data-zfs="">' + T("ഉടൻ വരുന്നു", "Coming soon") + '</em>' : '') + '<img src="/img/hero/' + p[1] + '.svg" alt=""><b>' + p[2] + '</b>' + (desc && !p[4] ? '<small>' + p[3] + '</small>' : '') + '<i class="go">' + ic("arr") + '</i></button>'; }
+    function tile(p) { return '<button type="button" data-k="' + p[0] + '">' + (p[4] && !desc ? '<em class="zsn" data-zfs="">' + T("ഉടൻ വരുന്നു", "Coming soon") + '</em>' : '') + '<img src="/img/photo/' + p[1] + '.webp?v=1" alt=""><b>' + p[2] + '</b>' + (desc && !p[4] ? '<small>' + p[3] + '</small>' : '') + '<i class="go">' + ic("arr") + '</i></button>'; }
     if (!desc) return '<div class="zpg">' + PR.map(tile).join("") + '</div>';
     var live = PR.filter(function (p) { return !p[4]; }), soon = PR.filter(function (p) { return p[4]; });
     return '<div class="zpg">' + live.map(tile).join("") + '</div>' + (soon.length ? '<h3 class="zsoonh">' + T("ഉടൻ വരുന്നു", "Coming soon") + '</h3><div class="zpg">' + soon.map(tile).join("") + '</div>' : '');
@@ -572,7 +573,7 @@
     var gs = document.createElement("script"); gs.src = "/gallery.js?v=11"; document.body.appendChild(gs);
     /* PRIME page */
     var vp = document.createElement("div"); vp.className = "zview"; vp.id = "zv-prime";
-    vp.innerHTML = hero("/img/hero/prime.svg?v=2", "ZEST PRIME", T("APP EXCLUSIVE സേവനങ്ങൾ", "APP EXCLUSIVE services")) + '<div class="in" data-noi18n>' + primeGrid(true) +
+    vp.innerHTML = hero("/img/photo/prime.webp?v=1", "ZEST PRIME", T("APP EXCLUSIVE സേവനങ്ങൾ", "APP EXCLUSIVE services")) + '<div class="in" data-noi18n>' + primeGrid(true) +
       '<div class="zsg"><div class="zsg-h"><i>💡</i><span><b>' + T("ഇനി എന്തൊക്കെ വേണം?", "What else should we add?") + '</b><small>' + T("പുതിയ ഫീച്ചർ നിർദ്ദേശിക്കാം", "Suggest a new feature") + '</small></span></div>' +
       '<textarea rows="3" placeholder="' + T("നിങ്ങളുടെ ആശയം ഇവിടെ എഴുതൂ…", "Type your idea…") + '"></textarea><button type="button">' + T("സബ്മിറ്റ്", "Submit") + '</button></div></div>';
     after(vp); wirePrime(vp);
@@ -587,7 +588,7 @@
     after(vz);
     /* ME page */
     var vm = document.createElement("div"); vm.className = "zview"; vm.id = "zv-me";
-    vm.innerHTML = hero("/img/hero/me.svg?v=2", T("എന്റെ ZEST", "My ZEST"), T("ആപ്പിൽ എന്റെ ഇടം", "My space in the app"));
+    vm.innerHTML = hero("/img/photo/me.webp?v=1", T("എന്റെ ZEST", "My ZEST"), T("ആപ്പിൽ എന്റെ ഇടം", "My space in the app"));
     after(vm);
     var vm2 = document.createElement("div"); vm2.className = "zview"; vm2.id = "zv-me2"; vm2.setAttribute("data-noi18n", "");
     document.body.appendChild(vm2); renderMe(vm2);

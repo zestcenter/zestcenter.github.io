@@ -50,13 +50,13 @@
   function who() {
     var d = load(), s = screen("who2"), has = d.list.length > 0;
     var TL = [["revision", "Revision Planner", "Plan what to study each day till the exam", ""], ["money", "Pocket Money", "Track spending, save for your goals", " o"]];
-    s.innerHTML = '<div class="w2-hd"><button class="x0" aria-label="Close">✕</button><img class="zhimg" src="/img/hero/students.svg" alt=""><h2>Students Corner</h2><p>Free study tools in the Zest App</p></div>' +
+    s.innerHTML = '<div class="w2-hd"><button class="x0" aria-label="Close">✕</button><img class="zhimg" src="/img/photo/students.webp?v=1" alt=""><h2>Students Corner</h2><p>Free study tools in the Zest App</p></div>' +
       '<div class="w2-bd"><div class="zs-sec" id="w2-who"><b>👋 <span>Who\'s studying?</span></b></div>' +
       (has ? '<div class="w2-pf">' + d.list.map(function (p) { return '<button class="w2-p" data-id="' + p.id + '"><span class="av" style="background:' + p.bg + '">' + p.e + (p.pin ? '<i>🔒</i>' : '') + '</span><b>' + esc(p.n) + '</b><small>' + esc(p.c || '') + '</small></button>'; }).join("") +
         '<button class="w2-p add"><span class="av">＋</span><b>Add student</b><small>Brother / sister</small></button></div>'
         : '<button class="zs-ad"><i>+</i><span><b>Add my name</b><small>Your own study space · add brothers &amp; sisters too</small></span><em>Start ›</em></button>') +
       '<div class="zs-sec"><b>🧰 <span>Study tools</span></b><small>All free</small></div><div class="zs-gb">' +
-      TL.map(function (t, i) { return '<button class="zs-tc" data-i="' + i + '"><img src="/img/hero/' + t[0] + '.svg" alt=""><b>' + t[1] + '</b><small>' + t[2] + '</small><em class="' + t[3] + '">Open ›</em></button>'; }).join("") + '</div>' +
+      TL.map(function (t, i) { return '<button class="zs-tc" data-i="' + i + '"><img src="/img/photo/' + t[0] + '.webp?v=1" alt=""><b>' + t[1] + '</b><small>' + t[2] + '</small><em class="' + t[3] + '">Open ›</em></button>'; }).join("") + '</div>' +
       '<p class="zpvn" style="margin:16px 0 0;padding:10px 12px;border-radius:14px;background:#e8f3fa;color:#3b5868;font:600 11.5px/1.5 Inter,\'Noto Sans Malayalam\',sans-serif;text-align:center">🔒 Your details are saved only on this phone. ZEST does not store them anywhere.</p>' +
       '<div class="zs-sg"><div class="sh"><i>💡</i><span><b>What else should we add?</b><small>Suggest a new feature</small></span><button class="sgo">💬 Send</button></div>' +
       '<div class="sgx"><textarea class="sgt" rows="3" placeholder="Type your idea…"></textarea><button class="sgb" data-noi18n>' + ((window.ZestLang && ZestLang.get() === "ml") ? "സബ്മിറ്റ്" : "Submit") + '</button></div></div></div>';
@@ -121,13 +121,13 @@
       '<div class="zs-sum"><div class="c"><small>📅 <span>Next exam</span></small>' + exB + '<small class="f">' + exS + '</small></div>' +
       '<div class="c"><small>💰 <span>Left this month</span></small>' + moB + '<small class="f">' + moS + '</small></div></div>' +
       '<div class="w2-bd"><div class="zs-sec"><b>🧰 <span>My tools</span></b></div><div class="zs-gb">' +
-      '<button class="zs-tc" data-go="rev"><img src="/img/hero/revision.svg" alt=""><b>Revision Planner</b><small>' + revL + '</small><em>Open ›</em></button>' +
-      '<button class="zs-tc" data-go="mon"><img src="/img/hero/money.svg" alt=""><b>Pocket Money</b><small>' + monL + '</small><em class="o">Open ›</em></button></div>' +
+      '<button class="zs-tc" data-go="rev"><img src="/img/photo/revision.webp?v=1" alt=""><b>Revision Planner</b><small>' + revL + '</small><em>Open ›</em></button>' +
+      '<button class="zs-tc" data-go="mon"><img src="/img/photo/money.webp?v=1" alt=""><b>Pocket Money</b><small>' + monL + '</small><em class="o">Open ›</em></button></div>' +
       '<p class="zpvn" style="margin:16px 0 0;padding:10px 12px;border-radius:14px;background:#e8f3fa;color:#3b5868;font:600 11.5px/1.5 Inter,\'Noto Sans Malayalam\',sans-serif;text-align:center">🔒 Your details are saved only on this phone. ZEST does not store them anywhere.</p></div>';
     s.querySelector(".x1").onclick = close;
     s.querySelector(".chip").onclick = switcher;
-    s.querySelector('[data-go=rev]').onclick = function () { tool("/students.js?v=7", "ZestRev"); };
-    s.querySelector('[data-go=mon]').onclick = function () { tool("/money.js?v=5", "ZestMoney"); };
+    s.querySelector('[data-go=rev]').onclick = function () { tool("/students.js?v=8", "ZestRev"); };
+    s.querySelector('[data-go=mon]').onclick = function () { tool("/money.js?v=6", "ZestMoney"); };
     if (window.__zgo) { var g = s.querySelector('[data-go=' + window.__zgo + ']'); window.__zgo = null; if (g) setTimeout(function () { g.click(); }, 60); }
   }
   function tool(src, g) {
