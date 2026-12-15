@@ -570,7 +570,9 @@
     /* readable text: standard minimum sizes (min 12px, body 14.5px) */
     (function () {
       var busy = 0;
+      var ZFIX = false; /* auto font-size fixer switched off (user, 15 Dec) */
       function fix(root) {
+        if (!ZFIX) return;
         busy = 1;
         var w = document.createTreeWalker(root && root.nodeType === 1 ? root : document.body, NodeFilter.SHOW_TEXT), n, seen = new Set();
         while ((n = w.nextNode())) {
