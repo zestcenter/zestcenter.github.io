@@ -247,6 +247,7 @@
     nav.addEventListener("pointercancel", function () { zpd = null; }, { passive: true });
     nav.addEventListener("pointerup", function (e) { var d = zpd; zpd = null; if (!d || Math.abs(e.clientX - d.x) > 14 || Math.abs(e.clientY - d.y) > 14) return; nav._zt = Date.now(); d.a.click(); });
     nav.addEventListener("click", function (e) { if (e.isTrusted && Date.now() - (nav._zt || 0) < 700) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); }
+  var zbk = document.createElement("style"); zbk.textContent = "html body .w2-hd .x0,html body .mh>.bk,html body .zhx .zx{left:14px!important;right:auto!important;top:14px!important;width:38px!important;height:38px!important;border-radius:50%!important;border:0!important;background:rgba(11,61,92,.55)!important;font-size:0!important;color:transparent!important}html body .w2-hd .x0::before,html body .mh>.bk::before,html body .zhx .zx::before{content:\"\u2039\";position:absolute;inset:0;color:#fff;font:700 26px/36px Inter,sans-serif;text-align:center}html body .w2-hd .zsecx,html body .mh>.lsw,html body .zhx .zsecx{left:auto!important;right:16px!important}"; document.head.appendChild(zbk);
   function mark(t) { nav.querySelectorAll("a").forEach(function (a) { a.classList.toggle("on", a.dataset.t === t); }); }
 
   function hero(img, t, s, id) { return '<div class="zth"' + (id ? ' id="' + id + '"' : '') + ' data-noi18n>' + (img ? '<img src="' + img + '" alt="">' : '') + '<h2>' + t + '</h2><p>' + s + '</p></div>'; }
