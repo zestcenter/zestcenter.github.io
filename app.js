@@ -148,7 +148,7 @@
     'html.zapp[data-zt=home] #numbers,html.zapp[data-zt=home] #about,html.zapp[data-zt=home] #documentary,html.zapp[data-zt=home] #news,html.zapp[data-zt=home] #stories,html.zapp[data-zt=home] #join,html.zapp[data-zt=home] #contact{display:none!important}' +
     'html.zapp[data-zt=prime] body>section,html.zapp[data-zt=prime] #contact,html.zapp[data-zt=me] body>section:not(#join),html.zapp[data-zt=me] #contact,html.zapp[data-zt=zest] #centre-info,html.zapp[data-zt=zest] #zprime2,html.zapp[data-zt=zest] #join{display:none!important}' +
     'html.zapp[data-zt=prime] #zv-prime,html.zapp[data-zt=zest] #zv-zest,html.zapp[data-zt=me] #zv-me{display:block}' +
-    'html.zapp body>header{order:0}html.zapp #zv-prime,html.zapp #zv-zest,html.zapp #zv-me{order:1}html.zapp #centre-info{order:3}html.zapp #zprime2{order:4}html.zapp #about{order:4}html.zapp #numbers{order:5}html.zapp #programs{order:6}html.zapp #clubs{order:7}html.zapp #documentary{order:8}html.zapp #news{order:9}html.zapp #stories{order:10}html.zapp #zv-me2{order:11}html.zapp #join{order:12}html.zapp #contact{order:13}html.zapp body>*{order:20}html.zapp body>header,html.zapp body>section,html.zapp body>footer,html.zapp .zview{flex:none}' +
+    'html.zapp body>header{order:0}html.zapp #zv-prime,html.zapp #zv-zest,html.zapp #zv-me{order:1}html.zapp #zprime2{order:3}html.zapp #centre-info{order:4;scroll-margin-top:96px}html.zapp #about{order:4}html.zapp #numbers{order:5}html.zapp #programs{order:6}html.zapp #clubs{order:7}html.zapp #documentary{order:8}html.zapp #news{order:9}html.zapp #stories{order:10}html.zapp #zv-me2{order:11}html.zapp #join{order:12}html.zapp #contact{order:13}html.zapp body>*{order:20}html.zapp body>header,html.zapp body>section,html.zapp body>footer,html.zapp .zview{flex:none}' +
     'html.zapp[data-zt=me] #zv-me2{display:block}' +
     /* centre info page */
     'html.zapp #sec-projects,html.zapp footer.addr{display:none!important}';
@@ -411,6 +411,7 @@
   }
   window.zOpenPV = openPV;
   function openPrime(k) {
+    if (k === "ci") { var cz = document.getElementById("centre-info"); if (cz) cz.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (k === "pv" || k === "ch") return openPV(k);
     if (k === "stu") return clickHash("#students");
     if (k === "lib") return loadLib(function () { ZestLib.open(); });
@@ -424,7 +425,7 @@
     ["ch", "challenge", T("ചലഞ്ച് & വിൻ", "Challenge & Win"), T("പങ്കെടുക്കാം, ജയിക്കാം", "Take part, win"), 1]];
   function primeGrid(desc) {
     function tile(p) { return '<button type="button" data-k="' + p[0] + '">' + (p[4] && !desc ? '<em class="zsn" data-zfs="">' + T("ഉടൻ വരുന്നു", "Coming soon") + '</em>' : '') + '<img src="/img/photo/' + p[1] + '.webp?v=1" alt=""><b>' + p[2] + '</b>' + (desc && !p[4] ? '<small>' + p[3] + '</small>' : '') + '<i class="go">' + ic("arr") + '</i></button>'; }
-    if (!desc) return '<div class="zpg">' + PR.map(tile).join("") + '</div>';
+    if (!desc) return '<div class="zpg">' + [["ci", "info", T("ZEST ബുള്ളറ്റിൻ", "ZEST Bulletin"), "", 0]].concat(PR.filter(function (p) { return p[0] !== "ch"; })).map(tile).join("") + '</div>';
     var live = PR.filter(function (p) { return !p[4]; }), soon = PR.filter(function (p) { return p[4]; });
     return '<div class="zpg">' + live.map(tile).join("") + '</div>' + (soon.length ? '<h3 class="zsoonh">' + T("ഉടൻ വരുന്നു", "Coming soon") + '</h3><div class="zpg">' + soon.map(tile).join("") + '</div>' : '');
   }
