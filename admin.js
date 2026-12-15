@@ -104,9 +104,11 @@
     bd.innerHTML = '<div class="tl"><button type="button" data-g="gov"><i>🏛️</i>സർക്കാർ പദ്ധതികൾ<small>അംഗീകാരം കാത്തിരിക്കുന്നവ</small></button>' +
       '<button type="button" data-g="blood"><i>🩸</i>ബ്ലഡ് ബാങ്ക്<small>' + D.blood.don.length + ' ദാതാക്കൾ</small>' + (nb ? '<b class="n">' + nb + '</b>' : '') + '</button>' +
       '<button type="button" data-g="eq"><i>🦽</i>മെഡിക്കൽ സപ്പോർട്ട്<small>ഉപകരണങ്ങൾ · ഡ്രൈവർ</small>' + ((ne + nd) ? '<b class="n">' + (ne + nd) + '</b>' : '') + '</button>' +
-      '<button type="button" data-g="lib"><i>📚</i>ലൈബ്രറി<small>' + D.lib.books.length + ' പുസ്തകങ്ങൾ</small>' + (nl ? '<b class="n">' + nl + '</b>' : '') + '</button></div>' +
+      '<button type="button" data-g="lib"><i>📚</i>ലൈബ്രറി<small>' + D.lib.books.length + ' പുസ്തകങ്ങൾ</small>' + (nl ? '<b class="n">' + nl + '</b>' : '') + '</button>' +
+      '<button type="button" data-g="ai" style="grid-column:1/-1"><i>🤖</i>ZEST Ai വിവരങ്ങൾ<small>Ai-ക്ക് മാത്രം · ആപ്പിൽ കാണില്ല, ചോദിച്ചാൽ ഉത്തരം വരും</small></button></div>' +
       '<p class="dm">🧪 ബ്ലഡ് ബാങ്ക്, ഉപകരണങ്ങൾ, ലൈബ്രറി എന്നിവയിൽ ഇപ്പോൾ ഡമ്മി ഡാറ്റയാണ്</p>';
-    bd.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { var g = b.dataset.g; if (g === "gov") gov("pending"); else if (g === "blood") blood("req"); else if (g === "eq") eq("need"); else lib("books"); }; });
+    bd.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { var g = b.dataset.g; if (g === "gov") gov("pending"); else if (g === "blood") blood("req"); else if (g === "eq") eq("need"); else if (g === "ai") ai(); else lib("books"); }; });
+    call({ action: "ai_list" }).then(function (j) { var n = (j.items || []).length; var b = bd.querySelector('[data-g="ai"] small'); if (b && n) b.textContent = n + " വിവരങ്ങൾ · ആപ്പിൽ കാണില്ല, Ai ചാറ്റിൽ മാത്രം"; }).catch(function () {});
     call({ action: "list", status: "pending" }).then(function (j) { var n = (j.items || []).length; var b = bd.querySelector('[data-g="gov"]'); if (n && b) b.insertAdjacentHTML("beforeend", '<b class="n">' + n + '</b>'); }).catch(function () {});
   }
 
@@ -349,6 +351,53 @@
     d.querySelector(".y").onclick = function () {
       var v = vals(d); if (!v.title) { d.querySelector(".t").focus(); toast("തലക്കെട്ട് വേണം"); return; }
       v.action = "add"; call(v).then(function (j) { if (j.id) { toast("ചേർത്തു – ഇനി അംഗീകരിക്കാം"); gov("pending"); } else toast("ചേർക്കാൻ കഴിഞ്ഞില്ല"); }).catch(function () { toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); });
+    };
+  }
+  /* ---------- ZEST Ai details (only the chat helper reads these; never shown in the app) ---------- */
+  function aiCard(s) {
+    var old = s.last_date && s.last_date < new Date().toISOString().slice(0, 10);
+    return '<div class="cd" data-id="' + s.id + '"><label><span>തലക്കെട്ട്</span><input class="t" value="' + esc(s.title) + '"></label>' +
+      '<label><span>വിവരണം</span><textarea class="b">' + esc(s.body) + '</textarea></label>' +
+      '<div class="r2"><label><span>ഉറവിടം</span><input class="s" value="' + esc(s.source || "") + '" placeholder="ഉദാ: PIB"></label><label><span>അവസാന തീയതി</span><input class="d" type="date" value="' + esc(s.last_date || "") + '"></label></div>' +
+      (old ? '<div class="src">⌛ തീയതി കഴിഞ്ഞു – Ai ഇത് പറയില്ല</div>' : '') +
+      '<div class="ac"><button type="button" class="y">💾 സേവ് ചെയ്യുക</button><button type="button" class="n">🗑</button></div></div>';
+  }
+  function aiVals(cd) { return { title: cd.querySelector(".t").value.trim(), body: cd.querySelector(".b").value.trim(), source: cd.querySelector(".s").value.trim(), last_date: cd.querySelector(".d").value || null }; }
+  function aiWire(cd) {
+    var y = cd.querySelector(".y"), n = cd.querySelector(".n"), ac = cd.querySelector(".ac");
+    y.onclick = function () {
+      var v = aiVals(cd); if (!v.title) { cd.querySelector(".t").focus(); toast("തലക്കെട്ട് വേണം"); return; }
+      v.action = "ai_update"; v.id = cd.dataset.id; y.disabled = true;
+      call(v).then(function (j) { y.disabled = false; toast(j.ok ? "സേവ് ചെയ്തു ✅" : "സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല"); }).catch(function () { y.disabled = false; toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); });
+    };
+    n.onclick = function () {
+      var old = ac.innerHTML; ac.innerHTML = '<button type="button" class="c">റദ്ദാക്കുക</button><button type="button" class="n">🗑 ഉറപ്പാണ്, ഇല്ലാതാക്കുക</button>';
+      ac.querySelector(".c").onclick = function () { ac.innerHTML = old; aiWire(cd); };
+      ac.querySelector(".n").onclick = function () { this.disabled = true; this.textContent = "…"; call({ action: "ai_delete", id: cd.dataset.id }).then(function () { cd.remove(); toast("ഇല്ലാതാക്കി"); }).catch(function () { toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); }); };
+    };
+  }
+  function ai() {
+    var bd = shell("ZEST Ai വിവരങ്ങൾ", "ഇവിടെ ചേർക്കുന്നത് Ai ചാറ്റിൽ ചോദിച്ചാൽ മാത്രം ഉത്തരമായി വരും · ആപ്പിൽ കാണില്ല", "🤖", true);
+    bd.innerHTML = '<button type="button" class="ad">➕ പുതിയ വിവരം ചേർക്കുക</button><div class="ls"><div class="em">ലോഡ് ചെയ്യുന്നു…</div></div>';
+    bd.querySelector(".ad").onclick = function () { aiAdd(bd); };
+    var ls = bd.querySelector(".ls");
+    call({ action: "ai_list" }).then(function (j) {
+      var it = j.items || [];
+      ls.innerHTML = it.length ? it.map(aiCard).join("") : '<div class="em"><i>🤖</i>ഇതുവരെ വിവരങ്ങൾ ഒന്നുമില്ല</div>';
+      ls.querySelectorAll(".cd[data-id]").forEach(aiWire);
+    }).catch(function (e) { if (e.message !== "auth") ls.innerHTML = '<div class="em"><i>📶</i>ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ</div>'; });
+  }
+  function aiAdd(bd) {
+    if (bd.querySelector(".cd.new")) return;
+    var d = document.createElement("div"); d.className = "cd new";
+    d.innerHTML = '<label><span>തലക്കെട്ട് *</span><input class="t"></label><label><span>വിവരണം (ആർക്ക്, എന്ത് ലഭിക്കും, എങ്ങനെ അപേക്ഷിക്കാം)</span><textarea class="b"></textarea></label>' +
+      '<div class="r2"><label><span>ഉറവിടം</span><input class="s" placeholder="ഉദാ: PIB"></label><label><span>അവസാന തീയതി</span><input class="d" type="date"></label></div>' +
+      '<div class="ac"><button type="button" class="c">റദ്ദാക്കുക</button><button type="button" class="y">💾 Ai-ക്ക് ചേർക്കുക</button></div>';
+    bd.querySelector(".ad").after(d); d.querySelector(".t").focus();
+    d.querySelector(".c").onclick = function () { d.remove(); };
+    d.querySelector(".y").onclick = function () {
+      var v = aiVals(d); if (!v.title) { d.querySelector(".t").focus(); toast("തലക്കെട്ട് വേണം"); return; }
+      v.action = "ai_add"; call(v).then(function (j) { if (j.id) { toast("Ai-ക്ക് ചേർത്തു ✅"); ai(); } else toast("ചേർക്കാൻ കഴിഞ്ഞില്ല"); }).catch(function () { toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); });
     };
   }
   function open() {
