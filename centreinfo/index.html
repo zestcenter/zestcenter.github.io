@@ -689,7 +689,7 @@ document.querySelectorAll('.nav a, .lg').forEach(a => a.addEventListener('click'
   if(h === '#') scrollTo({top:0, behavior:'smooth'}); else document.querySelector(h).scrollIntoView({behavior:'smooth', block:'start'});
 }));
 /* ---- app: offline support + install banner ---- */
-if("serviceWorker" in navigator){(function(sw){var had=!!sw.controller,t0=Date.now(),go=false;sw.addEventListener("controllerchange",function(){if(!had||go)return;go=true;if(Date.now()-t0<20000)location.reload();else document.addEventListener("visibilitychange",function(){if(document.hidden)location.reload()})});addEventListener("load",function(){sw.register("/sw.js").then(function(r){document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})})}).catch(function(){})})})(navigator.serviceWorker)};
+if("serviceWorker" in navigator){(function(sw){var had=!!sw.controller,t0=Date.now(),go=false;sw.addEventListener("controllerchange",function(){if(!had||go)return;go=true;if(Date.now()-t0<30000)location.reload();else document.addEventListener("visibilitychange",function(){if(document.hidden)location.reload()})});addEventListener("load",function(){sw.register("/sw.js").then(function(r){document.addEventListener("visibilitychange",function(){if(!document.hidden){t0=Date.now();r.update().catch(function(){})}})}).catch(function(){})})})(navigator.serviceWorker)};
 (function(){
   const box = $('inst'), go = $('instgo'), txt = $('insttxt');
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -731,6 +731,6 @@ var hi=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(f
 </script>
 <script src="/notify.js?v=43" defer></script>
 <script src="/popup.js?v=9" defer></script>
-<script src="/drawer.js?v=78" defer></script><script src="/app.js?v=152" defer></script><script src="/web.js?v=13" defer></script>
+<script src="/drawer.js?v=78" defer></script><script src="/app.js?v=153" defer></script><script src="/web.js?v=13" defer></script>
 </body>
 </html>
