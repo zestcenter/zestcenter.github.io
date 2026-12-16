@@ -113,7 +113,7 @@
     function row(t, label, cards) { return '<div class="zg-rh"><span>' + label + '</span></div><div class="zg-rw"><div class="zg-rail">' + cards + '</div><button type="button" class="zg-al" aria-label="Back" hidden></button><button type="button" class="zg-ar" aria-label="Next"></button></div>'; }
     s.innerHTML = '<div class="wrap"><p class="tag">' + T("ZEST ഗാലറി", "ZEST Gallery") + '</p><h2 class="ml zh2 in">' + T("പ്രധാന പരിപാടികളിലൂടെ", "Everyday moments at ZEST") + '</h2>' +
       (ph.length ? row("photo", T("ഫോട്ടോകൾ", "Photos"), pc) : '') + (vd.length ? row("video", T("വീഡിയോകൾ", "Videos"), vc) : '') +
-      '<div class="zg-more"><button type="button"><span>' + T("ഗാലറി മുഴുവൻ കാണാം", "Open full gallery") + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>';
+      '<div class="zg-more"><button type="button"><span>' + T("ZEST ഗാലറി മുഴുവൻ കാണാം", "Open full ZEST gallery") + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>';
     s.querySelectorAll(".zg-rw").forEach(function (w) {
       var r = w.querySelector(".zg-rail"), a = w.querySelector(".zg-ar"), b = w.querySelector(".zg-al");
       function chk() { a.hidden = r.children.length < 2 || r.scrollLeft + r.clientWidth >= r.scrollWidth - 8; b.hidden = r.scrollLeft < 8; }
