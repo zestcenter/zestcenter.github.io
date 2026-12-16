@@ -626,7 +626,7 @@
     })();
     /* PRIME SPOT on home */
     var pv = document.createElement("section"); pv.id = "zprime2";
-    pv.innerHTML = '<div class="wrap"><p class="tag" data-noi18n>App Exclusive</p><h2 class="ml zh2 in" data-noi18n>' + T("ZEST APP പ്രൈം സേവനങ്ങൾ", "ZEST APP PRIME SPOT") + '</h2>' + primeGrid(false).replace('class="zpg"', 'class="zpg" data-noi18n') + '</div>';
+    pv.innerHTML = '<div class="wrap"><p class="tag" data-noi18n>App Exclusive</p><h2 class="ml zh2 in" data-noi18n>' + T("ZEST പ്രൈം സേവനങ്ങൾ", "ZEST PRIME SPOT") + '</h2>' + primeGrid(false).replace('class="zpg"', 'class="zpg" data-noi18n') + '</div>';
     if (ci) ci.after(pv); else document.body.appendChild(pv); wirePrime(pv);
     /* CTA buttons under PRIME SPOT and Projects (home) */
     function zcta(label, onGo) { var d = document.createElement("div"); d.className = "zu-more zcta"; d.setAttribute("data-noi18n", ""); d.innerHTML = '<a href="#">' + label + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'; d.querySelector("a").onclick = function (e) { e.preventDefault(); onGo(); }; return d; }
