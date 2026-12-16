@@ -513,7 +513,7 @@
     var pg = document.getElementById("programs");
     if (pg && !document.getElementById("zabout")) {
       var za = document.createElement("div"); za.id = "zabout"; za.setAttribute("data-noi18n", "");
-      za.innerHTML = '<button type="button"><img src="/img/zest-centre-800.webp" alt="ZEST Centre" loading="lazy" decoding="async"><b>നാട് വളരാൻ നാടിനൊപ്പം</b><em data-zfs="">' + T("ZESTനെ കുറിച്ച് അറിയാം", "Know about ZEST") + '</em></button>';
+      za.innerHTML = '<button type="button"><img src="/img/zest-centre-800.webp" alt="ZEST Centre" loading="lazy" decoding="async"><b>നാട് വളരാൻ നാടിനൊപ്പം</b><em data-zfs="">' + T("ZESTനെ കുറിച്ച് അറിയാം", "Know about ZEST") + ' <span class="zar">→</span></em></button>';
       pg.after(za); za.querySelector("button").onclick = function () { go("zest"); };
     }
     /* clubs CTA text */
@@ -798,7 +798,6 @@
   c += P + ".zg-more button *,html.zapp:not(#_a):not(#_b) body .vlink a.yt *{color:#fff!important;-webkit-text-fill-color:#fff!important}";
   c += P + ".zg-more button svg{width:10px!important;height:10px!important;stroke:#fff!important}";
   c += P + ".vlink a.yt svg{display:none!important}";
-  c += "html.zapp[data-zt=zest]:not(#_a) body .zg-more button svg{display:none!important}";
   /* ---- documentary / sections separation ---- */
   c += "html.zapp[data-zt=zest]:not(#_a):not(#_b) body #clubs{margin-top:22px!important;border-top:1px solid #d6e6f1!important;border-radius:28px 28px 0 0!important;box-shadow:0 -14px 26px -20px rgba(11,61,92,.35)!important;position:relative!important}";
   /* ---- list page ---- */
