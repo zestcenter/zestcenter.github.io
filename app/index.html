@@ -117,7 +117,7 @@ var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform
 var ins=document.getElementById("ins"),hint=document.getElementById("hint"),done=document.getElementById("done"),ev=null;
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;hint.hidden=true});
 ins.addEventListener("click",function(){
-if(!ios&&/(^|\.)zestforpeace\.com$/.test(location.hostname)){location.href="https://zestcenter.github.io/app/";return}
+if(!ios&&/^(www\.)?zestforpeace\.com$/.test(location.hostname)){location.href="https://app.zestforpeace.com/app/";return}
 if(ev){ev.prompt();ev.userChoice.then(function(r){if(r&&r.outcome==="accepted"){ins.hidden=true;done.hidden=false}ev=null});return}
 hint.innerHTML=ios?"In <b>Safari</b>, tap <b>Share</b> → <b>Add to Home Screen</b>.":"Tap Chrome's <b>⋮</b> menu → <b>Install app</b>.";hint.hidden=false});
 addEventListener("appinstalled",function(){ins.hidden=true;hint.hidden=true;done.hidden=false});
