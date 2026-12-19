@@ -211,7 +211,7 @@
         '<div class="zbdl">' + T("ആവശ്യമുള്ള ദിവസം", "Date needed") + '</div>' + ifl("📅", inp("rd", "date", "", ' min="' + isoD(new Date()) + '"')) +
         ifl("🏥", inp("rhs", "text", T("രക്തം നൽകേണ്ട ഹോസ്പിറ്റൽ", "Hospital where blood is needed"))) + '</div>' +
         '<div class="zbhw"><h5>' + T("രക്തം വേണമെങ്കിൽ എന്ത് ചെയ്യണം?", "Need blood? Here's how") + '</h5><ol><li>' + T("താഴെയുള്ള ബട്ടൺ അമർത്തി ZEST CENTRE-നെ അറിയിക്കുക", "Tap the button below to tell ZEST Centre") + '</li><li>' + T("ZEST ലഭ്യമായ ദാതാക്കളെ ബന്ധപ്പെടും", "ZEST contacts available donors") + '</li><li>' + T("ദാതാവ് നിങ്ങളെ നേരിട്ട് വിളിക്കും", "A donor calls you directly") + '</li></ol></div>' +
-        '<button type="button" class="go eqg zbneed">' + WA + T("ZEST CENTRE-നെ അറിയിക്കാം", "Tell ZEST Centre") + '</button>' + (BLOOD_LIVE ? '' : '<p class="nt">' + soon() + ' ' + T("(ഇപ്പോഴുള്ളത് മാതൃകാ എണ്ണം)", "(sample numbers)") + '</p>');
+        (window.zConsent ? zConsent.box(ML ? "ml" : "en") : '') + '<button type="button" class="go eqg zbneed">' + WA + T("ZEST CENTRE-നെ അറിയിക്കാം", "Tell ZEST Centre") + '</button>' + (BLOOD_LIVE ? '' : '<p class="nt">' + soon() + ' ' + T("(ഇപ്പോഴുള്ളത് മാതൃകാ എണ്ണം)", "(sample numbers)") + '</p>');
     }
     var dn = getDonor();
     if (dn && !BST.form) return h + donorCard(dn);
@@ -227,7 +227,7 @@
       '<div class="r2">' + ifl("📍", '<span class="zpc">' + bPlace() + '</span>') + ifl("📱", inp("m", "tel", T("മൊബൈൽ", "Mobile"), ' inputmode="tel" maxlength="13"')) + '</div>' +
       ifl("🗓️", sel("bl", [["lt3", T("3 മാസത്തിനുള്ളിൽ", "Within 3 months")], ["gt3", T("3 മാസത്തിന് മുമ്പ്", "Over 3 months ago")], ["never", T("ഇതുവരെ കൊടുത്തിട്ടില്ല", "Never")]]).replace(T("തിരഞ്ഞെടുക്കൂ", "Choose"), T("അവസാനമായി രക്തം കൊടുത്തത്", "Last donated"))) +
       '<div class="zbd"' + (VAL.bl === "lt3" ? '' : ' hidden') + '><div class="zbdl">' + T("ഏത് തീയതിയിലാണ് രക്തം കൊടുത്തത്?", "Which date did you donate?") + '</div>' + ifl("📅", inp("bd", "date", "", ' max="' + isoD(new Date()) + '" min="' + isoD(new Date(Date.now() - 92 * 864e5)) + '"')) + '<div class="zbnx">' + nextTxt() + '</div></div>' +
-      '</div><button type="button" class="go zbgo">🩸 ' + T("രക്തദാതാവായി ചേരാം", "Join as a donor") + '</button>' +
+      '</div>' + (window.zConsent ? zConsent.box(ML ? "ml" : "en") : '') + '<button type="button" class="go zbgo">🩸 ' + T("രക്തദാതാവായി ചേരാം", "Join as a donor") + '</button>' +
       '<p class="pv">🔒 ' + T("ഈ വിവരങ്ങൾ ZEST അഡ്മിന് മാത്രമേ കാണാൻ കഴിയൂ", "Only ZEST admins can see these details") + '</p>'
       : '<div class="zbno">📩 ' + T("ശരി, ഒരു പ്രശ്നവുമില്ല. എപ്പോഴെങ്കിലും തയ്യാറാകുമ്പോൾ ഇവിടെ വന്ന് ചേരാം.", "No problem. You can join here whenever you are ready.") + '</div>') +
       '';
@@ -253,6 +253,7 @@
       var bad = null;
       nf.querySelectorAll("input,select").forEach(function (el) { var v = (el.value || "").trim(), ok = !!v; if (ok && el.name === "rm") ok = v.replace(/\D/g, "").length >= 10; if (ok && el.name === "ru") ok = +v > 0; if (!ok) { el.classList.add("inv"); bad = bad || el; } });
       if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); toast(T("എല്ലാ വിവരങ്ങളും പൂരിപ്പിക്കൂ", "Please fill in all the details")); return; }
+      if (window.zConsent && !zConsent.ok(w)) return;
       if (!BLOOD_LIVE) { toast(soon()); return; }
       var pl = VAL.rp === "other" ? VAL.rpo : VAL.rp, dt = fmtD(new Date(VAL.rd));
       var msg = ML ? "ഹലോ ZEST സെന്റർ 👋\n\n🩸 രക്തം ആവശ്യമുണ്ട്\n\n🙂 പേര്: " + VAL.rn + "\n🏠 വീട്ടുപേര്: " + VAL.rh + "\n📍 സ്ഥലം: " + pl + "\n📱 മൊബൈൽ: " + VAL.rm + "\n🩸 ബ്ലഡ് ഗ്രൂപ്പ്: " + VAL.rg + "\n🧪 യൂണിറ്റ്: " + VAL.ru + "\n📅 ആവശ്യമുള്ള ദിവസം: " + dt + "\n🏥 ഹോസ്പിറ്റൽ: " + VAL.rhs
@@ -281,6 +282,7 @@
       if (!BST.grp) { g.classList.add("inv"); bad = g; }
       w.querySelectorAll(".zbfs input,.zbfs select").forEach(function (el) { if (el.closest("[hidden]")) return; var v = (el.value || "").trim(), ok = !!v; if (ok && el.name === "m") ok = v.replace(/\D/g, "").length >= 10; if (!ok) { el.classList.add("inv"); bad = bad || el; } });
       if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); toast(T("എല്ലാ വിവരങ്ങളും പൂരിപ്പിക്കൂ", "Please fill in all the details")); return; }
+      if (window.zConsent && !zConsent.ok(w)) return;
       var keep = getDonor(), me = { n: VAL.n, h: VAL.h, m: VAL.m, g: BST.grp, bp: VAL.bp, bpo: VAL.bpo, bl: VAL.bl, bd: VAL.bl === "lt3" ? VAL.bd : "" };
       var BLL = { lt3: T("3 മാസത്തിനുള്ളിൽ", "Within 3 months"), gt3: T("3 മാസത്തിന് മുമ്പ്", "Over 3 months ago"), never: T("ഇതുവരെ കൊടുത്തിട്ടില്ല", "Never") }, bplace = plc("bp", "bpo"), last = (BLL[VAL.bl] || "") + (VAL.bl === "lt3" && VAL.bd ? " (" + fmtD(new Date(VAL.bd)) + ")" : "");
       sendWA("blood_donor", { Name: VAL.n, House: VAL.h, Mobile: VAL.m, Group: BST.grp, Place: bplace, LastDonation: last },

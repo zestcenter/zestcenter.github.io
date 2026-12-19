@@ -23,6 +23,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
   var SB = "https://lauftdyrlnhbimqokgye.supabase.co/rest/v1/rpc/";
   var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxhdWZ0ZHlybG5oYmltcW9rZ3llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5ODQ4MTEsImV4cCI6MjEwOTU2MDgxMX0.ysNN5nbJrBevp6SNiyVMB0RUhsdJrUli0dn5FRKD8qk";
   var GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSce8eDmKZwhRSEmUfslZPudFT6VcYH2KHYF39ttL_CMp0tCqA/formResponse";
+  var BG = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
   var CLUBS = ["ZEST LIBRARY CLUB", "ZEST KIDS CLUB", "GOLDEN BOYS CLUB", "GOLDEN GIRLS CLUB", "SENIOR CITIZEN CLUB", "ZEST LADIES CLUB", "ZEST FITNESS CLUB", "IDEAL STUDENTS BATCH", "OTHER"];
 
   var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -129,74 +130,212 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       .then(function (r) { if (!r.ok) throw new Error("server"); return r.json(); });
   }
 
+  var ML = (get("zestLang") || "ml") === "ml";
+  function L(en, ml) { return ML ? ml : en; }
+  /* messages are written "മലയാളം (English)" – show only the language the app is in */
+  function msg(t) { var m = /^([\s\S]*?)\s*\(([^()]*)\)\s*$/.exec(t); return m ? (ML ? m[1] : m[2]) : t; }
+  function fld(ic, label, inner, req, cls) {
+    inner = inner.replace(/<(input|textarea)(?![^>]*placeholder)/g, '<$1 placeholder=" "');
+    return '<label class="zg-fl' + (cls ? " " + cls : "") + '"><i aria-hidden="true">' + ic + "</i>" + inner + '<span class="zg-lb">' + label + (req ? ' <b class="zg-rq">*</b>' : "") + "</span></label>";
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".zg-eye"); if (!b) return; var i = b.parentNode.querySelector("input"); i.type = i.type === "password" ? "text" : "password"; b.classList.toggle("on", i.type === "text"); });
   var css = "html.zg-lock body>*:not(#zgate){display:none!important}" +
-    "#zgate{position:fixed;inset:0;z-index:9999;overflow-y:auto;background:linear-gradient(160deg,#1380b8 0%,#0b3d5c 100%);font-family:Inter,'Noto Sans Malayalam',system-ui,sans-serif;color:#1c2a32;padding:calc(1.5rem + env(safe-area-inset-top)) 1.1rem calc(1.5rem + env(safe-area-inset-bottom))}" +
-    ".zg-w{max-width:26rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1rem}" +
-    ".zg-logo{width:5rem;height:5rem;border-radius:1.3rem;background:#fff;box-shadow:0 .8rem 1.8rem rgba(0,20,40,.35);overflow:hidden}.zg-logo img{width:100%;height:100%;display:block}" +
-    ".zg-h{margin:0;color:#fff;font:800 1.6rem/1.2 Inter,sans-serif;letter-spacing:.03em;text-align:center}" +
-    ".zg-s{margin:-.6rem 0 0;color:#dff0fa;font-size:.9rem;text-align:center}" +
-    ".zg-c{width:100%;background:#fff;border-radius:1.3rem;padding:1.2rem 1.1rem 1.3rem;box-shadow:0 1rem 2.2rem rgba(0,20,40,.25)}" +
-    ".zg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;padding:.3rem;margin:0 0 1rem;border-radius:999px;background:#eef6fb}" +
-    ".zg-tab{min-height:2.6rem;border:0;border-radius:999px;background:none;color:#52636d;font:700 .85rem/1 Inter,sans-serif;letter-spacing:.04em;cursor:pointer}" +
-    ".zg-tab[aria-selected=true]{background:#1380b8;color:#fff}" +
-    ".zg-f{display:flex;flex-direction:column;gap:.8rem}.zg-f[hidden]{display:none}" +
-    ".zg-f label{display:flex;flex-direction:column;gap:.35rem;font-size:.88rem;font-weight:600;color:#1c2a32}" +
-    ".zg-f input,.zg-f select,.zg-f textarea{width:100%;min-height:2.9rem;padding:.65rem .85rem;border:1px solid #bcd8e8;border-radius:.8rem;background:#fff;color:#1c2a32;font:400 1rem/1.4 Inter,'Noto Sans Malayalam',sans-serif}" +
-    ".zg-f textarea{min-height:5rem;resize:vertical}" +
-    ".zg-f input:focus,.zg-f select:focus,.zg-f textarea:focus{outline:2px solid #3fa7d6;outline-offset:1px;border-color:#3fa7d6}" +
-    ".zg-b{min-height:3.1rem;border:0;border-radius:999px;background:#ffc44d;color:#1c2a32;font:800 .95rem/1 Inter,sans-serif;letter-spacing:.06em;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%}" +
-    ".zg-b.blue{background:#1380b8;color:#fff}.zg-b.zg-wa{background:#25D366;color:#073b1d}.zg-b[disabled]{opacity:.6}" +
-    ".zg-e{margin:0;padding:.6rem .8rem;border-radius:.7rem;background:#fdeee2;color:#8a3a10;font-size:.85rem}.zg-e[hidden]{display:none}" +
-    ".zg-n{margin:0;font-size:.75rem;line-height:1.5;color:#52636d}" +
-    ".zg-cr{display:flex;flex-direction:column;gap:.5rem;padding:.9rem 1rem;border-radius:1rem;background:#eef6fb}" +
+    "#zgate{position:fixed;inset:0;z-index:9999;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#fff;font-family:Inter,'Noto Sans Malayalam',system-ui,sans-serif;color:#0b2a3d;padding:0 1.3rem calc(.4rem + env(safe-area-inset-bottom))}" +
+    "#zgate:before{display:none;content:'';position:fixed;left:50%;top:-14rem;width:34rem;height:26rem;margin-left:-17rem;border-radius:50%;background:radial-gradient(ellipse at center,rgba(63,167,214,.26),rgba(63,167,214,.08) 55%,transparent 72%);pointer-events:none;animation:zgF 14s ease-in-out infinite alternate}" +
+    "#zgate:after{content:'';position:fixed;right:-9rem;bottom:-9rem;width:20rem;height:20rem;border-radius:50%;background:radial-gradient(circle,rgba(255,196,77,.2),transparent 68%);pointer-events:none}" +
+    "@keyframes zgF{from{transform:translateX(-1.5rem)}to{transform:translateX(1.5rem)}}" +
+    ".zg-w{position:relative;z-index:1;max-width:26rem;margin:0 auto;display:flex;flex-direction:column;gap:.9rem;min-height:100vh}" +
+    ".zg-top{position:relative;flex:1 1 auto;min-height:11rem;margin:0 -1.3rem;padding:calc(2rem + env(safe-area-inset-top)) 1.3rem 4.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#3fb0e6 0%,transparent 55%),linear-gradient(160deg,#0f86c3 0%,#0a5a8c 55%,#073a63 100%)}" +
+    ".zg-top s{position:absolute;bottom:3rem;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);animation:zgBb linear infinite;pointer-events:none}" +
+    ".zg-top s:nth-of-type(1){left:8%;width:.9rem;height:.9rem;animation-duration:9s}.zg-top s:nth-of-type(2){left:22%;width:.5rem;height:.5rem;animation-duration:7s;animation-delay:-3s}.zg-top s:nth-of-type(3){left:78%;width:1.2rem;height:1.2rem;animation-duration:11s;animation-delay:-5s}.zg-top s:nth-of-type(4){left:90%;width:.6rem;height:.6rem;animation-duration:8s;animation-delay:-2s}.zg-top s:nth-of-type(5){left:62%;width:.45rem;height:.45rem;animation-duration:10s;animation-delay:-7s}.zg-top s:nth-of-type(6){left:38%;width:.7rem;height:.7rem;animation-duration:12s;animation-delay:-4s}" +
+    "@keyframes zgBb{from{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}to{transform:translateY(-16rem) scale(1.2);opacity:0}}" +
+    ".zg-wv{position:absolute;left:0;right:0;bottom:-1px;height:3.4rem;overflow:hidden;pointer-events:none}.zg-wv i{position:absolute;left:0;bottom:0;width:200%;height:100%;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.5' d='M0 50C200 0 400 100 600 50S1000 0 1200 50V100H0Z'/%3E%3C/svg%3E\") repeat-x;background-size:50% 100%;animation:zgWv 11s linear infinite}.zg-wv i+i{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 62C150 100 450 20 600 62S1050 100 1200 62V100H0Z'/%3E%3C/svg%3E\");animation-duration:7s;animation-direction:reverse}@keyframes zgWv{to{transform:translateX(-50%)}}" +
+    ".zg-mk{--o:8.6rem;position:relative;width:var(--o);height:var(--o);display:grid;place-items:center;margin:.2rem 0;transition:width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1);animation:zgFl 6s ease-in-out infinite}" +
+    "#zgate.zg-in .zg-mk{--o:6.6rem}#zgate.zg-s2 .zg-mk{--o:4.8rem}" +
+    ".zg-mk:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#fff,#e4f3fc);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 1.3rem 2.6rem rgba(0,25,60,.38),0 0 0 .55rem rgba(255,255,255,.16),0 0 0 1.1rem rgba(255,255,255,.08);animation:zgMo 8s ease-in-out infinite}" +
+    ".zg-mk:after{content:'';position:absolute;inset:-16%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.55);animation:zgSp 22s linear infinite}" +
+    ".zg-mk u{position:absolute;inset:-16%;border-radius:50%;animation:zgSp 7s linear infinite;text-decoration:none}.zg-mk u:before{content:'';position:absolute;top:0;left:50%;width:.6rem;height:.6rem;margin:-.3rem 0 0 -.3rem;border-radius:50%;background:#ffc44d;box-shadow:0 0 .9rem 2px #ffc44d}" +
+    ".zg-mk img{position:relative;z-index:1;width:74%;height:74%;border-radius:24%}" +
+    "@keyframes zgMo{0%,100%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%;transform:rotate(0)}33%{border-radius:44% 56% 42% 58%/56% 44% 58% 42%;transform:rotate(6deg)}66%{border-radius:52% 48% 60% 40%/42% 58% 46% 54%;transform:rotate(-5deg)}}@keyframes zgSp{to{transform:rotate(360deg)}}@keyframes zgFl{50%{transform:translateY(-.5rem)}}@media (prefers-reduced-motion:reduce){.zg-mk,.zg-mk:before,.zg-mk:after,.zg-mk u,.zg-top s,.zg-wv i{animation:none}}" +
+    ".zg-h{position:relative;z-index:1;margin:0;color:#fff;text-shadow:0 2px 10px rgba(0,30,60,.35);font:800 .98rem/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;display:none}#zgate.zg-in .zg-h{display:block}" +
+    ".zg-s{display:none}" +
+    ".zg-c{position:relative;width:100%;box-sizing:border-box;flex:none;display:flex;flex-direction:column;animation:zgUp .5s cubic-bezier(.2,.8,.2,1) both}" +
+    "@keyframes zgUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.zg-c{animation:none}}" +
+    ".zgt-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;padding:.28rem;margin:.1rem 0 1rem;border-radius:999px;background:#eef5fa}" +
+    ".zgt-tab{min-height:2.5rem;border:0;border-radius:999px;background:none;color:#5b707c;font:800 .8rem/1 Inter,'Noto Sans Malayalam',sans-serif;letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s}" +
+    ".zgt-tab[aria-selected=true]{background:#fff;color:#0b5d93;box-shadow:0 .2rem .7rem rgba(11,60,100,.14)}" +
+    ".zg-f{display:flex;flex-direction:column;gap:.85rem}.zg-f[hidden]{display:none}" +
+    ".zg-prog{display:flex;align-items:center;gap:.8rem;min-height:2.4rem}" +
+    ".zg-bk{flex:none;width:2.4rem;height:2.4rem;border:0;border-radius:50%;background:#eef5fa;color:#0b5d93;font-size:1.15rem;font-weight:800;cursor:pointer;display:grid;place-items:center;transition:opacity .2s,transform .2s}.zg-bk[hidden]{display:grid;visibility:hidden}.zg-bk:active{transform:scale(.92)}" +
+    ".zg-bar{flex:1;display:flex;gap:.4rem}.zg-bar i{flex:1;height:.3rem;border-radius:9px;background:#e3eef6;position:relative;overflow:hidden}.zg-bar i:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b5d93,#3fa7d6);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.zg-bar i.on:after{transform:none}" +
+    ".zg-pt{flex:none;font:800 .78rem/1 Inter,sans-serif;letter-spacing:.08em;color:#0b5d93;min-width:2rem;text-align:right}" +
+    ".zg-ttl,.zg-sb{display:none}.zg-ttl-x{margin:.5rem 0 0;font:700 25px/1.3 Manjari,Inter,'Noto Sans Malayalam',sans-serif;color:#0b2a3d;letter-spacing:.01em}" +
+    ".zg-sb{margin:-.5rem 0 .2rem;font:400 14.5px/1.5 Inter,'Noto Sans Malayalam',sans-serif;color:#6a8190}" +
+    ".zg-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:-.15rem 0 .1rem}.zg-chips:empty{display:none}.zg-chips span{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:999px;background:#eaf4fb;border:1px solid #d3e7f4;color:#0b4f7c;font:700 .8rem/1 Inter,'Noto Sans Malayalam',sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".zg-step{display:none;flex-direction:column;gap:.85rem}.zg-step.on{display:flex;animation:zgIn .42s cubic-bezier(.2,.8,.2,1) both}" +
+    "@keyframes zgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}" +
+    ".zg-fl{position:relative;display:block;min-width:0}" +
+    ".zg-fl>i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-style:normal;font-size:1.1rem;line-height:1;pointer-events:none;z-index:1}.zg-fl.ta>i{top:1.6rem;transform:none}" +
+    ".zg-f input,.zg-f select,.zg-f textarea{display:block;width:100%;box-sizing:border-box;min-height:3.75rem;padding:1.5rem 1rem .45rem 2.9rem;border:1.5px solid #e1ecf4;border-radius:1.15rem;background:#f4f9fd;color:#0b2a3d;font:600 1rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;transition:border-color .18s,box-shadow .18s,background .18s;-webkit-appearance:none;appearance:none}" +
+    ".zg-f textarea{min-height:6rem;padding-top:1.75rem;resize:none}" +
+    ".zg-f select{padding-right:2.6rem;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231380b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right .85rem center;background-size:1.1rem}" +
+    ".zg-f input:focus,.zg-f select:focus,.zg-f textarea:focus{outline:none;border-color:#1380b8;background:#fff;box-shadow:0 0 0 .28rem rgba(19,128,184,.14)}" +
+    ".zg-lb{position:absolute;left:2.9rem;top:50%;transform:translateY(-50%);max-width:calc(100% - 4.2rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem;font-weight:500;color:#7d93a0;pointer-events:none;transition:top .18s,font-size .18s,color .18s,transform .18s}" +
+    ".zg-fl.ta .zg-lb{top:1.25rem;transform:none}" +
+    ".zg-fl input:focus~.zg-lb,.zg-fl input:not(:placeholder-shown)~.zg-lb,.zg-fl textarea:focus~.zg-lb,.zg-fl textarea:not(:placeholder-shown)~.zg-lb,.zg-fl.sel .zg-lb{top:.55rem;transform:none;font-size:.66rem;font-weight:800;letter-spacing:.04em;color:#1380b8}" +
+    ".zg-rq{color:#e0352b;font-weight:800}" +
+    ".zg-fl.bad input,.zg-fl.bad select{border-color:#e0352b;background:#fff6f4;animation:zgSh .35s}.zg-fl.bad .zg-lb{color:#e0352b!important}@keyframes zgSh{25%{transform:translateX(-5px)}60%{transform:translateX(5px)}}" +
+    ".zg-r2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}" +
+    ".zg-f input[type=password]{padding-right:3rem}.zg-eye{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);width:2.4rem;height:2.4rem;border:0;border-radius:.8rem;background:none;font-size:1.05rem;cursor:pointer;opacity:.7;z-index:2}.zg-eye.on{opacity:1;background:#e4f1f9}" +
+    ".zg-wel{display:flex;flex-direction:column;gap:.7rem;text-align:center}.zg-wel[hidden]{display:none}" +
+    ".zg-wt{margin:0;font:700 28px/1.3 Manjari,Inter,'Noto Sans Malayalam',sans-serif;color:#0b2a3d;letter-spacing:.01em;animation:zgIn .7s .15s cubic-bezier(.2,.8,.2,1) both}" +
+    ".zg-ws{margin:0;font:400 14.5px/1.5 Inter,'Noto Sans Malayalam',sans-serif;color:#6a8190;animation:zgIn .7s .3s cubic-bezier(.2,.8,.2,1) both}" +
+    ".zg-wel .zg-nav{animation:zgIn .7s .45s cubic-bezier(.2,.8,.2,1) both}" +
+    ".zg-step.on .zg-fl,.zg-step.on .zg-r2,.zg-step.on .zg-chips span{animation:zgFd .55s cubic-bezier(.2,.8,.2,1) both}.zg-step.on>:nth-child(2){animation-delay:.07s}.zg-step.on>:nth-child(3){animation-delay:.14s}.zg-step.on>:nth-child(4){animation-delay:.21s}.zg-step.on>:nth-child(5){animation-delay:.28s}" +
+    "@keyframes zgFd{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}" +
+    ".zg-fl:focus-within>i{animation:zgBn .45s}@keyframes zgBn{40%{transform:translateY(-50%) scale(1.35) rotate(-8deg)}}.zg-fl.ta:focus-within>i{animation:none}" +
+    ".zg-fl:focus-within{transform:translateY(-1px)}.zg-fl{transition:transform .18s}" +
+    ".zg-nav{position:sticky;bottom:0;z-index:3;margin:.3rem -1.3rem 0;padding:1.2rem 1.3rem calc(.8rem + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 38%)}" +
+    ".zg-b{position:relative;overflow:hidden;min-height:3.6rem;border:0;border-radius:999px;background:linear-gradient(135deg,#0a4a78,#1380b8 70%,#2aa0d8);color:#fff;font:800 .95rem/1 Inter,'Noto Sans Malayalam',sans-serif;letter-spacing:.08em;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;box-shadow:0 .8rem 1.5rem rgba(11,93,147,.34);transition:transform .12s}" +
+    ".zg-b:after{content:'';position:absolute;top:0;bottom:0;width:36%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:zgSh2 3.8s ease-in-out infinite}@keyframes zgSh2{0%,55%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){.zg-b:after{animation:none}}" +
+    ".zg-b.zg-wa{background:#25D366;color:#073b1d;box-shadow:none}.zg-b:active{transform:scale(.98)}.zg-b[disabled]{opacity:.6}" +
+    "#zgNx:after,#zgLogB:after,#zgGs:after{content:'\\2192';position:static;width:auto;background:none;transform:none;animation:none;font-size:1.2rem;letter-spacing:0;left:auto}" +
+    ".zg-e{margin:0;padding:.65rem .85rem;border-radius:.9rem;background:#fff1ec;border:1px solid #f4c9b6;color:#8a3a10;font-size:.85rem;font-weight:600;line-height:1.45}.zg-e[hidden]{display:none}" +
+    ".zg-n{margin:0;font-size:14.5px;line-height:1.55;color:#6a8190}.zg-c2{margin:-.2rem 0 .6rem}" +
+    ".zg-cr[hidden]{display:none}" +
+    ".zg-cr{display:flex;flex-direction:column;gap:.55rem;padding:.95rem 1rem;border-radius:1.1rem;background:#eef6fb;border:1px dashed #b9d8ea}" +
     ".zg-cr div{display:flex;justify-content:space-between;gap:.75rem;font-size:.9rem}.zg-cr span{color:#52636d}.zg-cr b{color:#0b3d5c;word-break:break-word;text-align:right}" +
-    ".zg-l{display:block;width:100%;min-height:2.75rem;border:0;background:none;color:#1380b8;font:600 .88rem/1.3 Inter,sans-serif;text-align:center;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.4rem}" +
-    ".zg-ok{margin:0 0 .3rem;font:700 1.1rem/1.4 Inter,sans-serif;color:#1c2a32;text-align:center}";
+    ".zg-l{display:block;width:100%;min-height:2.75rem;border:0;background:none;color:#0b6aa3;font:700 .88rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;text-align:center;text-decoration:none;cursor:pointer;padding:.4rem}" +
+    ".zg-ok{margin:.4rem 0 0;font:700 25px/1.3 Manjari,Inter,'Noto Sans Malayalam',sans-serif;color:#0b2a3d;letter-spacing:.01em}" +
+    ".zg-intro{display:flex;flex-direction:column;gap:.2rem;margin:.4rem 0 .3rem}.zg-intro b{font:700 25px/1.3 Manjari,Inter,'Noto Sans Malayalam',sans-serif;color:#0b2a3d;letter-spacing:.01em}.zg-intro span{font:400 14.5px/1.5 Inter,'Noto Sans Malayalam',sans-serif;color:#6a8190}" +
+    ".zg-badge{align-self:flex-start;padding:.28rem .75rem;border-radius:999px;background:#fff4d6;color:#8a5a00;font:800 .68rem/1.2 Inter,sans-serif;letter-spacing:.1em;margin:.6rem 0 .2rem}" +
+    ".zg-chk{width:4.4rem;height:4.4rem;margin:.6rem 0 .3rem;border-radius:50%;background:linear-gradient(135deg,#1f9d60,#2bb673);color:#fff;display:grid;place-items:center;font-size:2.2rem;font-weight:800;box-shadow:0 .8rem 1.4rem rgba(31,157,96,.34);animation:zgPop .55s cubic-bezier(.2,1.4,.4,1) both}@keyframes zgPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}";
 
+  css += "#zgate{background:#fff}" +
+    "#zgate:after{display:none}" +
+    ".zg-w{gap:.85rem}" +
+    ".zg-top{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 1 auto;min-height:15rem;margin:0 -1.3rem;padding:calc(1.4rem + env(safe-area-inset-top)) 0 0;background:linear-gradient(180deg,#f2f8fd,#fff);overflow:hidden;gap:0;text-align:left}" +
+    ".zg-top:before,.zg-top:after{display:none}" +
+    "#zgate.zg-in .zg-top{display:none}" +
+    ".zg-map{position:relative;height:100%;max-height:27rem;min-height:15rem;aspect-ratio:316/564;margin:0 auto}.zg-map svg{width:100%;height:100%;display:block;overflow:visible}" +
+    ".zg-r1{transform-origin:center;transform-box:fill-box;animation:zgPl 2.6s ease-out infinite}@keyframes zgPl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}" +
+    ".zg-tag{position:absolute;transform:translate(-64%,2.1rem);padding:.55rem .85rem;border-radius:.9rem;background:#0b2a3d;color:#fff;font:700 .78rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;white-space:nowrap;box-shadow:0 .6rem 1.4rem rgba(11,42,61,.3)}.zg-tag b{display:block;font:800 .6rem/1.3 Inter,sans-serif;letter-spacing:.2em;color:#ffb320}" +
+    ".zg-wel{text-align:left;align-items:stretch;gap:.5rem}" +
+    ".zg-wlg{width:4rem;height:4rem;border-radius:1.25rem;background:#fff;display:grid;place-items:center;box-shadow:0 .6rem 1.5rem rgba(11,60,100,.2);animation:zgIn .6s cubic-bezier(.2,.8,.2,1) both}.zg-wlg img{width:3rem;height:3rem;border-radius:.9rem}" +
+    ".zg-za{margin-top:.35rem;font:800 .72rem/1 Inter,sans-serif;letter-spacing:.22em;color:#6a8190}" +
+    ".zg-wt{font:800 34px/1.25 Manjari,Inter,'Noto Sans Malayalam',sans-serif;color:#0b2a3d;margin:0}.zg-wt span{color:#1380b8}" +
+    ".zg-ws{color:#6a8190}" +
+    "#zgGs{background:#0b2a3d;box-shadow:0 .9rem 1.8rem rgba(11,42,61,.3)}" +
+    ".zg-mc{position:relative;flex:none;height:7rem;border-radius:1.5rem;overflow:hidden;background:linear-gradient(135deg,#e8f3fb,#d4e9f8);border:1px solid #bcd9ec;box-shadow:0 .6rem 1.6rem rgba(11,60,100,.12)}.zg-mc svg{position:absolute;inset:0;width:100%;height:100%}" +
+    ".zg-mt{position:absolute;left:1.1rem;bottom:.9rem;font:800 .8rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;color:#0b4f7c}.zg-mt b{display:block;font:800 .62rem/1.3 Inter,sans-serif;letter-spacing:.2em;color:#d98e00}" +
+    ".zg-lsw{align-self:center;display:inline-flex;padding:.2rem;border-radius:999px;background:#fff;border:1.5px solid #bcd9ec;box-shadow:0 .25rem .8rem rgba(11,60,100,.12);margin:.1rem 0 .35rem}.zg-lsw button{border:0;background:none;padding:.32rem .85rem;border-radius:999px;color:#0b5d93;font:800 .78rem/1.2 Inter,'Noto Sans Malayalam',sans-serif;cursor:pointer}.zg-lsw button.on{background:linear-gradient(135deg,#0a4a78,#1380b8);color:#fff}" +
+    ".zg-f input,.zg-f select,.zg-f textarea{background:#fff;border-color:#bcd9ec}" +
+    ".zg-lb small{margin-left:.35rem;font-size:.62rem;font-weight:500;color:#9ab0bd}" +
+    ".zg-fl.two .zg-lb{white-space:normal;line-height:1.1;font-size:.86rem}.zg-fl.two .zg-lb small{display:block;margin:0}" +
+    ".zg-fl.two input:focus~.zg-lb small,.zg-fl.two input:not(:placeholder-shown)~.zg-lb small{display:none}" +
+    ".zg-nt{display:flex;gap:.85rem;align-items:center;padding:.95rem 1.1rem;border-radius:1.25rem;background:linear-gradient(135deg,#eaf4fb,#f6fbff);border:1px solid #cfe3f1;color:#0b4f7c;font:600 .82rem/1.55 Inter,'Noto Sans Malayalam',sans-serif}.zg-nt em{flex:none;width:2.7rem;height:2.7rem;border-radius:.9rem;background:#0b2a3d;display:grid;place-items:center;font-style:normal;font-size:1.2rem}.zg-nt b{display:block;font:800 .62rem/1.3 Inter,sans-serif;letter-spacing:.2em;color:#d98e00;margin-bottom:.1rem}" +
+    "#zgate .zc-box .zc-l{background:none;border:0;padding:0}#zgate .zc-box.on .zc-l,#zgate .zc-box.bad .zc-l{background:none}#zgate .zc-box{margin:.2rem 0 0}" +
+    ".zg-rd{align-self:flex-start;margin:-.4rem 0 0 2.15rem;padding:.4rem .85rem;border-radius:999px;border:1px solid #bcdcee;background:#eaf5fc;color:#0b6aa3;font:700 .72rem/1.2 Inter,'Noto Sans Malayalam',sans-serif;cursor:pointer}" +
+    ".zg-tc{gap:.9rem;padding-top:calc(2rem + env(safe-area-inset-top))}.zg-lgrow{display:flex;align-items:center;gap:.7rem}.zg-lgrow img{width:2.6rem;height:2.6rem;border-radius:.8rem;box-shadow:0 .3rem .9rem rgba(11,60,100,.2)}.zg-lgrow b{font:800 .8rem/1 Inter,sans-serif;letter-spacing:.22em;color:#0b2a3d}";
+
+  var MAPD = "M7.1 15.3 C5.1 23.2 16.9 43.9 23.6 59.0 C30.3 74.1 39.3 93.4 47.2 106.2 C55.1 119.0 62.9 124.9 70.8 135.7 C78.7 146.5 86.5 159.3 94.4 171.1 C102.3 182.9 110.1 194.7 118.0 206.5 C125.9 218.3 134.7 229.1 141.6 241.9 C148.5 254.7 154.4 270.4 159.3 283.2 C164.2 296.0 168.2 306.8 171.1 318.6 C174.1 330.4 175.0 342.2 177.0 354.0 C179.0 365.8 179.9 376.6 182.9 389.4 C185.8 402.2 189.8 417.9 194.7 430.7 C199.6 443.5 206.5 454.3 212.4 466.1 C218.3 477.9 222.2 489.7 230.1 501.5 C238.0 513.3 252.3 530.0 259.6 536.9 C266.9 543.8 268.8 546.7 273.8 542.8 C278.7 538.9 288.5 525.1 289.1 513.3 C289.7 501.5 281.2 485.8 277.3 472.0 C273.4 458.2 264.5 444.5 265.5 430.7 C266.5 416.9 279.3 403.2 283.2 389.4 C287.1 375.6 292.1 359.9 289.1 348.1 C286.2 336.3 273.4 331.4 265.5 318.6 C257.6 305.8 250.7 283.2 241.9 271.4 C233.0 259.6 221.2 255.7 212.4 247.8 C203.5 239.9 192.7 235.0 188.8 224.2 C184.9 213.4 187.8 195.7 188.8 182.9 C189.8 170.1 200.6 157.3 194.7 147.5 C188.8 137.7 165.2 131.8 153.4 123.9 C141.6 116.0 133.7 111.1 123.9 100.3 C114.1 89.5 104.2 68.8 94.4 59.0 C84.6 49.2 74.7 49.2 64.9 41.3 C55.1 33.4 45.0 16.1 35.4 11.8 C25.8 7.5 9.0 7.5 7.1 15.3Z", MPX = 141.6, MPY = 174.6, MW = 316, MH = 564, MID = 0;
+  function mapSvg(zoom, col, op) {
+    var n = ++MID, vb = zoom ? (MPX - 130) + " " + (MPY - 52) + " 260 104" : "0 0 " + MW + " " + MH, sp = zoom ? 6 : 7;
+    return '<svg viewBox="' + vb + '" preserveAspectRatio="' + (zoom ? "xMidYMid slice" : "xMidYMid meet") + '" aria-hidden="true"><defs><clipPath id="zk' + n + '"><path d="' + MAPD + '"/></clipPath><pattern id="zp' + n + '" width="' + sp + '" height="' + sp + '" patternUnits="userSpaceOnUse"><circle cx="' + sp / 2 + '" cy="' + sp / 2 + '" r="' + (zoom ? 1.6 : 1.7) + '" fill="' + col + '"/></pattern><radialGradient id="zg' + n + '"><stop offset="0" stop-color="#ffb320" stop-opacity=".6"/><stop offset="1" stop-color="#ffb320" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect x="-50" y="-50" width="' + (MW + 100) + '" height="' + (MH + 100) + '" fill="url(#zp' + n + ')" clip-path="url(#zk' + n + ')" opacity="' + op + '"/><circle cx="' + MPX + '" cy="' + MPY + '" r="80" fill="url(#zg' + n + ')" clip-path="url(#zk' + n + ')"/>' +
+      '<circle class="zg-r1" cx="' + MPX + '" cy="' + MPY + '" r="' + (zoom ? 36 : 40) + '" fill="none" stroke="#ffb320" stroke-width="1.4" opacity=".6"/><circle cx="' + MPX + '" cy="' + MPY + '" r="' + (zoom ? 22 : 24) + '" fill="none" stroke="#ffb320" stroke-width="1.6" opacity=".9"/><circle cx="' + MPX + '" cy="' + MPY + '" r="10" fill="#ffb320"/><circle cx="' + MPX + '" cy="' + MPY + '" r="4" fill="#fff"/></svg>';
+  }
+  function HEROF() { return '<div class="zg-top"><div class="zg-map">' + mapSvg(0, "#1380b8", ".55") + '<div class="zg-tag" style="left:' + (MPX / MW * 100).toFixed(1) + '%;top:' + (MPY / MH * 100).toFixed(1) + '%"><b>ZEST CENTRE</b>' + (ML ? "കോടഞ്ചേരി, കോഴിക്കോട്" : "Kodencheri, Kozhikode") + "</div></div></div>"; }
+  function MC() { return '<div class="zg-mc">' + mapSvg(1, "#1380b8", ".7") + '<div class="zg-mt"><b>ZEST APP</b>' + (ML ? "നാട് വളരാൻ നാടിനൊപ്പം" : "Growing together with our land") + "</div></div>"; }
   function build() {
     if (document.getElementById("zgate")) return;
-    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Zest App sign in");
+    var st = document.createElement("style"); st.id = "zgcss"; st.textContent = css; document.head.appendChild(st);
+    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Zest App sign in"); g.setAttribute("data-noi18n", "");
     var opts = CLUBS.map(function (c) { return '<option value="' + c + '">' + c + "</option>"; }).join("");
+    var club = '<select name="club"><option value="" selected>' + L("Select", "തിരഞ്ഞെടുക്കുക") + "</option>" + opts + "</select>";
+    var hero = HEROF();
     g.innerHTML =
-      '<div class="zg-w"><div class="zg-logo"><img src="/icons/icon-192.png" alt="Zest App"></div>' +
-      '<h1 class="zg-h">Zest App</h1><p class="zg-s">നാട് വളരാൻ നാടിനൊപ്പം</p>' +
+      '<div class="zg-w">' + hero +
       '<div class="zg-c" id="zgCard">' +
-      '<div class="zg-tabs" role="tablist"><button type="button" class="zg-tab" role="tab" aria-selected="true" id="zgT1">REGISTER</button><button type="button" class="zg-tab" role="tab" aria-selected="false" id="zgT2">LOGIN</button></div>' +
+      '<div class="zg-wel" id="zgWel"><div class="zg-wlg"><img src="/icons/icon-192.png" alt=""></div><div class="zg-za">ZEST APP</div><h2 class="zg-wt">' + (ML ? "നാട് വളരാൻ<br><span>നാടിനൊപ്പം</span>" : "Growing together<br><span>with our land</span>") + '</h2><p class="zg-ws">ZEST for Peace Charitable Trust</p><div class="zg-nav"><button class="zg-b" type="button" id="zgGs">GET STARTED</button></div></div>' +
+      '<div id="zgMain" hidden>' +
+      '<div class="zgt-tabs" role="tablist"><button type="button" class="zgt-tab" role="tab" aria-selected="true" id="zgT1">' + L("REGISTER", "രജിസ്റ്റർ") + '</button><button type="button" class="zgt-tab" role="tab" aria-selected="false" id="zgT2">' + L("LOGIN", "ലോഗിൻ") + "</button></div>" +
       '<form class="zg-f" id="zgReg" novalidate>' +
-      '<label><span>Name / പേര് <span style="color:#e0352b;font-weight:800">*</span></span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>' +
-      '<label><span>House Name / വീട്ടുപേര് <span style="color:#e0352b;font-weight:800">*</span></span><input name="house" type="text" required maxlength="120"></label>' +
-      '<label><span>Age / വയസ്സ് <span style="color:#e0352b;font-weight:800">*</span></span><input name="age" type="text" inputmode="numeric" required maxlength="3"></label>' +
-      '<label><span>Class / Course (if student)</span><input name="cls" type="text" maxlength="120"></label>' +
-      '<label><span>WhatsApp Number / വാട്സ്ആപ്പ് നമ്പർ <span style="color:#e0352b;font-weight:800">*</span></span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" required placeholder="e.g. 9876543210"></label>' +
-      '<label><span>Zest Clubൽ അംഗമാവാൻ താല്പര്യമുണ്ടോ? ഏതിലാണ്?</span><select name="club"><option value="" selected>Choose</option>' + opts + "</select></label>" +
-      '<label><span>Comments &amp; Suggestions / നിങ്ങളുടെ അഭിപ്രായങ്ങളും നിർദ്ദേശങ്ങളും</span><textarea name="fb" rows="3" maxlength="2000"></textarea></label>' +
-      '<p class="zg-e" id="zgRegE" hidden></p>' +
-      '<p class="zg-n">Your details are kept by ZEST for Peace for membership and are not shown publicly.</p>' +
-      '<button class="zg-b" type="submit" id="zgRegB">SUBMIT</button></form>' +
+      '<div class="zg-prog"><button class="zg-bk" type="button" id="zgBk" aria-label="Back" hidden>←</button><div class="zg-bar"><i class="on"></i><i></i></div><b class="zg-pt" id="zgPT">1/2</b></div>' + MC() +
+      '<h2 class="zg-ttl" id="zgTt">' + L("Registration", "രജിസ്ട്രേഷൻ") + "</h2>" +
+      '<p class="zg-sb" id="zgSb">' + L("Enter your personal details.", "നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ നൽകുക.") + "</p>" +
+      '<div class="zg-chips" id="zgCh"></div>' +
+      '<div class="zg-step on" data-s="1">' +
+      '<div class="zg-lsw" role="group" aria-label="Language"><button type="button" data-l="en" class="' + (ML ? "" : "on") + '">EN</button><button type="button" data-l="ml" class="' + (ML ? "on" : "") + '">അ</button></div>' +
+      fld("🙂", L("Name", "പേര്"), '<input name="name" type="text" autocomplete="name" required maxlength="80">', 1) +
+      fld("🏠", L("House name", "വീട്ടുപേര്"), '<input name="house" type="text" required maxlength="120">', 1) +
+      '<div class="zg-r2">' + fld("🎂", L("Age", "വയസ്സ്"), '<input name="age" type="text" inputmode="numeric" required maxlength="3">', 1) +
+      fld("🎓", L("Class", "ക്ലാസ് / കോഴ്സ്") + '<small>' + L("(if a student)", "(വിദ്യാർത്ഥിയാണെങ്കിൽ)") + "</small>", '<input name="cls" type="text" maxlength="120">', 0, "two") + "</div>" +
+      fld("🩸", L("Blood group (optional)", "ബ്ലഡ് ഗ്രൂപ്പ് (ഓപ്ഷണൽ)"), '<select name="blood"><option value="" selected>' + L("Select", "തിരഞ്ഞെടുക്കുക") + "</option>" + BG.map(function (b) { return '<option value="' + b + '">' + b + "</option>"; }).join("") + "</select>", 0, "sel") +
+      '<p class="zg-e" id="zgRegE1" hidden></p>' +
+      '<div class="zg-nt"><em>🔒</em><div><b>' + L("Only 2 steps", "2 ഘട്ടം മാത്രം") + "</b>" + L("Takes about a minute. Your details are kept safe.", "ഒരു മിനിറ്റ് മതി. നിങ്ങളുടെ വിവരങ്ങൾ സുരക്ഷിതമായി സൂക്ഷിക്കും.") + "</div></div>" +
+      '<div class="zg-nav"><button class="zg-b" type="button" id="zgNx">' + "NEXT" + "</button></div></div>" +
+      '<div class="zg-step" data-s="2">' +
+      fld("📱", L("WhatsApp number", "വാട്സ്ആപ്പ് നമ്പർ"), '<input name="wa" type="tel" inputmode="tel" autocomplete="tel" required>', 1) +
+      fld("🤝", L("ZEST Club (optional)", "ZEST ക്ലബ് (ഓപ്ഷണൽ)"), club, 0, "sel") +
+      fld("💬", L("Comments (optional)", "അഭിപ്രായങ്ങൾ (ഓപ്ഷണൽ)"), '<textarea name="fb" rows="3" maxlength="2000"></textarea>', 0, "ta") +
+      '<p class="zg-e" id="zgRegE" hidden></p>' + (window.zConsent ? zConsent.box(ML ? "ml" : "en") + '<button type="button" class="zg-rd" id="zgRd">📄 ' + (ML ? "നിബന്ധനകളും ഡാറ്റാ നയവും വായിക്കുക" : "Read Terms &amp; Data Policy") + "</button>" : "") +
+      '<div class="zg-nav"><button class="zg-b" type="submit" id="zgRegB">SUBMIT</button></div></div></form>' +
       '<form class="zg-f" id="zgLog" hidden novalidate>' +
-      '<label><span>Username / യൂസർനെയിം <span style="color:#e0352b;font-weight:800">*</span></span><input name="u" type="text" autocomplete="username" required></label>' +
-      '<label><span>Password / പാസ്‌വേഡ് <span style="color:#e0352b;font-weight:800">*</span></span><input name="p" type="password" autocomplete="current-password" required ></label>' +
+      '<div class="zg-intro"><b>' + L("Sign in", "ലോഗിൻ") + "</b><span>" + L("Sign in to continue.", "തുടരാൻ ലോഗിൻ ചെയ്യുക.") + "</span></div>" +
+      fld("🙂", L("Username", "യൂസർനെയിം"), '<input name="u" type="text" autocomplete="username" required>', 1) +
+      fld("🔑", L("Password", "പാസ്‌വേഡ്"), '<input name="p" type="password" autocomplete="current-password" required><button type="button" class="zg-eye" aria-label="Show password">👁</button>', 1) +
       '<p class="zg-e" id="zgLogE" hidden></p>' +
-      '<button class="zg-b blue" type="submit" id="zgLogB">LOGIN</button>' +
-      '<button type="button" class="zg-l" id="zgFg">Forgot login?</button></form>' +
+      '<button class="zg-b" type="submit" id="zgLogB">LOGIN</button>' +
+      '<button type="button" class="zg-l" id="zgFg">' + L("Forgot login?", "ലോഗിൻ മറന്നോ?") + "</button></form>" +
       '<form class="zg-f" id="zgRec" hidden novalidate>' +
-      '<p class="zg-ok" style="text-align:left;font-size:1rem">Forgot login?</p>' +
-      '<label><span>Registered WhatsApp Number / രജിസ്റ്റർ ചെയ്ത വാട്സ്ആപ്പ് നമ്പർ <span style="color:#e0352b;font-weight:800">*</span></span><input name="w" type="tel" inputmode="tel" autocomplete="tel" required placeholder="e.g. 9876543210"></label>' +
+      '<div class="zg-intro"><b>' + L("Account recovery", "ലോഗിൻ വിവരങ്ങൾ വീണ്ടെടുക്കുക") + "</b><span>" + L("Enter your registered WhatsApp number.", "രജിസ്റ്റർ ചെയ്ത വാട്സ്ആപ്പ് നമ്പർ നൽകുക.") + "</span></div>" +
+      fld("📱", L("Registered WhatsApp number", "രജിസ്റ്റർ ചെയ്ത വാട്സ്ആപ്പ് നമ്പർ"), '<input name="w" type="tel" inputmode="tel" autocomplete="tel" required>', 1) +
       '<p class="zg-e" id="zgRecE" hidden></p>' +
       '<div class="zg-cr" id="zgRecR" hidden></div>' +
-      '<button class="zg-b blue" type="submit" id="zgRecB">SHOW MY LOGIN</button>' +
-      '<button type="button" class="zg-l" id="zgBack">← Back to login</button></form>' +
-      "</div></div>";
+      '<button class="zg-b" type="submit" id="zgRecB">SHOW MY LOGIN</button>' +
+      '<button type="button" class="zg-l" id="zgBack">← ' + L("Back to login", "ലോഗിനിലേക്ക് മടങ്ങാം") + "</button></form>" +
+      "</div></div></div>";
     document.body.appendChild(g);
+    g.querySelector("#zgGs").addEventListener("click", function () { g.classList.add("zg-in"); g.querySelector("#zgWel").hidden = true; g.querySelector("#zgMain").hidden = false; g.scrollTo(0, 0); });
 
+    g.querySelector("#zgRd") && g.querySelector("#zgRd").addEventListener("click", function () { zConsent.open(ML ? "ml" : "en", g.querySelector(".zc-box")); });
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".zg-lsw button"); if (!b) return;
+      var l = b.getAttribute("data-l"); if ((l === "ml") === ML) return;
+      var f = g.querySelector("#zgReg").elements, keep = {}; ["name", "house", "age", "cls", "blood", "wa", "club", "fb"].forEach(function (k) { keep[k] = f[k] ? f[k].value : ""; });
+      set("zestLang", l); window.__zgLangSet = 1; ML = l === "ml";
+      g.remove(); var o = document.getElementById("zgcss"); if (o) o.remove(); build();
+      var n = document.getElementById("zgate"); n.classList.add("zg-in"); n.querySelector("#zgWel").hidden = true; n.querySelector("#zgMain").hidden = false;
+      var nf = n.querySelector("#zgReg").elements; for (var k in keep) if (nf[k]) nf[k].value = keep[k];
+    });
     var t1 = g.querySelector("#zgT1"), t2 = g.querySelector("#zgT2"), reg = g.querySelector("#zgReg"), log = g.querySelector("#zgLog");
     var rec = g.querySelector("#zgRec");
+    var step = 1, stepEls = reg.querySelectorAll(".zg-step"), barEls = reg.querySelectorAll(".zg-bar i"), PT = reg.querySelector("#zgPT"), TT = reg.querySelector("#zgTt"), SB = reg.querySelector("#zgSb"), CH = reg.querySelector("#zgCh"), BK = reg.querySelector("#zgBk");
+    function goStep(n) {
+      step = n; [].forEach.call(stepEls, function (e, i) { e.classList.toggle("on", i === n - 1); });
+      [].forEach.call(barEls, function (e, i) { e.classList.toggle("on", i < n); });
+      PT.textContent = n + "/2"; BK.hidden = n === 1; g.classList.toggle("zg-s2", n === 2);
+      if (n === 1) { TT.textContent = L("Registration", "രജിസ്ട്രേഷൻ"); SB.textContent = L("Enter your personal details.", "നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ നൽകുക."); CH.innerHTML = ""; }
+      else { var fe = reg.elements; TT.textContent = L("Contact details", "ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ"); SB.textContent = L("Provide your contact details and confirm consent.", "ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ നൽകി സമ്മതം സ്ഥിരീകരിക്കുക."); CH.innerHTML = "<span>🙂 " + esc(fe.name.value.trim()) + "</span><span>🏠 " + esc(fe.house.value.trim()) + "</span>"; }
+      g.scrollTo(0, 0);
+    }
+    function nextStep() {
+      var f = reg.elements, miss = 0;
+      [f.name, f.house, f.age].forEach(function (x) { var bad = !x.value.trim(); x.closest(".zg-fl").classList.toggle("bad", bad); if (bad) miss++; });
+      if (miss) { err(reg.querySelector("#zgRegE1"), L("Please fill in your name, house name and age. (Please fill in your name, house name and age.)", "പേര്, വീട്ടുപേര്, വയസ്സ് എന്നിവ നൽകൂ. (Please fill in your name, house name and age.)")); return; }
+      err(reg.querySelector("#zgRegE1"), ""); goStep(2);
+    }
+    reg.querySelector("#zgNx").addEventListener("click", nextStep);
+    reg.querySelector("#zgBk").addEventListener("click", function () { goStep(1); });
+    reg.addEventListener("input", function (e) { var l = e.target.closest && e.target.closest(".zg-fl"); if (l) l.classList.remove("bad"); var e1 = reg.querySelector("#zgRegE1"); if (!e1.hidden && !reg.querySelector(".zg-fl.bad")) err(e1, ""); });
+    reg.addEventListener("keydown", function (e) { if (e.key === "Enter" && step === 1 && e.target.tagName !== "TEXTAREA") { e.preventDefault(); nextStep(); } });
+    reg.addEventListener("submit", function (e) { if (step === 1) { e.preventDefault(); e.stopImmediatePropagation(); nextStep(); } }, true);
     function tab(i) { t1.setAttribute("aria-selected", i === 1); t2.setAttribute("aria-selected", i !== 1); reg.hidden = i !== 1; log.hidden = i !== 2; rec.hidden = i !== 3; }
     t1.addEventListener("click", function () { tab(1); });
     t2.addEventListener("click", function () { tab(2); });
     var TESTING = true; /* testing period: only the details form, no separate username / password */
-    if (TESTING) { g.querySelector(".zg-tabs").style.display = "none"; tab(1); } else if (get("zestUser")) tab(2);
+    if (TESTING) { g.querySelector(".zgt-tabs").style.display = "none"; tab(1); } else if (get("zestUser")) tab(2);
     g.querySelector("#zgFg").addEventListener("click", function () { tab(3); });
     g.querySelector("#zgBack").addEventListener("click", function () { tab(2); });
     rec.addEventListener("submit", function (e) {
@@ -220,8 +359,8 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
         .catch(function () { B.disabled = false; B.textContent = "SHOW MY LOGIN"; err(E, "വീണ്ടും ശ്രമിക്കുക. (Please try again.)"); });
     });
 
-    function err(el, msg) { el.textContent = msg; el.hidden = !msg; }
-    function unlock(name) { set("zestAuth", name); g.remove(); document.documentElement.classList.remove("zg-lock"); notif(); }
+    function err(el, m) { m = msg(m); el.textContent = m; el.hidden = !m; }
+    function unlock(name) { set("zestAuth", name); g.remove(); if (window.__zgLangSet && window.ZestLang && ZestLang.get() !== (ML ? "ml" : "en")) { ZestLang.set(ML ? "ml" : "en"); return; } document.documentElement.classList.remove("zg-lock"); notif(); }
 
     reg.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -229,6 +368,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       var name = f.name.value.trim().replace(/\s+/g, " "), d = digits(f.wa.value);
       if (!name || !f.house.value.trim() || !f.age.value.trim()) { err(E, "ദയവായി എല്ലാ ആവശ്യമായ കോളങ്ങളും പൂരിപ്പിക്കുക. (Please fill all required fields.)"); return; }
       if (d.length < 10 || d.length > 15) { err(E, "ശരിയായ WhatsApp നമ്പർ നൽകുക. (Enter a valid WhatsApp number.)"); return; }
+      if (window.zConsent && !zConsent.ok(reg)) { err(E, ""); return; }
       if (!navigator.onLine) { err(E, "Internet connection ആവശ്യമാണ്. (Please connect to the internet.)"); return; }
       err(E, ""); B.disabled = true; B.textContent = "SENDING…";
       rpc("zest_register", { p_name: name, p_house: "", p_age: "", p_class: "", p_whatsapp: f.wa.value, p_club: "", p_feedback: "" }) /* login only – the form details go to the Google Sheet */
@@ -237,14 +377,14 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
             var fd = new FormData();
             fd.append("entry.1632416990", name); fd.append("entry.1816773413", f.house.value.trim()); fd.append("entry.678258537", f.age.value.trim());
             fd.append("entry.2001662289", f.cls.value.trim() || "-"); fd.append("entry.143003087", f.wa.value.trim()); if (f.club.value) fd.append("entry.1402189304", f.club.value); fd.append("entry.402692972", f.fb.value.trim() || "-");
-            fetch(GFORM, { method: "POST", mode: "no-cors", body: fd }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, Comments: f.fb.value });
+            fetch(GFORM, { method: "POST", mode: "no-cors", body: fd }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, "Blood group": f.blood.value, Comments: f.fb.value });
           } catch (x) {}
           set("zestUser", name);
           if (TESTING) unlock(name); else done(name, "Zest@" + d.slice(-4), waNum(f.wa.value));
         })
         .catch(function () {
           if (TESTING && navigator.onLine) { /* e.g. number already registered – testers still get in; details still go to the Google Sheet */
-            try { var fd2 = new FormData(); fd2.append("entry.1632416990", name); fd2.append("entry.1816773413", f.house.value.trim()); fd2.append("entry.678258537", f.age.value.trim()); fd2.append("entry.2001662289", f.cls.value.trim() || "-"); fd2.append("entry.143003087", f.wa.value.trim()); if (f.club.value) fd2.append("entry.1402189304", f.club.value); fd2.append("entry.402692972", f.fb.value.trim() || "-"); fetch(GFORM, { method: "POST", mode: "no-cors", body: fd2 }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, Comments: f.fb.value }); } catch (x) {}
+            try { var fd2 = new FormData(); fd2.append("entry.1632416990", name); fd2.append("entry.1816773413", f.house.value.trim()); fd2.append("entry.678258537", f.age.value.trim()); fd2.append("entry.2001662289", f.cls.value.trim() || "-"); fd2.append("entry.143003087", f.wa.value.trim()); if (f.club.value) fd2.append("entry.1402189304", f.club.value); fd2.append("entry.402692972", f.fb.value.trim() || "-"); fetch(GFORM, { method: "POST", mode: "no-cors", body: fd2 }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, "Blood group": f.blood.value, Comments: f.fb.value }); } catch (x) {}
             set("zestUser", name); unlock(name); return; }
           B.disabled = false; B.textContent = "SUBMIT"; err(E, "Submit ചെയ്യാനായില്ല, വീണ്ടും ശ്രമിക്കുക. (Could not submit – please try again.)"); });
     });
@@ -252,7 +392,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     function done(name, pass, num) {
       var msg = "Zest App login\n\nUsername: " + name + "\nPassword: " + pass + "\n\nOpen the app: https://zestforpeace.com/app/";
       var card = g.querySelector("#zgCard");
-      card.innerHTML = '<div class="zg-f"><p class="zg-ok">നന്ദി! Registration complete ✓</p>' +
+      card.innerHTML = '<div class="zg-f"><div class="zg-chk">✓</div><p class="zg-ok">' + L("Registration complete", "രജിസ്ട്രേഷൻ പൂർത്തിയായി") + '</p>' +
         '<div class="zg-cr"><div><span>Username</span><b>' + esc(name) + "</b></div><div><span>Password</span><b>" + esc(pass) + "</b></div></div>" +
         '<button type="button" class="zg-b" id="zgGo">Open Zest App</button>' +
         '<p class="zg-n" style="text-align:center">You stay logged in on this phone.</p>' +
@@ -279,21 +419,21 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     if (get("zestTest") === TH.slice(0, 16)) return build();
     if (document.getElementById("zgate")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Zest App test access");
-    g.innerHTML = '<div class="zg-w"><div class="zg-logo"><img src="/icons/icon-192.png" alt="Zest App"></div><h1 class="zg-h">Zest App</h1><p class="zg-s">നാട് വളരാൻ നാടിനൊപ്പം</p>' +
-      '<div class="zg-c"><p class="zg-ok">🔒 ടെസ്റ്റിങ് ആക്സസ്</p><p class="zg-n" style="text-align:center;margin:-.2rem 0 1rem">Zest App ഇപ്പോൾ ടെസ്റ്റിങ്ങിലാണ്. ZEST നൽകിയ Username, Password നൽകൂ.<br>(The app is in testing. Enter the access details given by ZEST.)</p>' +
-      '<form class="zg-f" id="zgTest" novalidate><label><span>Username</span><input name="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>' +
-      '<label><span>Password</span><input name="p" type="password" autocomplete="current-password" required></label>' +
-      '<p class="zg-e" id="zgTE" hidden></p><button type="submit" class="zg-b blue">CONTINUE</button></form></div></div>';
+    var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Zest App test access"); g.setAttribute("data-noi18n", ""); g.className = "zg-in";
+    g.innerHTML = '<div class="zg-w"><div class="zg-c zg-tc"><div class="zg-lgrow"><img src="/icons/icon-192.png" alt=""><b>ZEST APP</b></div>' + MC() + '<span class="zg-badge">' + L("TESTING", "ടെസ്റ്റിങ്") + '</span><p class="zg-ok">' + L("Testing access", "ടെസ്റ്റിങ് ആക്സസ്") + '</p>' +
+      '<p class="zg-n zg-c2">' + L("Enter the access credentials provided by ZEST.", "ZEST നൽകിയ ആക്സസ് വിവരങ്ങൾ നൽകുക.") + '</p>' +
+      '<form class="zg-f" id="zgTest" novalidate>' + fld("🙂", L("Username", "യൂസർനെയിം"), '<input name="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>') +
+      fld("🔑", L("Password", "പാസ്‌വേഡ്"), '<input name="p" type="password" autocomplete="current-password" required><button type="button" class="zg-eye" aria-label="Show password">👁</button>') +
+      '<p class="zg-e" id="zgTE" hidden></p><button type="submit" class="zg-b">CONTINUE</button></form></div></div>';
     document.body.appendChild(g);
     var f = g.querySelector("#zgTest"), E = g.querySelector("#zgTE");
     f.addEventListener("submit", function (e) {
       e.preventDefault(); var u = f.u.value.trim().toLowerCase(), p = f.p.value;
-      if (!u || !p) { E.hidden = false; E.textContent = "Username, Password രണ്ടും നൽകൂ. (Enter both.)"; return; }
+      if (!u || !p) { E.hidden = false; E.textContent = msg("Username, Password രണ്ടും നൽകൂ. (Enter both.)"); return; }
       sha(u + ":" + p).then(function (h) {
-        if (h !== TH) { E.hidden = false; E.textContent = "Username അല്ലെങ്കിൽ Password തെറ്റാണ്. (Wrong username or password.)"; return; }
+        if (h !== TH) { E.hidden = false; E.textContent = msg("Username അല്ലെങ്കിൽ Password തെറ്റാണ്. (Wrong username or password.)"); return; }
         set("zestTest", TH.slice(0, 16)); g.remove(); build();
-      }).catch(function () { E.hidden = false; E.textContent = "വീണ്ടും ശ്രമിക്കുക. (Please try again.)"; });
+      }).catch(function () { E.hidden = false; E.textContent = msg("വീണ്ടും ശ്രമിക്കുക. (Please try again.)"); });
     });
   }
   if (document.body) testGate(); else document.addEventListener("DOMContentLoaded", testGate);

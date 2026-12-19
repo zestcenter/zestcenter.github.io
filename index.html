@@ -14,7 +14,8 @@
 <script src="/infocard.js?v=4"></script>
 <script src="/zestai.js?v=15" defer></script>
 <script src="/i18n.js?v=41"></script>
-<script src="/gate.js?v=40"></script>
+<script src="/consent.js?v=4"></script>
+<script src="/gate.js?v=55"></script>
 <meta name="theme-color" content="#1380b8"><meta name="color-scheme" content="only light">
 <meta name="application-name" content="Zest App">
 <meta name="apple-mobile-web-app-title" content="Zest App">
@@ -1542,6 +1543,7 @@ function f(ts){var dt=last?Math.min(ts-last,60):16;last=ts;var h=half();if(h>50&
 <label class="full"><span>WhatsApp Number / വാട്സ്ആപ്പ് നമ്പർ <span class="zrq" aria-hidden="true">*</span></span><input name="entry.143003087" type="tel" inputmode="tel" autocomplete="tel" required></label>
 <label class="full"><span>Zest Clubൽ അംഗമാവാൻ താല്പര്യമുണ്ടോ? ഏതിലാണ്? <span class="zrq" aria-hidden="true">*</span></span><select name="entry.1402189304" required><option value="" disabled selected>Choose</option><option value="ZEST LIBRARY CLUB">ZEST LIBRARY CLUB</option><option value="ZEST KIDS CLUB">ZEST KIDS CLUB</option><option value="GOLDEN BOYS CLUB">GOLDEN BOYS CLUB</option><option value="GOLDEN GIRLS CLUB">GOLDEN GIRLS CLUB</option><option value="SENIOR CITIZEN CLUB">SENIOR CITIZEN CLUB</option><option value="ZEST LADIES CLUB">ZEST LADIES CLUB</option><option value="ZEST FITNESS CLUB">ZEST FITNESS CLUB</option><option value="IDEAL STUDENTS BATCH">IDEAL STUDENTS BATCH</option><option value="OTHER">OTHER</option></select></label>
 <label class="full"><span>Comments &amp; Suggestions / നിങ്ങളുടെ അഭിപ്രായങ്ങളും നിർദ്ദേശങ്ങളും</span><textarea name="entry.402692972" rows="4" data-dash></textarea></label>
+<div class="full" id="jc"></div>
 <div class="full"><button class="btn lg" type="submit">SUBMIT</button></div>
 </form><iframe name="jfr" id="jfr" title="Form response" hidden></iframe></div>
 </div></section>
@@ -1551,7 +1553,7 @@ function f(ts){var dt=last?Math.min(ts-last,60):16;last=ts;var h=half();if(h>50&
 <div><div class="logo ph" role="img" aria-label="ZEST for Peace" style="margin-bottom:1rem;--i:var(--i-logowhite);background-color:transparent"></div></div>
 <div><h3>Contact</h3><ul><li class="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><a href="tel:+918848313837">+91 88483 13837</a></li><li class="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+914962993552">0496 2993552</a></li><li class="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><a href="mailto:zestforpeace@gmail.com">zestforpeace@gmail.com</a></li><li class="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Velloor, Kottembram Road, PO Kodancheri, Kozhikode, Kerala – 673503</span></li></ul></div>
 </div>
-<p style="margin:1.4rem 0 0;font-size:.8rem;opacity:.75;text-align:center"><a href="/privacy/" style="color:inherit">Privacy Policy</a></p>
+<p style="margin:1.4rem 0 0;font-size:.8rem;opacity:.75;text-align:center"><a href="/privacy/" style="color:inherit">Privacy Policy</a><span class="zc-sep" aria-hidden="true"> &nbsp;·&nbsp; </span><a href="#" class="zc-a zc-ft" data-noi18n style="color:inherit">Terms &amp; Data Policy</a></p>
 </div></footer>
 <a class="ig" href="https://www.instagram.com/zest_for_peace?obrf=Z21jMjA4bHp6MTM=" target="_blank" rel="noopener" aria-label="Follow us on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></a>
 <a class="wa" href="https://wa.me/918848313837?text=Hi%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
@@ -1597,8 +1599,8 @@ setInterval(function(){if(!paused&&vis)go((cur+1)%n)},4500);
 function u(){tick=false;var r=tl.getBoundingClientRect(),vh=window.innerHeight,p=(vh*.6-r.top)/r.height;p=Math.max(0,Math.min(1,p));tl.style.setProperty("--p",rm?1:p.toFixed(4))}
 function o(){if(!tick){tick=true;requestAnimationFrame(u)}}
 u();addEventListener("scroll",o,{passive:true});addEventListener("resize",o)})();
-(function(){var f=document.getElementById("jf"),fr=document.getElementById("jfr"),ok=document.getElementById("jok");if(!f||!fr)return;var sent=false,bt=f.querySelector("button[type=submit]");
-f.addEventListener("submit",function(){[].forEach.call(f.querySelectorAll("[data-dash]"),function(x){if(!x.value.trim())x.value="-"});sent=true;bt.disabled=true;bt.textContent="SENDING…";ok.hidden=true;try{var d={},M=window.zEntryMap||{};[].forEach.call(f.elements,function(x){if(x.name&&M[x.name])d[M[x.name]]=x.value});if(window.zSheet)zSheet("join",d)}catch(e){}});
+(function(){var f=document.getElementById("jf"),fr=document.getElementById("jfr"),ok=document.getElementById("jok");if(!f||!fr)return;var sent=false,bt=f.querySelector("button[type=submit]"),jc=document.getElementById("jc");if(jc&&window.zConsent)jc.innerHTML=zConsent.box();
+f.addEventListener("submit",function(e){if(window.zConsent&&!zConsent.ok(f)){e.preventDefault();return}[].forEach.call(f.querySelectorAll("[data-dash]"),function(x){if(!x.value.trim())x.value="-"});sent=true;bt.disabled=true;bt.textContent="SENDING…";ok.hidden=true;try{var d={},M=window.zEntryMap||{};[].forEach.call(f.elements,function(x){if(x.name&&M[x.name])d[M[x.name]]=x.value});if(window.zSheet)zSheet("join",d)}catch(e){}});
 fr.addEventListener("load",function(){if(!sent)return;sent=false;f.reset();bt.disabled=false;bt.textContent="SUBMIT";ok.hidden=false;ok.scrollIntoView({block:"center",behavior:"smooth"})})})();
 </script>
 <script>
@@ -1773,8 +1775,8 @@ if(fk){var ch=box.querySelector('.z3c[data-k="'+fk+'"]');if(ch){ch.click();setTi
 })();
 </script>
 <script src="/notify.js?v=43" defer></script>
-<script src="/drawer.js?v=80" defer></script><script src="/app.js?v=170" defer></script><script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone)){var zw=document.createElement("script");zw.src="/web.js?v=13";zw.defer=true;document.head.appendChild(zw)}</script>
-<script src="/prime.js?v=42" defer></script>
+<script src="/drawer.js?v=81" defer></script><script src="/app.js?v=172" defer></script><script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone)){var zw=document.createElement("script");zw.src="/web.js?v=13";zw.defer=true;document.head.appendChild(zw)}</script>
+<script src="/prime.js?v=43" defer></script>
 <script src="/popup.js?v=9" defer></script>
 <script>(function(){var f=document.querySelector('iframe[src*="lightwidget.com"]');if(!f)return;var go=function(){if(go.d)return;go.d=1;var s=document.createElement('script');s.src='https://cdn.lightwidget.com/widgets/lightwidget.js';s.async=true;document.body.appendChild(s)};if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:'600px'}).observe(f)}else go()})();</script>
 <script>(function(){var L=document.querySelectorAll("[data-zbg]");function on(e){e.style.setProperty("--i","var("+e.getAttribute("data-zbg")+")");e.removeAttribute("data-zbg")}if(!("IntersectionObserver" in window)){[].forEach.call(L,on);return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){on(x.target);io.unobserve(x.target)}})},{rootMargin:"400px 0px"});[].forEach.call(L,function(e){io.observe(e)})})()</script></body>

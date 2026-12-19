@@ -396,7 +396,7 @@
     })();
   });
 
-  function loadMed(cb) { if (window.ZestMed) return cb(); var s = document.createElement("script"); s.src = "/medical.js?v=23"; s.onload = cb; document.head.appendChild(s); }
+  function loadMed(cb) { if (window.ZestMed) return cb(); var s = document.createElement("script"); s.src = "/medical.js?v=24"; s.onload = cb; document.head.appendChild(s); }
   function loadLib(cb) { if (window.ZestLib) return cb(); var s = document.createElement("script"); s.src = "/library.js?v=25"; s.onload = cb; document.head.appendChild(s); }
   function clickHash(h) { var a = document.createElement("a"); a.href = h; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); }
   /* ask name / house / mobile before sending a suggestion (nothing is saved on the phone) */
@@ -815,6 +815,7 @@
   c += P + "footer#contact{padding-top:22px!important}" + P + "footer#contact .wrap>p{opacity:1!important;margin-top:1.1rem!important}";
   c += P + "footer#contact a[href=\"/privacy/\"]{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:6px 14px!important;border-radius:999px!important;background:rgba(255,255,255,.14)!important;font-weight:600!important;opacity:1!important;color:#fff!important}";
   c += P + "footer#contact a[href=\"/privacy/\"]::before{content:\"\";width:14px;height:14px;background:no-repeat center/contain url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E\")}";
+  c += P + "footer#contact .zc-sep{display:none!important}" + P + "footer#contact a.zc-ft{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:6px 14px!important;margin:6px 0 0 6px!important;border-radius:999px!important;background:rgba(255,255,255,.14)!important;font-weight:600!important;opacity:1!important;color:#fff!important;text-decoration:none!important}";
   /* ---- Me tab: share box redesign ---- */
   c += P + ".zshr{overflow:hidden!important;padding:22px 18px 18px!important;border:0!important;border-radius:24px!important;background:linear-gradient(150deg,#0b3d5c,#1380b8 62%,#3fa7d6)!important;box-shadow:0 14px 28px -14px rgba(11,61,92,.6)!important}";
   c += P + ".zshr::before{content:\"\";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.1)}" + P + ".zshr::after{content:\"\";position:absolute;left:-36px;bottom:-56px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.07)}";

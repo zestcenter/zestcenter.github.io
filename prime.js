@@ -53,6 +53,6 @@
     if (k === "stu") { var a = document.createElement("a"); a.href = "#students"; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); return; }
     if (k === "lib") { if (window.ZestLib) ZestLib.open(); else { var sl = document.createElement("script"); sl.src = "/library.js?v=25"; sl.onload = function () { ZestLib.open(); }; document.head.appendChild(sl); } return; }
     var w = k === "blood" ? "blood" : "eq";
-    if (window.ZestMed) ZestMed.open(w); else { var sc = document.createElement("script"); sc.src = "/medical.js?v=23"; sc.onload = function () { ZestMed.open(w); }; document.head.appendChild(sc); }
+    if (window.ZestMed) ZestMed.open(w); else { var sc = document.createElement("script"); sc.src = "/medical.js?v=24"; sc.onload = function () { ZestMed.open(w); }; document.head.appendChild(sc); }
   });
 })();
