@@ -2,14 +2,55 @@
 <html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><title>ZEST Admin</title>
 <link rel="manifest" href="/zest-admin-r01pm/manifest.webmanifest">
-<meta name="theme-color" content="#8a6508"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZEST Admin">
+<meta name="theme-color" content="#0b4a7d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZEST Admin">
 <link rel="icon" href="/zest-admin-r01pm/adm-192.png"><link rel="apple-touch-icon" href="/zest-admin-r01pm/adm-192.png">
-<style>html,body{margin:0;background:#f3f8fb}#zadm .bk{display:none!important}</style></head>
-<body><script>
-(function(){var s=document.createElement("script");s.src="/admin.js?v=12";s.onload=function(){
- function go(){try{ZestAdmin.open()}catch(e){}}
- go();
- /* keep the admin screen open: if it is closed (e.g. after logout) show it again */
- new MutationObserver(function(){if(!document.getElementById("zadm")&&!document.querySelector(".zdw-adm,.zlg,[id^=zadm]"))setTimeout(function(){if(!document.getElementById("zadm"))go()},400)}).observe(document.body,{childList:true});
-};document.head.appendChild(s);})();
-</script></body></html>
+<style>
+html,body{margin:0;background:#eaf4fa}#zadm .bk[aria-label=Close]{display:none!important}
+#zi{min-height:100vh;display:flex;flex-direction:column;align-items:center;font-family:Inter,"Noto Sans Malayalam",system-ui,sans-serif;color:#14232c}
+#zi .hd{width:100%;box-sizing:border-box;padding:56px 22px 70px;text-align:center;background:linear-gradient(160deg,#0b4a7d,#1380b8 55%,#27a0dc);color:#fff;border-radius:0 0 34px 34px}
+#zi .hd p{margin:0;font:600 13px/1.5 system-ui,sans-serif;color:#d6efff}
+#zi .ic{width:96px;height:96px;border-radius:26px;margin:-48px auto 0;display:block;background:#fff;box-shadow:0 12px 28px rgba(11,74,125,.35),0 0 0 4px #fff;overflow:hidden}
+#zi .ic img{width:100%;height:100%;display:block}
+#zi h1{margin:16px 0 0;font:800 28px system-ui,sans-serif;color:#0b3d5c}
+#zi .by{margin:6px 0 0;color:#5d7a8c;font-size:14px;text-align:center}
+#zi .tg{margin:10px 0 0;padding:6px 14px;border-radius:999px;background:#fff3d6;color:#8a6508;font:700 12px system-ui,sans-serif;letter-spacing:.04em}
+#zi .cd{width:100%;max-width:420px;box-sizing:border-box;padding:26px 22px;display:flex;flex-direction:column;gap:14px}
+#zi .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:999px;background:linear-gradient(90deg,#0b5d8f,#27a0dc);color:#fff;font:800 15px system-ui,sans-serif;letter-spacing:.12em;box-shadow:0 14px 28px -12px rgba(11,93,143,.65);text-decoration:none;cursor:pointer}
+#zi .btn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#zi .nt{margin:0;padding:14px 16px;border-radius:16px;background:#fff;color:#1c2a32;font:600 14px/1.6 system-ui,"Noto Sans Malayalam",sans-serif;box-shadow:0 4px 14px rgba(11,74,125,.08)}
+#zi .nt b{color:#0b4a7d}
+#zi .sm{margin:6px 0 0;text-align:center;color:#5d7a8c;font-size:12.5px;line-height:1.5}
+</style></head>
+<body>
+<div id="zi" hidden>
+  <div class="hd"><p>നാട് വളരാൻ നാടിനൊപ്പം</p></div>
+  <span class="ic"><img src="/zest-admin-r01pm/adm-512.png" alt="ZEST Admin" width="96" height="96"></span>
+  <h1>ZEST Admin</h1>
+  <p class="by">ZEST for Peace, Kodencheri</p>
+  <span class="tg">അഡ്മിൻമാർക്ക് മാത്രം</span>
+  <div class="cd">
+    <button type="button" class="btn" id="zin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>INSTALL ADMIN APP</button>
+    <p class="nt" id="zhelp" hidden></p>
+    <p class="nt" id="zdone" hidden>✓ ഇൻസ്റ്റാൾ ആയി. ഫോണിലെ <b>ZEST Admin</b> ആപ്പ് തുറന്ന് ലോഗിൻ ചെയ്യൂ.</p>
+    <p class="sm">ZEST ടീമിലെ അഡ്മിൻമാർക്കുള്ള ആപ്പ് ആണ് ഇത്. പൊതുജനങ്ങൾക്കുള്ള ആപ്പ് Google Play-യിൽ ഉണ്ട്.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var sa = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true || /[?&]app=1/.test(location.search);
+  if (sa) { var s = document.createElement("script"); s.src = "/zest-admin-r01pm/start.js?v=4"; document.body.appendChild(s); return; }
+  var zi = document.getElementById("zi"); zi.hidden = false;
+  var btn = document.getElementById("zin"), help = document.getElementById("zhelp"), done = document.getElementById("zdone"), dp = null;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; });
+  addEventListener("appinstalled", function () { btn.hidden = true; help.hidden = true; done.hidden = false; });
+  btn.onclick = function () {
+    if (dp) { dp.prompt(); dp.userChoice.then(function () { dp = null; }); return; }
+    help.hidden = false;
+    help.innerHTML = ios
+      ? "iPhone-ൽ <b>Safari</b>-ൽ ഈ പേജ് തുറന്ന് താഴെയുള്ള <b>Share</b> ബട്ടൺ അമർത്തുക → <b>Add to Home Screen</b> → <b>Add</b>."
+      : "Chrome-ൽ മുകളിലെ <b>⋮</b> (മൂന്ന് കുത്ത്) അമർത്തുക → <b>Install app</b> (അല്ലെങ്കിൽ <b>Add to Home screen</b>) → <b>Install</b>. ഇത് Chrome-ൽ തന്നെ തുറന്നതാണോ എന്ന് നോക്കൂ.";
+  };
+})();
+</script>
+</body></html>

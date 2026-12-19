@@ -1,15 +1,15 @@
 /* ZEST ADMIN – loaded only by /zest-admin-r01pm/ (never by the public app) */
 (function () {
-  var API = "https://lauftdyrlnhbimqokgye.supabase.co/functions/v1/zest-admin", K = "zestAdminTok";
+  var API = "https://lauftdyrlnhbimqokgye.supabase.co/functions/v1/zest-admin-next", K = "zestAdminTok";
   var F = 'Inter,"Noto Sans Malayalam",sans-serif';
   function tok() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
-  var TESTOPEN = true; /* testing: admin page open without PIN; server data still needs PIN */
+  var TESTOPEN = false; /* testing: admin page open without PIN; server data still needs PIN */
   function okTok() { var e = +String(tok()).split(".")[0]; return e && e > Date.now(); }
-  function logout() { try { localStorage.removeItem(K); } catch (e) {} var a = document.querySelector(".zdw-adm"); if (a) a.remove(); pop(); toast("ലോഗ് ഔട്ട് ചെയ്തു"); }
+  function logout() { try { localStorage.removeItem(K); localStorage.removeItem("zestAdminRole"); } catch (e) {} var a = document.querySelector(".zdw-adm"); if (a) a.remove(); var z = document.getElementById("zadm"); if (z) z.remove(); if (window.ZestStart) ZestStart.show(); else pop(); }
   function call(o) {
     o.token = tok();
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) })
-      .then(function (r) { if (r.status === 401) { try { localStorage.removeItem(K); } catch (e) {} if (!TESTOPEN) { var a = document.querySelector(".zdw-adm"); if (a) a.remove(); pop(); } login(); throw new Error("auth"); } return r.json(); });
+      .then(function (r) { if (r.status === 401) { try { localStorage.removeItem(K); } catch (e) {} var a = document.querySelector(".zdw-adm"); if (a) a.remove(); var z = document.getElementById("zadm"); if (z) z.remove(); if (window.ZestStart) ZestStart.show(); else login(); throw new Error("auth"); } return r.json(); });
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function toast(m) { var t = document.createElement("div"); t.className = "zat"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2400); }
@@ -46,7 +46,7 @@
     m.innerHTML = '<div class="h"><button type="button" class="x" aria-label="Close">✕</button><div class="tg">നാട് വളരാൻ<br><em>നാടിനൊപ്പം</em></div></div><div class="bd"><div class="zl"><i><img src="/icons/icon-192.png" alt=""></i>ADMIN ACCESS</div><h4>അഡ്മിൻ ലോഗിൻ</h4><p>6 അക്ക അഡ്മിൻ PIN നൽകൂ</p><div class="pin">' + [0, 1, 2, 3, 4, 5].map(function () { return '<input inputmode="numeric" maxlength="1" type="password" autocomplete="off">'; }).join("") + '</div><button type="button" class="go">ENTER</button><div class="er"></div></div>';
     document.body.appendChild(m);
     function shut() { m.remove(); }
-    m.querySelector(".x").onclick = shut;
+    m.querySelector(".x").onclick = function () { shut(); if (!okTok() && window.ZestStart) ZestStart.show(); };
     var ins = [].slice.call(m.querySelectorAll("input")), btn = m.querySelector(".go"), er = m.querySelector(".er");
     ins.forEach(function (i, n) { i.addEventListener("input", function () { i.value = i.value.replace(/\D/g, "").slice(-1); if (i.value && ins[n + 1]) ins[n + 1].focus(); if (ins.every(function (x) { return x.value; })) send(); });
       i.addEventListener("keydown", function (e) { if (e.key === "Backspace" && !i.value && ins[n - 1]) ins[n - 1].focus(); }); });
@@ -112,6 +112,7 @@
       '<button type="button" data-g="lib"><i>📚</i>ലൈബ്രറി<small>' + D.lib.books.length + ' പുസ്തകങ്ങൾ</small>' + (nl ? '<b class="n">' + nl + '</b>' : '') + '</button>' +
       '<button type="button" data-g="ai" style="grid-column:1/-1"><i>🤖</i>ZEST Ai വിവരങ്ങൾ<small>Ai-ക്ക് മാത്രം · ആപ്പിൽ കാണില്ല, ചോദിച്ചാൽ ഉത്തരം വരും</small></button></div>' +
       '<p class="dm">🧪 ബ്ലഡ് ബാങ്ക്, ഉപകരണങ്ങൾ, ലൈബ്രറി എന്നിവയിൽ ഇപ്പോൾ ഡമ്മി ഡാറ്റയാണ്</p>';
+    if (window.ZestStart && ZestStart.owner()) { var tl = bd.querySelector(".tl"); if (tl) { tl.insertAdjacentHTML("beforeend", '<button type="button" id="zusb" style="grid-column:1/-1"><i>👥</i>അഡ്മിൻമാർ<small>അപേക്ഷകൾ · പാസ്‌വേഡ് · ഫോൺ റീസെറ്റ്</small></button>'); tl.querySelector("#zusb").onclick = ZestStart.users; } }
     bd.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { var g = b.dataset.g; if (g === "gov") gov("pending"); else if (g === "blood") blood("req"); else if (g === "eq") eq("need"); else if (g === "ai") ai(); else lib("books"); }; });
     call({ action: "ai_list" }).then(function (j) { var n = (j.items || []).length; var b = bd.querySelector('[data-g="ai"] small'); if (b && n) b.textContent = n + " വിവരങ്ങൾ · ആപ്പിൽ കാണില്ല, Ai ചാറ്റിൽ മാത്രം"; }).catch(function () {});
     call({ action: "list", status: "pending" }).then(function (j) { var n = (j.items || []).length; var b = bd.querySelector('[data-g="gov"]'); if (n && b) b.insertAdjacentHTML("beforeend", '<b class="n">' + n + '</b>'); }).catch(function () {});
@@ -413,5 +414,5 @@
   }
   function pop() { var o = document.getElementById("zadm"); if (o) o.remove(); removeEventListener("popstate", pop); }
   function close() { if (history.state && history.state.zadm) history.back(); else pop(); }
-  window.ZestAdmin = { open: function () { (okTok() || TESTOPEN) ? open() : login(); }, login: login };
+  window.ZestAdmin = { open: function () { okTok() ? open() : (window.ZestStart ? ZestStart.show() : login()); }, login: login };
 })();
