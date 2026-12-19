@@ -130,7 +130,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       .then(function (r) { if (!r.ok) throw new Error("server"); return r.json(); });
   }
 
-  var ML = (get("zestLang") || "ml") === "ml";
+  var ML = (get("zestLang") || (get("zestUser") ? "en" : "ml")) === "ml";
   function L(en, ml) { return ML ? ml : en; }
   /* messages are written "മലയാളം (English)" – show only the language the app is in */
   function msg(t) { var m = /^([\s\S]*?)\s*\(([^()]*)\)\s*$/.exec(t); return m ? (ML ? m[1] : m[2]) : t; }
@@ -226,6 +226,10 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     ".zg-wt{font:800 34px/1.25 Manjari,Inter,'Noto Sans Malayalam',sans-serif;color:#0b2a3d;margin:0}.zg-wt span{color:#1380b8}" +
     ".zg-ws{color:#6a8190}" +
     ".zg-wlg,.zg-za{position:relative;top:-1.1rem}" +
+    ".zg-lh .zg-lsw{padding:.12rem}.zg-lh .zg-lsw button{padding:.2rem .6rem;font-size:.66rem}.zg-lp .zg-intro{margin-top:1.1rem}#zgFg{margin-top:-.55rem}" +
+    ".zg-lp{padding-top:0}.zg-lh{position:relative;height:40vh;min-height:15rem;max-height:20rem;margin:0 -1.3rem .2rem;padding-top:env(safe-area-inset-top);background:linear-gradient(180deg,#f2f8fd,#fff);overflow:hidden}.zg-lh .zg-map{height:100%;min-height:0;max-height:none;width:auto}" +
+    ".zg-lh .zg-lsw{position:absolute;right:1.3rem;top:calc(.9rem + env(safe-area-inset-top));margin:0;z-index:2}.zg-lhb{position:absolute;left:1.3rem;bottom:.7rem;display:flex;flex-direction:column;gap:.3rem;z-index:2}.zg-lhb .zg-wlg{width:3.4rem;height:3.4rem;border-radius:1.1rem;top:0;animation:none}.zg-lhb .zg-wlg img{width:2.5rem;height:2.5rem}.zg-lhb .zg-za{top:0;margin:0}" +
+    ".zg-sw{display:flex;align-items:center;justify-content:center;gap:.3rem;font:500 .85rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;color:#6a8190}.zg-sw[hidden]{display:none}.zg-sw .zg-l{display:inline;width:auto;min-height:0;padding:.3rem .2rem;font-weight:800}" +
     ".zg-za{top:-1.25rem;margin-top:0}.zg-wt{line-height:1.08;padding-top:.2rem}" +
     "#zgGs{background:#0b2a3d;box-shadow:0 .9rem 1.8rem rgba(11,42,61,.3)}" +
     ".zg-mc{position:relative;flex:none;height:7rem;border-radius:1.5rem;overflow:hidden;background:linear-gradient(135deg,#e8f3fb,#d4e9f8);border:1px solid #bcd9ec;box-shadow:0 .6rem 1.6rem rgba(11,60,100,.12)}.zg-mc svg{position:absolute;inset:0;width:100%;height:100%}" +
@@ -240,6 +244,33 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     ".zg-rd{align-self:flex-start;margin:-.4rem 0 0 2.15rem;padding:.4rem .85rem;border-radius:999px;border:1px solid #bcdcee;background:#eaf5fc;color:#0b6aa3;font:700 .72rem/1.2 Inter,'Noto Sans Malayalam',sans-serif;cursor:pointer}" +
     ".zg-tc{gap:.9rem;padding-top:calc(2rem + env(safe-area-inset-top))}.zg-lgrow{display:flex;align-items:center;gap:.7rem}.zg-lgrow img{width:2.6rem;height:2.6rem;border-radius:.8rem;box-shadow:0 .3rem .9rem rgba(11,60,100,.2)}.zg-lgrow b{font:800 .8rem/1 Inter,sans-serif;letter-spacing:.22em;color:#0b2a3d}";
 
+  css += ".zg-lh{height:calc(3.4rem + 41vw);max-height:calc(3.4rem + 11rem);margin:0 -1.3rem 0;padding:0;overflow:hidden;background:#e9f4fb}" +
+    ".zg-lh:before{content:'';position:absolute;left:0;right:0;top:6.3rem;bottom:0;background:url(/img/hero/zest.svg) center top/100% auto no-repeat}" +
+    ".zg-lh:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1.2rem;background:#fff;border-radius:1.4rem 1.4rem 0 0}" +
+    ".zg-lh .zg-lsw{padding:.12rem}.zg-lh .zg-lsw button{padding:.2rem .6rem;font-size:.66rem}.zg-lp .zg-intro{margin-top:1.1rem}#zgFg{margin-top:-.55rem}" +
+    ".zg-lp{padding-top:0}.zg-lh{position:relative;height:40vh;min-height:15rem;max-height:20rem;margin:0 -1.3rem .2rem;padding-top:env(safe-area-inset-top);background:linear-gradient(180deg,#f2f8fd,#fff);overflow:hidden}.zg-lh .zg-map{height:100%;min-height:0;max-height:none;width:auto}" +
+    ".zg-lh .zg-lsw{position:absolute;right:1.3rem;top:calc(.9rem + env(safe-area-inset-top));margin:0;z-index:2}.zg-lhb{position:absolute;left:1.3rem;bottom:.7rem;display:flex;flex-direction:column;gap:.3rem;z-index:2}.zg-lhb .zg-wlg{width:3.4rem;height:3.4rem;border-radius:1.1rem;top:0;animation:none}.zg-lhb .zg-wlg img{width:2.5rem;height:2.5rem}.zg-lhb .zg-za{top:0;margin:0}" +
+    ".zg-sw{display:flex;align-items:center;justify-content:center;gap:.3rem;font:500 .85rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;color:#6a8190}.zg-sw[hidden]{display:none}.zg-sw .zg-l{display:inline;width:auto;min-height:0;padding:.3rem .2rem;font-weight:800}" +
+    ".zg-za{top:-1.25rem;margin-top:0}.zg-wt{line-height:1.08;padding-top:.2rem}" +
+    "#zgGs{background:#0b2a3d;box-shadow:0 .9rem 1.8rem rgba(11,42,61,.3)}" +
+    ".zg-mc{position:relative;flex:none;height:7rem;border-radius:1.5rem;overflow:hidden;background:linear-gradient(135deg,#e8f3fb,#d4e9f8);border:1px solid #bcd9ec;box-shadow:0 .6rem 1.6rem rgba(11,60,100,.12)}.zg-mc svg{position:absolute;inset:0;width:100%;height:100%}" +
+    ".zg-mt{position:absolute;left:1.1rem;bottom:.9rem;font:800 .8rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;color:#0b4f7c}.zg-mt b{display:block;font:800 .62rem/1.3 Inter,sans-serif;letter-spacing:.2em;color:#d98e00}" +
+    ".zg-lsw{align-self:center;display:inline-flex;padding:.2rem;border-radius:999px;background:#fff;border:1.5px solid #bcd9ec;box-shadow:0 .25rem .8rem rgba(11,60,100,.12);margin:.1rem 0 .35rem}.zg-lsw button{border:0;background:none;padding:.32rem .85rem;border-radius:999px;color:#0b5d93;font:800 .78rem/1.2 Inter,'Noto Sans Malayalam',sans-serif;cursor:pointer}.zg-lsw button.on{background:linear-gradient(135deg,#0a4a78,#1380b8);color:#fff}" +
+    ".zg-f input,.zg-f select,.zg-f textarea{background:#fff;border-color:#bcd9ec}" +
+    ".zg-lb small{margin-left:.35rem;font-size:.62rem;font-weight:500;color:#9ab0bd}" +
+    ".zg-fl.two .zg-lb{white-space:normal;line-height:1.1;font-size:.86rem}.zg-fl.two .zg-lb small{display:block;margin:0}" +
+    ".zg-fl.two input:focus~.zg-lb small,.zg-fl.two input:not(:placeholder-shown)~.zg-lb small{display:none}" +
+    ".zg-nt{display:flex;gap:.85rem;align-items:center;padding:.95rem 1.1rem;border-radius:1.25rem;background:linear-gradient(135deg,#eaf4fb,#f6fbff);border:1px solid #cfe3f1;color:#0b4f7c;font:600 .82rem/1.55 Inter,'Noto Sans Malayalam',sans-serif}.zg-nt em{flex:none;width:2.7rem;height:2.7rem;border-radius:.9rem;background:#0b2a3d;display:grid;place-items:center;font-style:normal;font-size:1.2rem}.zg-nt b{display:block;font:800 .62rem/1.3 Inter,sans-serif;letter-spacing:.2em;color:#d98e00;margin-bottom:.1rem}" +
+    "#zgate .zc-box .zc-l{background:none;border:0;padding:0}#zgate .zc-box.on .zc-l,#zgate .zc-box.bad .zc-l{background:none}#zgate .zc-box{margin:.2rem 0 0}" +
+    ".zg-rd{align-self:flex-start;margin:-.4rem 0 0 2.15rem;padding:.4rem .85rem;border-radius:999px;border:1px solid #bcdcee;background:#eaf5fc;color:#0b6aa3;font:700 .72rem/1.2 Inter,'Noto Sans Malayalam',sans-serif;cursor:pointer}" +
+    ".zg-tc{gap:.9rem;padding-top:calc(2rem + env(safe-area-inset-top))}.zg-lgrow{display:flex;align-items:center;gap:.7rem}.zg-lgrow img{width:2.6rem;height:2.6rem;border-radius:.8rem;box-shadow:0 .3rem .9rem rgba(11,60,100,.2)}.zg-lgrow b{font:800 .8rem/1 Inter,sans-serif;letter-spacing:.22em;color:#0b2a3d}";
+
+    css += "@font-face{font-family:ZGAnek;src:url(/fonts/anek-ml.woff2) format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}.zg-tc.zg-tc.zg-lp{padding-top:0}.zg-tc .zg-badge{align-self:flex-start;margin:.2rem 0 -.4rem}@keyframes zgRg{0%{box-shadow:0 0 0 0 rgba(19,128,184,.5)}70%{box-shadow:0 0 0 7px rgba(19,128,184,0)}100%{box-shadow:0 0 0 0 rgba(19,128,184,0)}}@keyframes zgDt{0%,100%{background-size:100% 100%}50%{background-size:135% 135%}}.zg-intro b{display:flex;align-items:center;gap:.6rem}.zg-intro b:before{content:'';flex:none;width:14px;height:14px;box-sizing:border-box;border:1.4px solid #1380b8;border-radius:50%;background:radial-gradient(circle,#1380b8 0 2.6px,transparent 3.1px) center/100% 100% no-repeat;animation:zgRg 2.4s ease-out infinite,zgDt 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.zg-intro b:before{animation:none}}#zgate:has(.zg-lp){background:linear-gradient(180deg,#e9f4fb 0,#fff 34%,#f1f8fd 72%,#dcedf9 100%)!important}.zg-lp .zg-fl input{border:1.5px solid #cfe3f1!important;background:#fff;box-shadow:0 6px 16px -9px rgba(19,128,184,.45)}.zg-lp .zg-fl input:focus{border-color:#1380b8!important;box-shadow:0 0 0 4px rgba(19,128,184,.14),0 6px 16px -9px rgba(19,128,184,.45)}.zg-lp .zg-fl>i{left:.65rem;width:2.15rem;height:2.15rem;border-radius:.7rem;background:#e3f1fb;display:flex;align-items:center;justify-content:center;font-size:1rem}.zg-zl:after{content:'';flex:1;height:1px;margin-left:.3rem;background:linear-gradient(90deg,#bcd9ea,rgba(188,217,234,0))}.zg-lp .zg-sw{border-top:1px solid #cfe3f1;padding-top:1rem;margin-top:.2rem}.zg-lp .zg-intro span{color:#5d7a8c}.zg-lp .zg-b{box-shadow:0 .9rem 1.8rem -.7rem rgba(11,93,143,.6),inset 0 1px 0 rgba(255,255,255,.25)}.zg-lh.zg-lh{background:linear-gradient(180deg,#d4eafa 0,#e9f4fb 6.3rem)!important}.zg-lp .zg-fl input{padding-left:3.6rem!important}.zg-lp .zg-fl .zg-lb{left:3.6rem!important}.zg-lh.zg-lh{height:calc(6.9rem + 41vw);min-height:0;max-height:calc(6.9rem + 11rem);margin:0 -1.3rem .6rem;background:#e9f4fb}.zg-lh .zg-lsw{background:#fff}" +
+    ".zg-lhb{left:1.3rem;right:5.5rem;top:1.9rem;bottom:auto;flex-direction:column;align-items:flex-start;text-align:left}" +
+    ".zg-lhb .zg-wlg{width:3.8rem;height:3.8rem;border-radius:1.2rem;box-shadow:0 .5rem 1.2rem rgba(11,93,143,.25)}.zg-lhb .zg-wlg img{width:2.9rem;height:2.9rem}" +
+    ".zg-lt{display:flex;flex-direction:column;align-items:flex-start;color:#0b3d5c}.zg-lt:before{content:'';display:block;width:2.6rem;height:.28rem;border-radius:.2rem;background:linear-gradient(90deg,#0b5d8f,#27a0dc 70%,#ffb320);margin:0 0 .5rem}.zg-lt em{font-style:normal;background:linear-gradient(90deg,#0b5d8f,#27a0dc);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}.zg-lt b{font:800 .86rem/1.2 Inter,sans-serif;letter-spacing:.22em}.zg-lt span{font:800 1.5rem/1.2 ZGAnek,Manjari,'Noto Sans Malayalam',sans-serif;letter-spacing:-.01em}" +
+    ".zg-lp .zg-intro{margin-top:.2rem}.zg-zl{display:flex;align-items:center;gap:.6rem;margin:.1rem 0 -.3rem;font:800 .82rem/1 Inter,sans-serif;letter-spacing:.3em;color:#1380b8}.zg-zl i{width:2.3rem;height:2.3rem;border-radius:.75rem;background:#fff;box-shadow:0 .25rem .8rem rgba(11,93,143,.25);display:flex;align-items:center;justify-content:center}.zg-zl img{width:1.75rem;height:1.75rem}";
+
   var MAPD = "M7.1 15.3 C5.1 23.2 16.9 43.9 23.6 59.0 C30.3 74.1 39.3 93.4 47.2 106.2 C55.1 119.0 62.9 124.9 70.8 135.7 C78.7 146.5 86.5 159.3 94.4 171.1 C102.3 182.9 110.1 194.7 118.0 206.5 C125.9 218.3 134.7 229.1 141.6 241.9 C148.5 254.7 154.4 270.4 159.3 283.2 C164.2 296.0 168.2 306.8 171.1 318.6 C174.1 330.4 175.0 342.2 177.0 354.0 C179.0 365.8 179.9 376.6 182.9 389.4 C185.8 402.2 189.8 417.9 194.7 430.7 C199.6 443.5 206.5 454.3 212.4 466.1 C218.3 477.9 222.2 489.7 230.1 501.5 C238.0 513.3 252.3 530.0 259.6 536.9 C266.9 543.8 268.8 546.7 273.8 542.8 C278.7 538.9 288.5 525.1 289.1 513.3 C289.7 501.5 281.2 485.8 277.3 472.0 C273.4 458.2 264.5 444.5 265.5 430.7 C266.5 416.9 279.3 403.2 283.2 389.4 C287.1 375.6 292.1 359.9 289.1 348.1 C286.2 336.3 273.4 331.4 265.5 318.6 C257.6 305.8 250.7 283.2 241.9 271.4 C233.0 259.6 221.2 255.7 212.4 247.8 C203.5 239.9 192.7 235.0 188.8 224.2 C184.9 213.4 187.8 195.7 188.8 182.9 C189.8 170.1 200.6 157.3 194.7 147.5 C188.8 137.7 165.2 131.8 153.4 123.9 C141.6 116.0 133.7 111.1 123.9 100.3 C114.1 89.5 104.2 68.8 94.4 59.0 C84.6 49.2 74.7 49.2 64.9 41.3 C55.1 33.4 45.0 16.1 35.4 11.8 C25.8 7.5 9.0 7.5 7.1 15.3Z", MPX = 141.6, MPY = 174.6, MW = 316, MH = 564, MID = 0;
   function mapSvg(zoom, col, op) {
     var n = ++MID, vb = zoom ? (MPX - 130) + " " + (MPY - 52) + " 260 104" : "0 0 " + MW + " " + MH, sp = zoom ? 6 : 7;
@@ -247,8 +278,10 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       '<rect x="-50" y="-50" width="' + (MW + 100) + '" height="' + (MH + 100) + '" fill="url(#zp' + n + ')" clip-path="url(#zk' + n + ')" opacity="' + op + '"/><circle cx="' + MPX + '" cy="' + MPY + '" r="80" fill="url(#zg' + n + ')" clip-path="url(#zk' + n + ')"/>' +
       '<circle class="zg-r1" cx="' + MPX + '" cy="' + MPY + '" r="' + (zoom ? 36 : 40) + '" fill="none" stroke="#ffb320" stroke-width="1.4" opacity=".6"/><circle cx="' + MPX + '" cy="' + MPY + '" r="' + (zoom ? 22 : 24) + '" fill="none" stroke="#ffb320" stroke-width="1.6" opacity=".9"/><circle cx="' + MPX + '" cy="' + MPY + '" r="10" fill="#ffb320"/><circle cx="' + MPX + '" cy="' + MPY + '" r="4" fill="#fff"/></svg>';
   }
+  function LSW() { return '<div class="zg-lsw" role="group" aria-label="Language"><button type="button" data-l="en" class="' + (ML ? "" : "on") + '">EN</button><button type="button" data-l="ml" class="' + (ML ? "on" : "") + '">അ</button></div>'; }
   function HEROF() { return '<div class="zg-top"><div class="zg-map">' + mapSvg(0, "#1380b8", ".55") + '<div class="zg-tag" style="left:' + (MPX / MW * 100).toFixed(1) + '%;top:' + (MPY / MH * 100).toFixed(1) + '%"><b>ZEST CENTRE</b>' + (ML ? "കോടഞ്ചേരി, കോഴിക്കോട്" : "Kodencheri, Kozhikode") + "</div></div></div>"; }
-  function MC() { return '<div class="zg-mc">' + mapSvg(1, "#1380b8", ".7") + '<div class="zg-mt"><b>ZEST APP</b>' + (ML ? "നാട് വളരാൻ നാടിനൊപ്പം" : "Growing together with our land") + "</div></div>"; }
+  function LHERO(nosw) { return '<div class="zg-lh"><div class="zg-lhb"><div class="zg-lt"><span>നാട് വളരാൻ<br><em>നാടിനൊപ്പം</em></span></div></div>' + (nosw ? '' : LSW()) + '</div><div class="zg-zl"><i><img src="/icons/icon-192.png" alt=""></i>ZEST APP</div>'; }
+  function MC() { return '<div class="zg-mc">' + mapSvg(1, "#1380b8", ".7") + '<div class="zg-mt"><b>ZEST APP</b>' + "നാട് വളരാൻ നാടിനൊപ്പം" + "</div></div>"; }
   function build() {
     if (document.getElementById("zgate")) return;
     var st = document.createElement("style"); st.id = "zgcss"; st.textContent = css; document.head.appendChild(st);
@@ -259,7 +292,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     g.innerHTML =
       '<div class="zg-w">' + hero +
       '<div class="zg-c" id="zgCard">' +
-      '<div class="zg-wel" id="zgWel"><div class="zg-wlg"><img src="/icons/icon-192.png" alt=""></div><div class="zg-za">ZEST APP</div><h2 class="zg-wt">' + (ML ? "നാട് വളരാൻ<br><span>നാടിനൊപ്പം</span>" : "Growing together<br><span>with our land</span>") + '</h2><p class="zg-ws">ZEST for Peace Charitable Trust</p><div class="zg-nav"><button class="zg-b" type="button" id="zgGs">GET STARTED</button></div></div>' +
+      '<div class="zg-wel" id="zgWel"><div class="zg-wlg"><img src="/icons/icon-192.png" alt=""></div><div class="zg-za">ZEST APP</div><h2 class="zg-wt">' + "നാട് വളരാൻ<br><span>നാടിനൊപ്പം</span>" + '</h2><p class="zg-ws">ZEST for Peace Charitable Trust</p><div class="zg-nav"><button class="zg-b" type="button" id="zgGs">GET STARTED</button></div></div>' +
       '<div id="zgMain" hidden>' +
       '<div class="zgt-tabs" role="tablist"><button type="button" class="zgt-tab" role="tab" aria-selected="true" id="zgT1">' + L("REGISTER", "രജിസ്റ്റർ") + '</button><button type="button" class="zgt-tab" role="tab" aria-selected="false" id="zgT2">' + L("LOGIN", "ലോഗിൻ") + "</button></div>" +
       '<form class="zg-f" id="zgReg" novalidate>' +
@@ -268,13 +301,14 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       '<p class="zg-sb" id="zgSb">' + L("Enter your personal details.", "നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ നൽകുക.") + "</p>" +
       '<div class="zg-chips" id="zgCh"></div>' +
       '<div class="zg-step on" data-s="1">' +
-      '<div class="zg-lsw" role="group" aria-label="Language"><button type="button" data-l="en" class="' + (ML ? "" : "on") + '">EN</button><button type="button" data-l="ml" class="' + (ML ? "on" : "") + '">അ</button></div>' +
+      LSW() +
       fld("🙂", L("Name", "പേര്"), '<input name="name" type="text" autocomplete="name" required maxlength="80">', 1) +
       fld("🏠", L("House name", "വീട്ടുപേര്"), '<input name="house" type="text" required maxlength="120">', 1) +
       '<div class="zg-r2">' + fld("🎂", L("Age", "വയസ്സ്"), '<input name="age" type="text" inputmode="numeric" required maxlength="3">', 1) +
       fld("🎓", L("Class", "ക്ലാസ് / കോഴ്സ്") + '<small>' + L("(if a student)", "(വിദ്യാർത്ഥിയാണെങ്കിൽ)") + "</small>", '<input name="cls" type="text" maxlength="120">', 0, "two") + "</div>" +
       fld("🩸", L("Blood group (optional)", "ബ്ലഡ് ഗ്രൂപ്പ് (ഓപ്ഷണൽ)"), '<select name="blood"><option value="" selected>' + L("Select", "തിരഞ്ഞെടുക്കുക") + "</option>" + BG.map(function (b) { return '<option value="' + b + '">' + b + "</option>"; }).join("") + "</select>", 0, "sel") +
       '<p class="zg-e" id="zgRegE1" hidden></p>' +
+      '<div class="zg-sw" id="zgSwL"><span>' + L("Already registered?", "ഇതിനകം രജിസ്റ്റർ ചെയ്തോ?") + '</span><button type="button" class="zg-l" id="zgToLog">' + L("Login", "ലോഗിൻ") + '</button></div>' +
       '<div class="zg-nt"><em>🔒</em><div><b>' + L("Only 2 steps", "2 ഘട്ടം മാത്രം") + "</b>" + L("Takes about a minute. Your details are kept safe.", "ഒരു മിനിറ്റ് മതി. നിങ്ങളുടെ വിവരങ്ങൾ സുരക്ഷിതമായി സൂക്ഷിക്കും.") + "</div></div>" +
       '<div class="zg-nav"><button class="zg-b" type="button" id="zgNx">' + "NEXT" + "</button></div></div>" +
       '<div class="zg-step" data-s="2">' +
@@ -283,14 +317,15 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       fld("💬", L("Comments (optional)", "അഭിപ്രായങ്ങൾ (ഓപ്ഷണൽ)"), '<textarea name="fb" rows="3" maxlength="2000"></textarea>', 0, "ta") +
       '<p class="zg-e" id="zgRegE" hidden></p>' + (window.zConsent ? zConsent.box(ML ? "ml" : "en") + '<button type="button" class="zg-rd" id="zgRd">📄 ' + (ML ? "നിബന്ധനകളും ഡാറ്റാ നയവും വായിക്കുക" : "Read Terms &amp; Data Policy") + "</button>" : "") +
       '<div class="zg-nav"><button class="zg-b" type="submit" id="zgRegB">SUBMIT</button></div></div></form>' +
-      '<form class="zg-f" id="zgLog" hidden novalidate>' +
+      '<form class="zg-f zg-lp" id="zgLog" hidden novalidate>' + LHERO() +
       '<div class="zg-intro"><b>' + L("Sign in", "ലോഗിൻ") + "</b><span>" + L("Sign in to continue.", "തുടരാൻ ലോഗിൻ ചെയ്യുക.") + "</span></div>" +
-      fld("🙂", L("Username", "യൂസർനെയിം"), '<input name="u" type="text" autocomplete="username" required>', 1) +
+      fld("🆔", L("User ID", "യൂസർ ഐഡി"), '<input name="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>', 1) +
       fld("🔑", L("Password", "പാസ്‌വേഡ്"), '<input name="p" type="password" autocomplete="current-password" required><button type="button" class="zg-eye" aria-label="Show password">👁</button>', 1) +
       '<p class="zg-e" id="zgLogE" hidden></p>' +
       '<button class="zg-b" type="submit" id="zgLogB">LOGIN</button>' +
-      '<button type="button" class="zg-l" id="zgFg">' + L("Forgot login?", "ലോഗിൻ മറന്നോ?") + "</button></form>" +
-      '<form class="zg-f" id="zgRec" hidden novalidate>' +
+      '<button type="button" class="zg-l" id="zgFg">' + L("Forgot login?", "ലോഗിൻ മറന്നോ?") + "</button>" +
+      '<div class="zg-sw"><span>' + L("New to ZEST?", "ZEST-ൽ പുതിയതാണോ?") + '</span><button type="button" class="zg-l" id="zgToReg">' + L("Register", "രജിസ്റ്റർ ചെയ്യുക") + "</button></div></form>" +
+      '<form class="zg-f zg-lp" id="zgRec" hidden novalidate>' + LHERO() +
       '<div class="zg-intro"><b>' + L("Account recovery", "ലോഗിൻ വിവരങ്ങൾ വീണ്ടെടുക്കുക") + "</b><span>" + L("Enter your registered WhatsApp number.", "രജിസ്റ്റർ ചെയ്ത വാട്സ്ആപ്പ് നമ്പർ നൽകുക.") + "</span></div>" +
       fld("📱", L("Registered WhatsApp number", "രജിസ്റ്റർ ചെയ്ത വാട്സ്ആപ്പ് നമ്പർ"), '<input name="w" type="tel" inputmode="tel" autocomplete="tel" required>', 1) +
       '<p class="zg-e" id="zgRecE" hidden></p>' +
@@ -302,14 +337,19 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     g.querySelector("#zgGs").addEventListener("click", function () { g.classList.add("zg-in"); g.querySelector("#zgWel").hidden = true; g.querySelector("#zgMain").hidden = false; g.scrollTo(0, 0); });
 
     g.querySelector("#zgRd") && g.querySelector("#zgRd").addEventListener("click", function () { zConsent.open(ML ? "ml" : "en", g.querySelector(".zc-box")); });
-    g.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest(".zg-lsw button"); if (!b) return;
-      var l = b.getAttribute("data-l"); if ((l === "ml") === ML) return;
+    function relang(l, persist, force) {
       var f = g.querySelector("#zgReg").elements, keep = {}; ["name", "house", "age", "cls", "blood", "wa", "club", "fb"].forEach(function (k) { keep[k] = f[k] ? f[k].value : ""; });
-      set("zestLang", l); window.__zgLangSet = 1; ML = l === "ml";
+      var at = force || (!g.querySelector("#zgRec").hidden ? 3 : (!g.querySelector("#zgLog").hidden ? 2 : 1));
+      if (persist) { set("zestLang", l); window.__zgLangSet = 1; } ML = l === "ml";
       g.remove(); var o = document.getElementById("zgcss"); if (o) o.remove(); build();
       var n = document.getElementById("zgate"); n.classList.add("zg-in"); n.querySelector("#zgWel").hidden = true; n.querySelector("#zgMain").hidden = false;
       var nf = n.querySelector("#zgReg").elements; for (var k in keep) if (nf[k]) nf[k].value = keep[k];
+      if (at >= 2) n.querySelector("#zgT2").click(); if (at === 3) n.querySelector("#zgFg").click();
+    }
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".zg-lsw button"); if (!b) return;
+      var l = b.getAttribute("data-l"); if ((l === "ml") === ML) return;
+      relang(l, true);
     });
     var t1 = g.querySelector("#zgT1"), t2 = g.querySelector("#zgT2"), reg = g.querySelector("#zgReg"), log = g.querySelector("#zgLog");
     var rec = g.querySelector("#zgRec");
@@ -339,6 +379,9 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     var TESTING = true; /* testing period: only the details form, no separate username / password */
     if (TESTING) { g.querySelector(".zgt-tabs").style.display = "none"; tab(1); } else if (get("zestUser")) tab(2);
     g.querySelector("#zgFg").addEventListener("click", function () { tab(3); });
+    g.querySelector("#zgToReg").addEventListener("click", function () { tab(1); g.scrollTo(0, 0); });
+    g.querySelector("#zgToLog").addEventListener("click", function () { if (ML && !get("zestLang") && !window.__zgLangSet) { relang("en", false, 2); return; } tab(2); g.scrollTo(0, 0); });
+    if (TESTING) { g.querySelector("#zgSwL").hidden = true; g.querySelector("#zgToReg").parentNode.hidden = true; }
     g.querySelector("#zgBack").addEventListener("click", function () { tab(2); });
     rec.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -422,8 +465,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     if (document.getElementById("zgate")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var g = document.createElement("div"); g.id = "zgate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Zest App test access"); g.setAttribute("data-noi18n", ""); g.className = "zg-in";
-    g.innerHTML = '<div class="zg-w"><div class="zg-c zg-tc"><div class="zg-lgrow"><img src="/icons/icon-192.png" alt=""><b>ZEST APP</b></div>' + MC() + '<span class="zg-badge">' + L("TESTING", "ടെസ്റ്റിങ്") + '</span><p class="zg-ok">' + L("Testing access", "ടെസ്റ്റിങ് ആക്സസ്") + '</p>' +
-      '<p class="zg-n zg-c2">' + L("Enter the access credentials provided by ZEST.", "ZEST നൽകിയ ആക്സസ് വിവരങ്ങൾ നൽകുക.") + '</p>' +
+    g.innerHTML = '<div class="zg-w"><div class="zg-c zg-tc zg-lp">' + LHERO(true) + '<span class="zg-badge">' + L("TESTING", "ടെസ്റ്റിങ്") + '</span><div class="zg-intro"><b>' + L("Testing access", "ടെസ്റ്റിങ് ആക്സസ്") + '</b><span>' + L("Enter the access credentials provided by ZEST.", "ZEST നൽകിയ ആക്സസ് വിവരങ്ങൾ നൽകുക.") + '</span></div>' +
       '<form class="zg-f" id="zgTest" novalidate>' + fld("🙂", L("Username", "യൂസർനെയിം"), '<input name="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>') +
       fld("🔑", L("Password", "പാസ്‌വേഡ്"), '<input name="p" type="password" autocomplete="current-password" required><button type="button" class="zg-eye" aria-label="Show password">👁</button>') +
       '<p class="zg-e" id="zgTE" hidden></p><button type="submit" class="zg-b">CONTINUE</button></form></div></div>';
