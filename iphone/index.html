@@ -53,54 +53,149 @@ p.d{margin:0;font-size:15.5px;line-height:1.6;color:#5d707c}
 .nx{white-space:nowrap;padding:15px 22px;border-radius:999px;background:linear-gradient(135deg,#e6f5fd,#bfe3f6);border:1px solid #bfe3f6;color:#0b5d8f;font-weight:800;font-size:16px;font-family:inherit;box-shadow:0 8px 20px -8px rgba(11,61,92,.35)}
 .and{display:none;margin:30px 22px;background:#f3f8fc;border-radius:22px;padding:22px;text-align:center;font-size:16px;line-height:1.6}
 .and a{display:inline-block;margin-top:12px;padding:13px 26px;border-radius:999px;background:linear-gradient(135deg,#e6f5fd,#bfe3f6);color:#0b5d8f;font-weight:800;text-decoration:none}
+
+@font-face{font-family:ZGAnek;src:url(/fonts/anek-ml.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
+body{background:linear-gradient(180deg,#e9f4fb 0,#fff 34%,#f1f8fd 72%,#dcedf9 100%) fixed}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top)) 20px 0}
+.tg{font:800 23px/1.2 ZGAnek,Manjari,"Noto Sans Malayalam",sans-serif;letter-spacing:-.01em;color:#0b3d5c}
+.tg:before{content:"";display:block;width:40px;height:4.5px;border-radius:3px;background:linear-gradient(90deg,#0b5d8f,#27a0dc 70%,#ffb320);margin:0 0 8px}
+.tg em{font-style:normal;background:linear-gradient(90deg,#0b5d8f,#27a0dc);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hd .lg{margin-left:0;background:#fff;box-shadow:0 2px 10px rgba(11,93,143,.15)}
+.hd .lg b{padding:5px 11px;font-size:12px}
+.zl{display:flex;align-items:center;gap:10px;margin:16px 20px 0;font:800 13px/1 Inter,sans-serif;letter-spacing:.3em;color:#1380b8}
+.zl i{width:36px;height:36px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(11,93,143,.25);display:flex;align-items:center;justify-content:center}.zl img{width:27px;height:27px}
+.zl:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#bcd9ea,rgba(188,217,234,0))}
+.ill{margin:16px 20px 0;height:270px;border-radius:26px;background:linear-gradient(180deg,#d4eafa,#e9f4fb);box-shadow:0 14px 30px -18px rgba(19,128,184,.5),inset 0 0 0 1.5px #cfe3f1}
+.k{display:inline-flex;align-items:center;gap:8px}
+.k:before{content:"";flex:none;width:14px;height:14px;box-sizing:border-box;border:1.4px solid #1380b8;border-radius:50%;background:radial-gradient(circle,#1380b8 0 2.6px,transparent 3.1px) center/100% 100% no-repeat;animation:rg 2.4s ease-out infinite,dt 2.4s ease-in-out infinite}
+@keyframes rg{0%{box-shadow:0 0 0 0 rgba(19,128,184,.5)}70%{box-shadow:0 0 0 7px rgba(19,128,184,0)}100%{box-shadow:0 0 0 0 rgba(19,128,184,0)}}
+@keyframes dt{0%,100%{background-size:100% 100%}50%{background-size:135% 135%}}
+.dots{gap:4px}.dots i{width:14px;height:6px;border-radius:3px;background:#cfe3f1}.dots i.dn{background:#27a0dc}.dots i.on{width:14px;background:#0b5d8f}.ft{gap:6px;padding-left:20px;padding-right:20px}
+.nx{background:linear-gradient(90deg,#0b5d8f,#27a0dc);border:0;color:#fff;letter-spacing:.1em;font-size:12.5px;padding:15px 20px;box-shadow:0 .9rem 1.6rem -.7rem rgba(11,93,143,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.bk{letter-spacing:.1em;font-size:12px}
+.and a{background:linear-gradient(90deg,#0b5d8f,#27a0dc);color:#fff}
+@media (prefers-reduced-motion:reduce){.k:before{animation:none}}
+
+.ill{height:340px;align-items:flex-start;background:radial-gradient(circle at 80% 0,#bfe0f6,transparent 60%),linear-gradient(180deg,#d4eafa,#e9f4fb)}
+.ph{width:196px;height:318px;margin-top:22px;border:7px solid #0e1620;border-bottom:0;border-radius:44px 44px 0 0;background:#fff;overflow:hidden;box-shadow:0 0 0 1.5px #3b4754,0 0 0 3px #0e1620,0 26px 40px -14px rgba(11,61,92,.55)}
+.ph:before{content:"";position:absolute;z-index:6;top:8px;left:50%;width:58px;height:17px;margin-left:-29px;border-radius:10px;background:#0e1620}
+.ph:after{content:"9:41";position:absolute;z-index:5;top:9px;left:20px;font:800 10px Inter,sans-serif;color:#0e1620}
+.ph>.ln{margin-top:0}
+.pgh{position:absolute;left:14px;right:14px;top:40px;display:flex;align-items:center;gap:8px}
+.pgh img{width:26px;height:26px;border-radius:8px}.pgh i{height:8px;flex:1;border-radius:4px;background:#d9e8f2}
+.bar{bottom:0;height:46px;padding:0 6px;background:#f4f7fa;border-top:1px solid #e1e9ef;justify-content:space-around}
+.bar span{width:12px;height:12px;border-radius:3px;background:#c3cfd8;height:12px}
+.hl{width:36px;height:36px;border-radius:11px}
+.sheet{left:6px;right:6px;padding:12px 6px 8px}
+.sheet .r{padding:8px 8px;font-size:11px}.sheet .r.on{font-size:11.5px;margin:3px 0}
+.hdr{top:34px;padding:10px 6px;gap:4px}.hdr span:nth-child(2){font-size:8px}.hdr .c{font-size:8px}.hdr .a{padding:4px 9px;font-size:10.5px}
+.pv{top:96px;left:14px;right:14px}
+.home{border-radius:0;padding:46px 12px 0;gap:14px 8px}.home span{width:30px;height:30px;border-radius:8px}
+.tap{z-index:7;font-size:30px}
+
+.adr{position:absolute;z-index:4;left:8px;right:8px;bottom:10px;height:40px;border-radius:20px;background:#eaf0f5;box-shadow:inset 0 0 0 1px #dbe5ec;display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 12px;font:800 8px Inter,sans-serif;color:#0e1620;white-space:nowrap;gap:4px}
+.adr small{font:800 11px Inter,sans-serif;color:#7b8c98}
+.adr .hl.mo{width:32px;height:32px;border-radius:50%;font:800 18px/1 Inter,sans-serif;color:#1380b8;padding-bottom:5px}
+.menu{position:absolute;z-index:3;right:8px;bottom:58px;width:136px;background:#f7f9fb;border-radius:16px;padding:6px;box-shadow:0 10px 26px -8px rgba(0,0,0,.35),0 0 0 1px #e1e9ef}
+.menu .r{display:flex;justify-content:space-between;align-items:center;padding:8px 8px;font-size:10.5px;font-weight:700;color:#9aa9b3}
+.menu .r.on{background:#fff;color:#0e1620;border-radius:10px;box-shadow:0 0 0 2.5px #1380b8,0 0 0 8px rgba(19,128,184,.15);font-weight:800;margin:3px 0}
+.menu .r .sh{width:16px;height:16px}
+
+.rp{position:absolute;inset:0;background:#fff}
+.rp .hero{position:absolute;left:0;right:0;top:30px;width:100%;height:84px;object-fit:cover;object-position:center top}
+.rp .ico{position:absolute;left:50%;top:98px;width:46px;height:46px;margin-left:-23px;border-radius:13px;box-shadow:0 6px 14px -4px rgba(11,61,92,.45);background:#fff}
+.rp .ttl{position:absolute;left:0;right:0;top:150px;text-align:center;font:800 13px Inter,sans-serif;color:#0b3d5c}
+.rp .sub{position:absolute;left:0;right:0;top:167px;text-align:center;font:600 8px Inter,sans-serif;color:#6b7f8c}
+.rp .ib{position:absolute;left:18px;right:18px;top:188px;height:30px;border-radius:15px;background:linear-gradient(90deg,#0b5d8f,#27a0dc);color:#fff;font:800 8.5px/30px Inter,sans-serif;letter-spacing:.14em;text-align:center}
+.dim{position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.28)}
+.menu .r i{width:12px;height:12px;border-radius:3px;border:1.4px solid currentColor;display:inline-block}
+.sh2{position:absolute;z-index:3;left:0;right:0;bottom:0;top:78px;background:#f2f2f7;border-radius:16px 16px 0 0;padding:10px 8px;box-shadow:0 -8px 24px -8px rgba(0,0,0,.35)}
+.sh2 .hd2{display:flex;align-items:center;gap:7px;padding:2px 2px 8px;border-bottom:1px solid #dcdce2}
+.sh2 .hd2 img{width:26px;height:26px;border-radius:7px}.sh2 .hd2 b{display:block;font:800 9.5px Inter,sans-serif;color:#0e1620}.sh2 .hd2 u{display:block;text-decoration:none;font:600 7.5px Inter,sans-serif;color:#8a99a4}
+.sh2 .hd2 s{margin-left:auto;width:15px;height:15px;border-radius:50%;background:#dcdce2;text-decoration:none;font:800 8px/15px Inter,sans-serif;text-align:center;color:#6b7a85}
+.sh2 .ap{display:flex;gap:9px;padding:9px 2px 8px}.sh2 .ap div{width:28px;text-align:center}.sh2 .ap i{display:block;width:28px;height:28px;border-radius:50%;background:#fff}.sh2 .ap span{display:block;margin-top:3px;font:600 6px Inter,sans-serif;color:#6b7a85}
+.sh2 .ls{background:#fff;border-radius:10px}
+.sh2 .ls .r{display:flex;align-items:center;justify-content:space-between;padding:8px 9px;font:600 9px Inter,sans-serif;color:#0e1620;border-bottom:1px solid #eeeef2}
+.sh2 .ls .r.on{box-shadow:0 0 0 2.5px #1380b8,0 0 0 8px rgba(19,128,184,.15);position:relative;border-radius:8px;font-weight:800;border-bottom:0}
+.sh2 .ls .r i{width:11px;height:11px;border:1.4px solid #6b7a85;border-radius:3px}
+.ad2{position:absolute;inset:0;background:#f2f2f7}
+.ad2 .tb{position:absolute;left:0;right:0;top:34px;display:flex;justify-content:space-between;align-items:center;padding:9px 6px;background:#f9f9fb;border-bottom:1px solid #dcdce2;font:700 8px Inter,sans-serif;gap:4px}
+.ad2 .tb .c{color:#7b8c98;font-size:8px}.ad2 .tb .a{color:#1380b8;font-weight:800;padding:4px 9px;border-radius:999px;font-size:10.5px;box-shadow:0 0 0 2.5px #1380b8,0 0 0 8px rgba(19,128,184,.15)}
+.ad2 .cd{position:absolute;left:10px;right:10px;top:92px;background:#fff;border-radius:12px;padding:10px;display:flex;gap:9px;align-items:center}
+.ad2 .cd img{width:40px;height:40px;border-radius:10px}.ad2 .cd b{display:block;font:800 11px Inter,sans-serif;color:#0e1620;border-bottom:1px solid #e6e6ea;padding-bottom:5px}.ad2 .cd u{display:block;text-decoration:none;margin-top:5px;font:600 7.5px Inter,sans-serif;color:#8a99a4}
+.ad2 .nt{position:absolute;left:14px;right:14px;top:160px;font:600 7.5px/1.5 Inter,sans-serif;color:#8a99a4}
+.hs{position:absolute;inset:0;background:linear-gradient(165deg,#4f86d9,#8b6fd3 60%,#c27fc4)}
+.hs .g{position:absolute;left:12px;right:12px;top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.hs .a{text-align:center}.hs .a i{display:block;width:32px;height:32px;margin:0 auto;border-radius:8px;background:rgba(255,255,255,.34)}.hs .a span{display:block;width:22px;height:3px;border-radius:2px;margin:4px auto 0;background:rgba(255,255,255,.55)}
+.hs .a.z i{background:#fff url(/icons/apple-touch-icon.png) center/cover;box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,255,255,.35)}.hs .a.z span{width:30px;background:#fff;height:4px}
+
+.ph{width:212px;height:320px;margin-top:20px;border:3px solid #1a232d;border-bottom:0;border-radius:36px 36px 0 0;box-shadow:0 18px 30px -16px rgba(11,61,92,.5)}
+.ph:before{top:7px;width:52px;height:15px;margin-left:-26px}
 </style>
 </head>
 <body>
-<div class="top"><img src="/icons/apple-touch-icon.png" alt=""><b>Zest App</b><div class="lg" id="lg"><b data-l="en">EN</b><b data-l="ml">മ</b></div></div>
+<div class="hd"><div class="tg">നാട് വളരാൻ<br><em>നാടിനൊപ്പം</em></div><div class="lg" id="lg"><b data-l="en">EN</b><b data-l="ml">അ</b></div></div>
+<div class="zl"><i><img src="/icons/icon-192.png" alt=""></i>ZEST APP</div>
 <div id="w" style="display:flex;flex-direction:column"><div class="ill" id="ill"></div><div class="st"><div class="k" id="k"></div><h1 id="h"></h1><p class="d" id="d"></p></div></div>
 <div class="ft" id="ft"><div class="dots" id="dots"></div><button class="bk" id="bk"></button><button class="nx" id="nx"></button></div>
 <div class="and" id="and"></div>
 <script>
 (function () {
-  var L = "ml"; try { L = localStorage.getItem("zestLang") === "en" ? "en" : "ml"; } catch (e) {}
+  var L = "en"; try { L = localStorage.getItem("zestLang") === "ml" ? "ml" : "en"; } catch (e) {}
   function T(m, e) { return L === "en" ? e : m; }
   var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), chr = /CriOS|EdgiOS|FxiOS/.test(ua);
   var SH = '<svg class="sh" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   var PL = '<svg class="sh" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
-  var LN = '<i class="ln" style="top:24px"></i><i class="ln" style="top:46px;right:60px"></i><i class="ln" style="top:68px"></i><i class="ln" style="top:90px;right:40px"></i>';
+  var LN = '<div class="pgh"><img src="/icons/icon-192.png" alt=""><i></i></div><i class="ln" style="top:84px"></i><i class="ln" style="top:104px;right:60px"></i><i class="ln" style="top:124px"></i><i class="ln" style="top:144px;right:40px"></i><i class="ln" style="top:170px;height:60px;border-radius:12px;background:#e3f1fa"></i>';
   var S = [
     function () { return { i: chr
-        ? '<div class="ph">' + LN + '<div class="bar" style="top:-2px;bottom:auto;justify-content:flex-end;padding-right:14px"><div class="hl">' + SH + '</div></div><div class="tap" style="top:44px;right:58px">👆</div></div>'
-        : '<div class="ph">' + LN + '<div class="bar"><span></span><span></span><div class="hl">' + SH + '</div><span></span><span></span></div><div class="tap" style="bottom:-14px;left:50%;margin-left:4px">👆</div></div>',
+        ? '<div class="ph">' + LN + '<div class="bar" style="top:30px;bottom:auto;height:auto;background:none;border:0;justify-content:flex-end;padding-right:10px"><div class="hl">' + SH + '</div></div><div class="tap" style="top:60px;right:30px">👆</div></div>'
+        : '<div class="ph">' + LN + '<div class="bar"><span></span><span></span><div class="hl">' + SH + '</div><span></span><span></span></div><div class="tap" style="bottom:-8px;left:50%;margin-left:-6px">👆</div></div>',
       h: T("Share ബട്ടൺ ടാപ്പ് ചെയ്യുക", "Tap the Share button"),
       d: chr ? T("സ്ക്രീനിന്റെ മുകളിൽ, അഡ്രസ് ബാറിന്റെ വലതുവശത്തുള്ള ചതുരവും ആരോയും ഉള്ള ബട്ടൺ.", "The square-with-arrow button at the top, right of the address bar.")
              : T("സ്ക്രീനിന്റെ ഏറ്റവും താഴെ, ചതുരവും ആരോയും ഉള്ള ബട്ടൺ. കാണുന്നില്ലെങ്കിൽ താഴെ വലതുവശത്തെ ⋯ ടാപ്പ് ചെയ്ത്, അതിൽ Share ടാപ്പ് ചെയ്യുക.", "The square-with-arrow button at the bottom of the screen. Can't see it? Tap ⋯ at the bottom right, then Share.") }; },
-    function () { return { i: '<div class="ph">' + LN + '<div class="sheet"><div class="r">Copy</div><div class="r">Add to Reading List</div><div class="r on">Add to Home Screen ' + PL + '</div><div class="r">Add Bookmark</div></div><div class="tap" style="bottom:46px;right:-6px">👆</div></div>',
+    function () { return { i: '<div class="ph">' + LN + '<div class="sheet"><div class="r">Copy</div><div class="r">Add to Reading List</div><div class="r on">Add to Home Screen ' + PL + '</div><div class="r">Add Bookmark</div></div><div class="tap" style="bottom:44px;right:4px">👆</div></div>',
       h: T("\"Add to Home Screen\" തിരഞ്ഞെടുക്കുക", "Choose \"Add to Home Screen\""),
       d: T("ലിസ്റ്റ് കുറച്ച് താഴേക്ക് നീക്കിയാൽ കാണാം. ഫോൺ മലയാളത്തിലാണെങ്കിൽ \"ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക\".", "Scroll the list down a little to find it.") }; },
-    function () { return { i: '<div class="ph"><div class="hdr"><span class="c">Cancel</span><span>Add to Home Screen</span><span class="a">Add</span></div><div class="pv"><img src="/icons/apple-touch-icon.png" alt=""><i></i></div><div class="tap" style="top:44px;right:6px">👆</div></div>',
+    function () { return { i: '<div class="ph"><div class="hdr"><span class="c">Cancel</span><span>Add to Home Screen</span><span class="a">Add</span></div><div class="pv"><img src="/icons/apple-touch-icon.png" alt=""><i></i></div><div class="tap" style="top:58px;right:-2px">👆</div></div>',
       h: T("മുകളിൽ വലതുവശത്തെ \"Add\" ടാപ്പ് ചെയ്യുക", "Tap \"Add\" at the top right"),
       d: T("പേര് Zest App എന്ന് തന്നെ വിടുക.", "Keep the name as Zest App.") }; },
-    function () { return { i: '<div class="ph"><div class="home"><span></span><span></span><span></span><span></span><span></span><span class="z"></span><span></span><span></span><span></span><span></span></div><div class="tap" style="top:96px;left:86px">👆</div></div>',
+    function () { return { i: '<div class="ph"><div class="home"><span></span><span></span><span></span><span></span><span></span><span class="z"></span><span></span><span></span><span></span><span></span></div><div class="tap" style="top:104px;left:54px">👆</div></div>',
       h: T("Zest App റെഡി! 🎉", "Zest App is ready! 🎉"),
       d: T("ഹോം സ്ക്രീനിലെ Zest App ഐക്കൺ ടാപ്പ് ചെയ്ത് തുറക്കാം.", "Open it from the Zest App icon on your Home Screen, like any app.") }; }
   ];
-  var n = 0;
+  var MORE = function () { return { i: '<div class="ph">' + LN + '<div class="adr"><small>AA</small><span>app.zestforpeace.com</span><div class="hl mo">⋯</div></div><div class="tap" style="bottom:-6px;right:2px">👆</div></div>',
+      h: T("താഴെ വലത്തെ ⋯ ടാപ്പ് ചെയ്യുക", "Tap the ⋯ button at the bottom right"),
+      d: T("Safari-യിൽ, സ്ക്രീനിന്റെ ഏറ്റവും താഴെ അഡ്രസ് ബാറിന്റെ വലതുവശത്തുള്ള ⋯. താഴെ നേരിട്ട് Share (ചതുരവും ആരോയും) കാണുന്നുണ്ടെങ്കിൽ അതിൽ ടാപ്പ് ചെയ്താൽ മതി.", "In Safari, it is at the bottom of the screen, right of the address bar. If you already see the Share icon (square with arrow) there, just tap it.") }; };
+  var MENU = function () { return { i: '<div class="ph">' + LN + '<div class="menu"><div class="r">New Tab</div><div class="r on">Share ' + SH + '</div><div class="r">Add Bookmark</div><div class="r">Find on Page</div></div><div class="adr"><small>AA</small><span>app.zestforpeace.com</span><div class="hl mo">⋯</div></div><div class="tap" style="bottom:116px;right:10px">👆</div></div>',
+      h: T("മെനുവിൽ Share ടാപ്പ് ചെയ്യുക", "Tap Share in the menu"),
+      d: T("ചതുരവും ആരോയും ഉള്ള Share ഓപ്ഷൻ. ഇതിൽ നിന്ന് Share ഷീറ്റ് തുറക്കും.", "The option with the square-and-arrow icon opens the Share sheet.") }; };
+  var ADR = '<div class="adr"><small>AA</small><span>app.zestforpeace.com</span><div class="hl mo">⋯</div></div>';
+  var PAGE = '<div class="rp"><img class="hero" src="/img/hero/zest.svg" alt=""><img class="ico" src="/icons/icon-192.png" alt=""><div class="ttl">Zest App</div><div class="sub">by ZEST for Peace, Kodencheri</div><div class="ib">INSTALL APP</div></div>';
+  var R2 = function (f, html) { return function () { var s = f(); s.i = html; return s; }; };
+  var MORE2 = R2(MORE, '<div class="ph">' + PAGE + ADR.replace('class="adr"','class="adr" style="z-index:4"') + '<div class="tap" style="bottom:-6px;right:2px">👆</div></div>');
+  var MENU2 = R2(MENU, '<div class="ph">' + PAGE + '<div class="dim"></div><div class="menu" style="z-index:3"><div class="r">New Tab <i></i></div><div class="r on">Share ' + SH + '</div><div class="r">Add Bookmark <i></i></div><div class="r">Find on Page <i></i></div></div>' + ADR + '<div class="tap" style="bottom:116px;right:10px">👆</div></div>');
+  var SHARE2 = R2(S[1], '<div class="ph">' + PAGE + '<div class="dim"></div><div class="sh2"><div class="hd2"><img src="/icons/icon-192.png" alt=""><div><b>Zest App</b><u>app.zestforpeace.com</u></div><s>✕</s></div><div class="ap"><div><i></i><span>AirDrop</span></div><div><i></i><span>Messages</span></div><div><i></i><span>Mail</span></div><div><i></i><span>More</span></div></div><div class="ls"><div class="r">Copy <i></i></div><div class="r">Add Bookmark <i></i></div><div class="r on">Add to Home Screen ' + PL + '</div></div></div><div class="tap" style="bottom:20px;right:6px">👆</div></div>');
+  var ADD2 = R2(S[2], '<div class="ph"><div class="ad2"><div class="tb"><span class="c">Cancel</span><span>Add to Home Screen</span><span class="a">Add</span></div><div class="cd"><img src="/icons/icon-192.png" alt=""><div><b>Zest App</b><u>https://app.zestforpeace.com/</u></div></div><div class="nt">An icon will be added to your Home Screen so you can quickly access this website.</div></div><div class="tap" style="top:58px;right:-2px">👆</div></div>');
+  var HOME2 = R2(S[3], '<div class="ph"><div class="hs"><div class="g"><div class="a"><i></i><span></span></div><div class="a"><i></i><span></span></div><div class="a"><i></i><span></span></div><div class="a"><i></i><span></span></div><div class="a"><i></i><span></span></div><div class="a z"><i></i><span></span></div><div class="a"><i></i><span></span></div><div class="a"><i></i><span></span></div><div class="a"><i></i><span></span></div><div class="a"><i></i><span></span></div></div></div><div class="tap" style="top:100px;left:56px">👆</div></div>');
+  S = chr ? [S[0], SHARE2, ADD2, HOME2] : [MORE2, MENU2, SHARE2, ADD2, HOME2];
+  var LAST = S.length - 1;
+  var n = 0, FROM = /from=app/.test(location.search);
   function draw() {
     document.documentElement.lang = L;
     [].forEach.call(document.querySelectorAll("#lg b"), function (b) { b.className = b.dataset.l === L ? "on" : ""; });
     if (!ios) { document.getElementById("w").style.display = "none"; document.getElementById("ft").style.display = "none"; var a = document.getElementById("and"); a.style.display = "block"; a.innerHTML = T("ഈ പേജ് iPhone-ന് വേണ്ടിയുള്ളതാണ്.<br>Android ഫോണിൽ ഇവിടെ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യാം:", "This page is for iPhone.<br>On Android, install from here:") + '<br><a href="/app/?android=1">' + T("Zest App ഡൗൺലോഡ്", "Download Zest App") + '</a>'; return; }
     var s = S[n]();
     document.getElementById("ill").innerHTML = s.i;
-    document.getElementById("k").textContent = n < 3 ? T("ഘട്ടം " + (n + 1) + " / 3", "STEP " + (n + 1) + " OF 3") : T("കഴിഞ്ഞു", "DONE");
+    document.getElementById("k").textContent = n < LAST ? T("ഘട്ടം " + (n + 1) + " / " + LAST, "STEP " + (n + 1) + " OF " + LAST) : T("കഴിഞ്ഞു", "DONE");
     document.getElementById("h").textContent = s.h;
     document.getElementById("d").textContent = s.d;
-    document.getElementById("dots").innerHTML = S.map(function (_, i) { return '<i class="' + (i === n ? "on" : "") + '"></i>'; }).join("");
-    var bk = document.getElementById("bk"); bk.textContent = T("← പിന്നോട്ട്", "← Back"); bk.style.visibility = n ? "visible" : "hidden";
-    document.getElementById("nx").textContent = n < 3 ? T("അടുത്തത് →", "Next →") : T("ആദ്യം മുതൽ ↺", "Start again ↺");
+    document.getElementById("dots").innerHTML = S.map(function (_, i) { return '<i class="' + (i === n ? "on" : i < n ? "dn" : "") + '"></i>'; }).join("");
+    var bk = document.getElementById("bk"); bk.textContent = "← BACK"; bk.style.visibility = (n || FROM) ? "visible" : "hidden";
+    document.getElementById("nx").textContent = n < LAST ? "NEXT →" : "OPEN IN SAFARI";
   }
-  document.getElementById("nx").onclick = function () { n = n < 3 ? n + 1 : 0; draw(); };
-  document.getElementById("bk").onclick = function () { if (n) { n--; draw(); } };
+  document.getElementById("nx").onclick = function () { if (n < LAST) { n++; draw(); } else { location.href = "x-safari-" + location.origin + "/iphone/"; } };
+  document.getElementById("bk").onclick = function () { if (n) { n--; draw(); } else if (FROM) { location.href = "/app/"; } };
   document.getElementById("lg").onclick = function () { L = L === "ml" ? "en" : "ml"; try { localStorage.setItem("zestLang", L); } catch (e) {} draw(); };
   draw();
 })();

@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="q9E5WZd9Cmoghzj94SAPvWW0L3jUBJHM9VMuKoEMHTc" />
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone)&&(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)))location.replace("/iphone/")</script>
+
 <title>Download Zest App – ZEST for Peace, Kodencheri</title>
 <meta name="description" content="Download Zest App, the official app of ZEST for Peace Charitable Trust, Velloor, Kodencheri. Free for Android and iPhone.">
 <link rel="canonical" href="https://zestforpeace.com/app/">
@@ -50,7 +50,7 @@ h1{margin:1.1rem 0 0;display:flex;align-items:center;gap:.6rem;font:800 1.75rem/
 .btn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 a.btn{text-decoration:none}.btn[hidden],.done[hidden],.hint[hidden]{display:none}
 .done{margin:0;padding:.9rem 1rem;border-radius:1rem;background:var(--surface);color:var(--navy);font-size:.95rem;text-align:center;font-weight:600}
-.hint{margin:0;padding:.8rem .95rem;border-radius:1rem;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:.9rem;line-height:1.5;text-align:center}
+.dv{display:flex;align-self:center;background:#e6f3fb;border-radius:999px;padding:.25rem;margin-bottom:.9rem;box-shadow:inset 0 0 0 1px #cfe3f1}.dv button{border:0;background:none;padding:.55rem 1.3rem;border-radius:999px;font:800 .78rem/1 "Inter",system-ui,sans-serif;letter-spacing:.08em;color:#0b5d8f;cursor:pointer}.dv button.on{background:linear-gradient(90deg,#0b5d8f,#27a0dc);color:#fff;box-shadow:0 .3rem .7rem -.3rem rgba(11,93,143,.6)}.stp{display:none;align-items:center;justify-content:center;gap:.4rem;align-self:center;min-height:2.4rem;padding:0 1.1rem;border-radius:999px;border:1.5px solid #cfe3f1;background:#fff;color:#0b5d8f;font:800 .72rem/1 "Inter",system-ui,sans-serif;letter-spacing:.12em;text-decoration:none;box-shadow:0 .3rem .8rem -.4rem rgba(11,93,143,.35)}.stp.on{display:inline-flex}.hint{margin:0;padding:.8rem .95rem;border-radius:1rem;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:.9rem;line-height:1.5;text-align:center}
 .free{margin:1.2rem 0 0;color:var(--muted);font-size:.82rem;text-align:center}
 .site{color:var(--blue);font-size:.9rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem;margin-top:.2rem}
 #ins{position:relative;overflow:hidden;animation:insPulse 2s ease-in-out infinite;transition:transform .2s ease}
@@ -69,7 +69,7 @@ a.btn{text-decoration:none}.btn[hidden],.done[hidden],.hint[hidden]{display:none
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zestforpeace.com/#org", "name": "ZEST for Peace Charitable Trust", "alternateName": ["ZEST for Peace", "ZEST Kodencheri", "ZEST Centre Velloor"], "url": "https://zestforpeace.com/", "logo": "https://zestforpeace.com/icons/icon-512.png", "sameAs": ["https://www.instagram.com/zest_for_peace/"], "address": {"@type": "PostalAddress", "streetAddress": "Velloor, Kottembram Road", "addressLocality": "Kodencheri", "addressRegion": "Kerala", "addressCountry": "IN"}}, {"@type": "WebApplication", "@id": "https://zestforpeace.com/app/#app", "name": "Zest App", "alternateName": ["ZEST for Peace App", "Zest App Kodencheri"], "url": "https://zestforpeace.com/app/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Android, iOS, Web", "browserRequirements": "Requires a modern web browser", "image": "https://zestforpeace.com/icons/icon-512.png", "description": "The official Zest App of ZEST for Peace, Kodencheri – programs, Service Centre bulletins, job updates and notifications.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://zestforpeace.com/#org"}}]}</script>
 <script src="/i18n.js?v=41"></script>
 <script src="/consent.js?v=4"></script>
-<script src="/gate.js?v=58"></script>
+<script src="/gate.js?v=59"></script>
 </head>
 <body>
 <main class="wrap">
@@ -80,7 +80,9 @@ a.btn{text-decoration:none}.btn[hidden],.done[hidden],.hint[hidden]{display:none
 <p class="tl ml" data-noi18n>നാട് വളരാൻ നാടിനൊപ്പം</p>
 
 <div class="card">
+<div class="dv" id="dv"><button type="button" data-m="ios" class="on">iPhone</button><button type="button" data-m="and">Android</button></div>
 <button type="button" class="btn" id="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>INSTALL APP</button>
+<a class="stp" id="stp" href="/iphone/?from=app">SHOW ME THE STEPS <span aria-hidden="true">→</span></a>
 <div class="gb" id="gb" hidden><i id="gbi"></i><span id="gbt">INSTALLING · 0%</span><span class="w" id="gbw">INSTALLING · 0%</span></div>
 <p class="pst" id="pst" hidden>Downloading…</p>
 <p class="done" id="done" hidden></p>
@@ -98,11 +100,16 @@ var sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if(sa){location.replace("/");return}
 var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var ins=document.getElementById("ins"),hint=document.getElementById("hint"),done=document.getElementById("done"),ev=null;
+var mode=/android/i.test(ua)?"and":"ios",stp=document.getElementById("stp");
+function setMode(m){mode=m;[].forEach.call(document.querySelectorAll("#dv button"),function(b){b.className=b.dataset.m===m?"on":""});stp.className="stp"+(m==="ios"?" on":"");hint.hidden=true}
+[].forEach.call(document.querySelectorAll("#dv button"),function(b){b.addEventListener("click",function(){setMode(b.dataset.m)})});setMode(mode);
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;hint.hidden=true});
 ins.addEventListener("click",function(){
 if(!ios&&/^(www\.)?zestforpeace\.com$/.test(location.hostname)){location.href="https://app.zestforpeace.com/app/";return}
 if(ev){ev.prompt();ev.userChoice.then(function(r){if(r&&r.outcome==="accepted"){start()}ev=null});return}
-hint.innerHTML=ios?"In <b>Safari</b>, tap <b>Share</b> → <b>Add to Home Screen</b>.":"Tap Chrome's <b>⋮</b> menu → <b>Install app</b>.";hint.hidden=false});
+if(mode==="ios"){if(!ios){return}var safari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|GSA|MicroMessenger/.test(ua);location.href=safari?"/iphone/?from=app":"x-safari-"+location.origin+"/app/";return}
+if(ios){return}
+hint.innerHTML="Tap Chrome's <b>⋮</b> menu → <b>Install app</b>.";hint.hidden=false});
 var opn=document.getElementById("opn");
 function showDone(){var u="/?source=app",h=location.host;opn.href=ios?u:"intent://"+h+u+"#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url="+encodeURIComponent(location.origin+u)+";end";opn.hidden=false}
 var gb=document.getElementById("gb"),gbi=document.getElementById("gbi"),gbt=document.getElementById("gbt"),gbw=document.getElementById("gbw"),pst=document.getElementById("pst"),pv=0,tm=null,fin=false;
