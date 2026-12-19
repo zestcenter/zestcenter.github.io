@@ -225,6 +225,8 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     ".zg-za{margin-top:.35rem;font:800 .72rem/1 Inter,sans-serif;letter-spacing:.22em;color:#6a8190}" +
     ".zg-wt{font:800 34px/1.25 Manjari,Inter,'Noto Sans Malayalam',sans-serif;color:#0b2a3d;margin:0}.zg-wt span{color:#1380b8}" +
     ".zg-ws{color:#6a8190}" +
+    ".zg-wlg,.zg-za{position:relative;top:-1.1rem}" +
+    ".zg-za{top:-1.25rem;margin-top:0}.zg-wt{line-height:1.08;padding-top:.2rem}" +
     "#zgGs{background:#0b2a3d;box-shadow:0 .9rem 1.8rem rgba(11,42,61,.3)}" +
     ".zg-mc{position:relative;flex:none;height:7rem;border-radius:1.5rem;overflow:hidden;background:linear-gradient(135deg,#e8f3fb,#d4e9f8);border:1px solid #bcd9ec;box-shadow:0 .6rem 1.6rem rgba(11,60,100,.12)}.zg-mc svg{position:absolute;inset:0;width:100%;height:100%}" +
     ".zg-mt{position:absolute;left:1.1rem;bottom:.9rem;font:800 .8rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;color:#0b4f7c}.zg-mt b{display:block;font:800 .62rem/1.3 Inter,sans-serif;letter-spacing:.2em;color:#d98e00}" +
