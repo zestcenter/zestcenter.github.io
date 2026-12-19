@@ -1,0 +1,17 @@
+{
+  "name": "ZEST Admin",
+  "short_name": "ZEST Admin",
+  "id": "/zest-admin-r01pm/",
+  "start_url": "/zest-admin-r01pm/?source=admin",
+  "scope": "/zest-admin-r01pm/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f8fb",
+  "theme_color": "#8a6508",
+  "lang": "ml",
+  "icons": [
+    { "src": "/zest-admin-r01pm/adm-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/zest-admin-r01pm/adm-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/zest-admin-r01pm/adm-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

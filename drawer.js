@@ -184,12 +184,4 @@
   dw.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
   dw.addEventListener("touchend", function (e) { if (sx !== null && e.changedTouches[0].clientX - sx > 60) hide(); sx = null; }, { passive: true });
   window.ZestDrawer = { open: show, close: hide, appOnly: appOnly };
-  /* admin: hidden entry – tap the ZEST logo in the menu header 5 times; admin item shows only on logged-in admin phones */
-  (function () {
-    if (!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true)) return; /* admin only inside the app */
-    function loadAdm(cb) { if (window.ZestAdmin) return cb(); var s = document.createElement("script"); s.src = "/admin.js?v=12"; s.onload = cb; document.head.appendChild(s); }
-    loadAdm(function () {}); /* testing: admin item visible in app menu */
-    var taps = 0, tt; var lg = dw.querySelector(".zdw-hd2 img");
-    if (lg) lg.addEventListener("click", function () { taps++; clearTimeout(tt); tt = setTimeout(function () { taps = 0; }, 1500); if (taps >= 5) { taps = 0; hide(); loadAdm(function () { ZestAdmin.open(); }); } });
-  })();
 })();
