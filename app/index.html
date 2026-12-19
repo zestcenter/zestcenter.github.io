@@ -25,61 +25,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600&display=swap"></noscript>
 <style>
-:root{--blue:#1380b8;--sky:#3fa7d6;--navy:#0b3d5c;--ink:#1c2a32;--muted:#52636d;--line:#d3e7f3;--surface:#eef6fb;--gold:#ffc44d}
+@font-face{font-family:ZGAnek;src:url(/fonts/anek-ml.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
+:root{--blue:#1380b8;--navy:#0b3d5c;--ink:#1c2a32;--muted:#5d7a8c;--line:#cfe3f1;--surface:#e3f1fb}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:"Inter","Noto Sans Malayalam",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--blue) 0%,var(--navy) 100%);display:flex;flex-direction:column;align-items:center;padding:2.5rem 1.25rem 2rem}
-.wrap{width:100%;max-width:26rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
-.logo{width:7.5rem;height:7.5rem;border-radius:1.8rem;background:#fff;box-shadow:0 1rem 2.4rem rgba(0,20,40,.35);display:grid;place-items:center;overflow:hidden}
-.logo img{width:100%;height:100%;display:block}
-h1{margin:0;color:#fff;font-size:2rem;font-weight:800;letter-spacing:.02em;text-align:center}
-.by{margin:-.9rem 0 0;color:#dff0fa;font-size:.95rem;text-align:center}
-.tl{margin:0;color:#fff;font-size:1rem;font-weight:600;text-align:center}
-.card{width:100%;background:#fff;border-radius:1.4rem;padding:1.4rem 1.25rem;box-shadow:0 1rem 2.2rem rgba(0,20,40,.25);display:flex;flex-direction:column;gap:1rem}
-.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.4rem;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:800 1rem/1 "Inter",system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;text-decoration:none;box-shadow:0 .6rem 1.4rem rgba(0,0,0,.18)}
+body{margin:0;min-height:100vh;font-family:"Inter","Noto Sans Malayalam",system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{width:100%;max-width:30rem;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 1.3rem 2rem}
+.hero{position:relative;width:100%;height:50vh;min-height:18rem;max-height:30rem;padding-top:1.2rem;display:flex;justify-content:center;margin:0 -1.3rem}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5rem;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 85%)}
+.map{position:relative;height:100%;aspect-ratio:316/564}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.zg-r1{transform-origin:center;transform-box:fill-box;animation:zgPl 2.6s ease-out infinite}
+@keyframes zgPl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.tag{position:absolute;left:44.8%;top:31%;transform:translate(-64%,2.1rem);padding:.55rem .85rem;border-radius:.9rem;background:#0b2a3d;color:#fff;font:700 .78rem/1.3 Inter,"Noto Sans Malayalam",sans-serif;white-space:nowrap;box-shadow:0 .6rem 1.4rem rgba(11,42,61,.3)}
+.tag b{display:block;font:800 .6rem/1.3 Inter,sans-serif;letter-spacing:.2em;color:#ffb320}
+.ic{position:relative;z-index:2;width:5.6rem;height:5.6rem;border-radius:1.5rem;background:#fff;box-shadow:0 .9rem 2rem -.4rem rgba(11,93,143,.45),0 0 0 .2rem #fff;overflow:hidden;margin-top:-2.8rem;display:block}
+.ic img{width:100%;height:100%;display:block}
+h1{margin:1.1rem 0 0;display:flex;align-items:center;gap:.6rem;font:800 1.75rem/1.2 Inter,"Noto Sans Malayalam",sans-serif;color:var(--navy);text-align:center}
+@keyframes rg{0%{box-shadow:0 0 0 0 rgba(19,128,184,.5)}70%{box-shadow:0 0 0 7px rgba(19,128,184,0)}100%{box-shadow:0 0 0 0 rgba(19,128,184,0)}}
+@keyframes dt{0%,100%{background-size:100% 100%}50%{background-size:135% 135%}}
+.by{margin:.35rem 0 0;color:var(--muted);font-size:.92rem;text-align:center}
+.tl{margin:.7rem 0 0;font:800 1.05rem/1.3 ZGAnek,Manjari,"Noto Sans Malayalam",sans-serif;text-align:center;background:linear-gradient(90deg,#0b5d8f,#27a0dc);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.card{width:100%;display:flex;flex-direction:column;gap:.9rem;margin-top:1.6rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.6rem;border:0;border-radius:999px;background:linear-gradient(90deg,#0b5d8f,#27a0dc);color:#fff;font:800 .95rem/1 "Inter",system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;box-shadow:0 .9rem 1.8rem -.7rem rgba(11,93,143,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.btn[hidden],.steps[hidden],.done[hidden]{display:none}
-.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.7rem;counter-reset:s}
-.steps li{display:flex;gap:.75rem;align-items:flex-start;font-size:.95rem;line-height:1.5;color:var(--ink)}
-.steps li::before{counter-increment:s;content:counter(s);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--surface);color:var(--blue);font-weight:700;display:grid;place-items:center;font-size:.85rem}
-.steps b{color:var(--blue)}
-.st{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.done{margin:0;padding:.9rem 1rem;border-radius:1rem;background:var(--surface);color:var(--ink);font-size:.95rem;text-align:center}
-.feat{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
-.feat div{background:rgba(255,255,255,.12);border-radius:1rem;padding:.8rem .4rem;text-align:center;color:#fff;font-size:.78rem;line-height:1.3;font-weight:600}
-.feat svg{display:block;margin:0 auto .4rem;width:1.5rem;height:1.5rem;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.site{color:#dff0fa;font-size:.9rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem}
-.site:hover{color:#fff}
-.free{margin:0;color:#bfe3f5;font-size:.8rem;text-align:center}
-@media (prefers-reduced-motion:no-preference){.logo{animation:fl 3.5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-6px)}}}
-
-.ntf{margin:1.2rem 0 0;padding:1.2rem 1.1rem;border-radius:1.4rem;background:#fff;color:#1c2a32;text-align:left;box-shadow:0 1rem 2rem rgba(0,20,40,.2)}
-.nt-h{margin:0 0 .6rem;font:800 1rem/1.35 Inter,system-ui,sans-serif;color:#0b3d5c}
-.bell{display:inline-block;animation:ring 2.4s ease-in-out infinite;transform-origin:50% 0}
-@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(14deg)}75%{transform:rotate(-12deg)}85%{transform:rotate(8deg)}}
-.nt-steps{margin:.2rem 0 .6rem;padding-left:1.3rem;font-size:.9rem;line-height:1.55}
-.nt-steps li{margin:.2rem 0}
-.nt-demo{margin:.4rem 0 .8rem;padding:.9rem;border-radius:1.1rem;background:#fff;border:1px solid #d3e7f3;box-shadow:0 .6rem 1.4rem rgba(10,60,120,.14)}
-.nt-top{display:flex;gap:.7rem;align-items:center}
-.nt-top img{width:2.6rem;height:2.6rem;border-radius:.7rem;border:1px solid #d3e7f3}
-.nt-top b{display:block;font-size:.95rem;color:#1c2a32}
-.nt-top span{display:block;font-size:.78rem;line-height:1.4;color:#52636d}
-.nt-row{display:flex;gap:.5rem;margin-top:.75rem}
-.nt-row span{flex:1;text-align:center;padding:.65rem 0;border-radius:999px;font:700 .78rem/1 Inter,sans-serif;letter-spacing:.05em}
-.nt-no{background:#eef6fb;color:#52636d}
-.nt-on{background:#1380b8;color:#fff;position:relative;animation:tap 2s ease-in-out infinite}
-@keyframes tap{0%,100%{box-shadow:0 0 0 0 rgba(19,128,184,.55)}50%{box-shadow:0 0 0 8px rgba(19,128,184,0)}}
-.nt-note{margin:.3rem 0 0;font-size:.78rem;line-height:1.5;color:#52636d}
-.hint{margin:.8rem 0 0;padding:.7rem .9rem;border-radius:.9rem;background:#eef6fb;color:#1c2a32;font-size:.88rem;line-height:1.5;text-align:center}
-
-/* INSTALL APP – clearly tappable */
-#ins{position:relative;overflow:hidden;animation:insPulse 2s ease-in-out infinite;transition:transform .2s ease,box-shadow .2s ease}
-#ins::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:insShine 2.8s ease-in-out infinite;pointer-events:none}
+.btn[hidden],.done[hidden],.hint[hidden]{display:none}
+.done{margin:0;padding:.9rem 1rem;border-radius:1rem;background:var(--surface);color:var(--navy);font-size:.95rem;text-align:center;font-weight:600}
+.hint{margin:0;padding:.8rem .95rem;border-radius:1rem;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:.9rem;line-height:1.5;text-align:center}
+.free{margin:1.2rem 0 0;color:var(--muted);font-size:.82rem;text-align:center}
+.site{color:var(--blue);font-size:.9rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem;margin-top:.2rem}
+#ins{position:relative;overflow:hidden;animation:insPulse 2s ease-in-out infinite;transition:transform .2s ease}
+#ins::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:insShine 2.8s ease-in-out infinite;pointer-events:none}
 #ins svg{animation:insIcon 1.4s ease-in-out infinite}
-#ins:hover,#ins:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 1rem 2rem rgba(255,196,77,.55)}
-#ins:active{transform:scale(.96)}
-@keyframes insPulse{0%,100%{box-shadow:0 .5rem 1.2rem rgba(255,196,77,.35),0 0 0 0 rgba(255,196,77,.6)}50%{box-shadow:0 .5rem 1.2rem rgba(255,196,77,.35),0 0 0 12px rgba(255,196,77,0)}}
+#ins:active{transform:scale(.97)}
+@keyframes insPulse{0%,100%{box-shadow:0 .9rem 1.8rem -.7rem rgba(11,93,143,.6),0 0 0 0 rgba(39,160,220,.5)}50%{box-shadow:0 .9rem 1.8rem -.7rem rgba(11,93,143,.6),0 0 0 11px rgba(39,160,220,0)}}
 @keyframes insShine{0%,50%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes insIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){#ins,#ins::after,#ins svg,.zg-r1{animation:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zestforpeace.com/#org", "name": "ZEST for Peace Charitable Trust", "alternateName": ["ZEST for Peace", "ZEST Kodencheri", "ZEST Centre Velloor"], "url": "https://zestforpeace.com/", "logo": "https://zestforpeace.com/icons/icon-512.png", "sameAs": ["https://www.instagram.com/zest_for_peace/"], "address": {"@type": "PostalAddress", "streetAddress": "Velloor, Kottembram Road", "addressLocality": "Kodencheri", "addressRegion": "Kerala", "addressCountry": "IN"}}, {"@type": "WebApplication", "@id": "https://zestforpeace.com/app/#app", "name": "Zest App", "alternateName": ["ZEST for Peace App", "Zest App Kodencheri"], "url": "https://zestforpeace.com/app/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Android, iOS, Web", "browserRequirements": "Requires a modern web browser", "image": "https://zestforpeace.com/icons/icon-512.png", "description": "The official Zest App of ZEST for Peace, Kodencheri – programs, Service Centre bulletins, job updates and notifications.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://zestforpeace.com/#org"}}]}</script>
 <script src="/i18n.js?v=41"></script>
@@ -88,10 +69,11 @@ h1{margin:0;color:#fff;font-size:2rem;font-weight:800;letter-spacing:.02em;text-
 </head>
 <body>
 <main class="wrap">
-<div class="logo"><img src="/icons/icon-512.png" alt="Zest App logo" width="120" height="120"></div>
+<div class="hero"><div class="map"><svg viewBox="0 0 316 564" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="zk1"><path d="M7.1 15.3 C5.1 23.2 16.9 43.9 23.6 59.0 C30.3 74.1 39.3 93.4 47.2 106.2 C55.1 119.0 62.9 124.9 70.8 135.7 C78.7 146.5 86.5 159.3 94.4 171.1 C102.3 182.9 110.1 194.7 118.0 206.5 C125.9 218.3 134.7 229.1 141.6 241.9 C148.5 254.7 154.4 270.4 159.3 283.2 C164.2 296.0 168.2 306.8 171.1 318.6 C174.1 330.4 175.0 342.2 177.0 354.0 C179.0 365.8 179.9 376.6 182.9 389.4 C185.8 402.2 189.8 417.9 194.7 430.7 C199.6 443.5 206.5 454.3 212.4 466.1 C218.3 477.9 222.2 489.7 230.1 501.5 C238.0 513.3 252.3 530.0 259.6 536.9 C266.9 543.8 268.8 546.7 273.8 542.8 C278.7 538.9 288.5 525.1 289.1 513.3 C289.7 501.5 281.2 485.8 277.3 472.0 C273.4 458.2 264.5 444.5 265.5 430.7 C266.5 416.9 279.3 403.2 283.2 389.4 C287.1 375.6 292.1 359.9 289.1 348.1 C286.2 336.3 273.4 331.4 265.5 318.6 C257.6 305.8 250.7 283.2 241.9 271.4 C233.0 259.6 221.2 255.7 212.4 247.8 C203.5 239.9 192.7 235.0 188.8 224.2 C184.9 213.4 187.8 195.7 188.8 182.9 C189.8 170.1 200.6 157.3 194.7 147.5 C188.8 137.7 165.2 131.8 153.4 123.9 C141.6 116.0 133.7 111.1 123.9 100.3 C114.1 89.5 104.2 68.8 94.4 59.0 C84.6 49.2 74.7 49.2 64.9 41.3 C55.1 33.4 45.0 16.1 35.4 11.8 C25.8 7.5 9.0 7.5 7.1 15.3Z"></path></clipPath><pattern id="zp1" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.7" fill="#1380b8"></circle></pattern><radialGradient id="zg1"><stop offset="0" stop-color="#ffb320" stop-opacity=".6"></stop><stop offset="1" stop-color="#ffb320" stop-opacity="0"></stop></radialGradient></defs><rect x="-50" y="-50" width="416" height="664" fill="url(#zp1)" clip-path="url(#zk1)" opacity=".55"></rect><circle cx="141.6" cy="174.6" r="80" fill="url(#zg1)" clip-path="url(#zk1)"></circle><circle class="zg-r1" cx="141.6" cy="174.6" r="40" fill="none" stroke="#ffb320" stroke-width="1.4" opacity=".6"></circle><circle cx="141.6" cy="174.6" r="24" fill="none" stroke="#ffb320" stroke-width="1.6" opacity=".9"></circle><circle cx="141.6" cy="174.6" r="10" fill="#ffb320"></circle><circle cx="141.6" cy="174.6" r="4" fill="#fff"></circle></svg><div class="tag"><b>ZEST CENTRE</b>Kodencheri, Kozhikode</div></div></div>
+<div class="ic"><img src="/icons/icon-512.png" alt="Zest App logo" width="120" height="120"></div>
 <h1>Zest App</h1>
 <p class="by">by ZEST for Peace, Kodencheri</p>
-<p class="tl ml">നാട് വളരാൻ നാടിനൊപ്പം</p>
+<p class="tl ml" data-noi18n>നാട് വളരാൻ നാടിനൊപ്പം</p>
 
 <div class="card">
 <button type="button" class="btn" id="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>INSTALL APP</button>
@@ -100,14 +82,7 @@ h1{margin:0;color:#fff;font-size:2rem;font-weight:800;letter-spacing:.02em;text-
 <p class="hint" id="hint" hidden></p>
 </div>
 
-<div class="feat">
-<div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programs</div>
-<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Bulletins</div>
-<div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Job updates</div>
-</div>
-
 <p class="free">Free · Android &amp; iPhone · Updates automatically</p>
-<a class="site" href="https://zestforpeace.com/">Open the website instead →</a>
 </main>
 <script>
 (function(){
