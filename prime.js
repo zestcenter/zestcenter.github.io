@@ -37,8 +37,10 @@
   s.innerHTML = '<div class="wrap"><p class="zp-tag">App Exclusive</p><h2 class="zp-h">' + T("ZEST പ്രൈം സേവനങ്ങൾ", "ZEST PRIME SPOT") + '</h2><div class="zpg">' +
     IT.map(function (x) { return '<button type="button" class="zp-t" data-k="' + x[0] + '">' + (x[4] ? '<em>' + T("ഉടൻ വരുന്നു", "Coming soon") + '</em>' : '') + '<img src="/img/photo/' + x[1] + '.webp?v=1" alt="" loading="lazy"><b>' + x[2] + '</b>' + (x[3] ? '<small>' + x[3] + '</small>' : '') + '<i class="go">' + ARR + '</i></button>'; }).join("") +
     '</div></div>';
-  /* second section: right after the top banner, before the bulletin */
-  host.parentNode.insertBefore(s, host);
+  
+  /* order on the home page: projects, bulletin, app exclusive */
+  var pj = document.getElementById("programs"), top = document.getElementById("zwh") || document.querySelector("header.main");
+  if (pj && top) { top.after(pj); pj.after(host); host.after(s); } else host.after(s);
   s.addEventListener("click", function (e) {
     var b = e.target.closest(".zp-t"); if (!b) return; var k = b.dataset.k;
     if (k === "ci") { host.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -57,4 +59,13 @@
     d.style.cssText = "display:flex;justify-content:center;margin:16px 0 0"; d.innerHTML = '<a href="#">' + label + CA + '</a>';
     d.querySelector("a").onclick = function (e) { e.preventDefault(); appOnly(); }; return d; }
   s.querySelector(".wrap").appendChild(cta(T("APP പ്രൈം സേവനങ്ങൾ കാണാം", "VIEW APP PRIME SERVICES")));
+
+  /* section order on the website: Projects, About us, Bulletin, App Exclusive */
+  function reorder() {
+    var anchor = document.getElementById("zwh") || document.querySelector("header.main,header#top"); if (!anchor) return;
+    var ids = ["programs", "about", "numbers", "clubs", "centre-info", "zprime", "zgz"], prev = anchor;
+    ids.forEach(function (id) { var e = document.getElementById(id); if (!e) return; if (prev.nextElementSibling !== e) prev.after(e); prev = e; });
+  }
+  reorder(); document.addEventListener("DOMContentLoaded", reorder); addEventListener("load", reorder); setTimeout(reorder, 1500);
+  (function () { var n = 0, mo = new MutationObserver(function () { if (++n > 80) { mo.disconnect(); return; } reorder(); }); mo.observe(document.body, { childList: true }); setTimeout(function () { mo.disconnect(); }, 15000); })();
 })();
