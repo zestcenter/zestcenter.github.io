@@ -40,7 +40,7 @@
   
   /* order on the home page: projects, bulletin, app exclusive */
   var pj = document.getElementById("programs"), top = document.getElementById("zwh") || document.querySelector("header.main");
-  if (pj && top) { top.after(pj); pj.after(host); host.after(s); } else host.after(s);
+  if (!inApp() && pj && top) { top.after(pj); pj.after(host); host.after(s); } else host.after(s);
   s.addEventListener("click", function (e) {
     var b = e.target.closest(".zp-t"); if (!b) return; var k = b.dataset.k;
     if (k === "ci") { host.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -62,6 +62,7 @@
 
   /* section order on the website: Projects, About us, Bulletin, App Exclusive */
   function reorder() {
+    if (inApp()) return;
     var anchor = document.getElementById("zwh") || document.querySelector("header.main,header#top"); if (!anchor) return;
     var ids = ["programs", "about", "numbers", "clubs", "centre-info", "zprime", "zgz"], prev = anchor;
     ids.forEach(function (id) { var e = document.getElementById(id); if (!e) return; if (prev.nextElementSibling !== e) prev.after(e); prev = e; });

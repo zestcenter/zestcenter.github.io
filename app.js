@@ -921,6 +921,12 @@
       c += ALL.map(function (x) { return P2 + x; }).join(",") + "{font-size:10px!important;line-height:1.2!important}";
       c += ALL.map(function (x) { return P2 + x; }).join(",") + "{height:22px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important}";
       c += ALL.map(function (x) { return P2 + x + " span"; }).join(",") + "{font-size:10px!important;line-height:1.2!important}";
+      /* hero button on the home photo: small centred pill, not a full-width bar */
+      c += P2 + "#zabout em{width:max-content!important;max-width:calc(100% - 32px)!important;left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important}";
+      /* Details / Remind buttons inside the cards: a little smaller so they never get cut off */
+      c += P2 + ".z3md," + P2 + ".z3rm{height:20px!important;padding-left:8px!important;padding-right:8px!important;gap:3px!important;font-size:9.5px!important;min-width:0!important;flex:0 1 auto!important;white-space:nowrap!important;overflow:hidden!important}";
+      c += P2 + ".z3md svg," + P2 + ".z3rm svg{width:9px!important;height:9px!important}";
+      c += P2 + ".z3row{gap:5px!important;flex-wrap:nowrap!important;max-width:100%!important;min-width:0!important}";
     })();
     c += P + ".zrv .sv{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}";
     c += P + ".zdw-jn{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;border-color:transparent!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}" + P + ".zdw-jn b,html.zapp body .zdw-jn small{color:#fff!important;-webkit-text-fill-color:#fff!important}" + P + ".zdw-jn em svg{stroke:#0B5D8F!important}";
