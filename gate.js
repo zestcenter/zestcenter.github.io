@@ -48,14 +48,14 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
         ".zab .x{flex:none;width:1.8rem;height:1.8rem;border:0;border-radius:50%;background:#eef6fb;color:#52636d;font:700 1rem/1 Inter,sans-serif;cursor:pointer}" +
         ".zab i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#3fa7d6,#1380b8,#ffc44d);transform-origin:left;animation:zabT 10s linear forwards}" +
         "@keyframes zabT{from{transform:scaleX(1)}to{transform:scaleX(0)}}" +
-        ".zab{gap:.6rem;padding:.6rem .6rem .6rem .65rem}.zab img{width:2.4rem;height:2.4rem}.zab b{white-space:nowrap;font-size:.88rem}.zab span{font-size:.7rem}.zab a{padding:.5rem .75rem;font-size:.66rem}.zab .x{width:1.6rem;height:1.6rem;font-size:.9rem}";
+        ".zab{gap:.6rem;padding:.6rem .6rem .6rem .65rem}.zab img{width:2.4rem;height:2.4rem}.zab b{white-space:nowrap;font-size:.88rem}.zab span{font-size:.62rem;line-height:1.35;font-weight:600;color:#3d5a6c;letter-spacing:.01em}.zab a svg{margin-left:5px;animation:zabAr 1.6s ease-in-out infinite}@keyframes zabAr{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}.zab a{display:inline-flex;align-items:center;height:22px;box-sizing:border-box;margin-top:.45rem;padding:0 .75rem;font-size:10px;background:linear-gradient(135deg,#1E90CF,#0B5D8F)}.zab .x{width:1.6rem;height:1.6rem;font-size:.9rem}";
       var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-      var b = document.createElement("div"); b.className = "zab"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Get Zest App");
-      b.innerHTML = '<img src="/icons/icon-192.png" alt=""><div class="t"><b>Get Zest App</b><span>Download the app for a better experience</span></div><a href="/app/">DOWNLOAD</a><button class="x" type="button" aria-label="Close">×</button><i></i>';
+      var b = document.createElement("div"); b.className = "zab"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Install Zest App");
+      b.innerHTML = '<img src="/icons/icon-192.png" alt=""><div class="t"><span data-noi18n>' + ((window.ZestLang && ZestLang.get() === "en") ? "Download the app for more services and convenience" : "കൂടുതൽ സേവനങ്ങൾക്കും സൗകര്യത്തിനും APP DOWNLOAD ചെയ്യാം") + '</span><a href="/app/" data-noi18n>INSTALL ZEST APP<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><button class="x" type="button" aria-label="Close">×</button><i></i>';
       document.body.appendChild(b);
       var hide = function () { b.classList.remove("on"); setTimeout(function () { b.remove(); }, 600); };
       b.querySelector(".x").addEventListener("click", hide);
-      b.querySelector("a").addEventListener("click", function (e) { if (dp) { e.preventDefault(); dp.prompt(); dp = null; hide(); } });
+      b.querySelector("a").addEventListener("click", function () { hide(); });
       requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add("on"); }); });
       setTimeout(hide, 10000);
     }

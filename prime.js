@@ -1,53 +1,47 @@
-/* ZEST PRIME SPOT – app-exclusive tiles on the home page */
+/* ZEST PRIME SPOT – app-exclusive tiles on the website home page (same design as inside the app) */
 (function () {
   var host = document.getElementById("centre-info"); if (!host) return;
   var ml = window.ZestLang && ZestLang.get() === "ml";
+  function T(m, e) { return ml ? m : e; }
   var inApp = function () { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; };
-  /* add new items here – the row scrolls and shows "+N »" automatically when they don't fit */
+  /* add new items here: [key, photo, title, soon] */
   var IT = [
-    { k: "stu", i: "🎓", ml: "സ്റ്റുഡന്റ്സ്<br>കോർണർ", en: "Students<br>Corner", bg: "#efe9fd" },
-    { k: "lib", i: "📚", ml: "ZEST<br>ലൈബ്രറി", en: "ZEST<br>Library", bg: "#e8f7ef" },
-    { k: "blood", i: "🩸", ml: "ബ്ലഡ്<br>ബാങ്ക്", en: "Blood<br>Bank", bg: "#ffe9ef" },
-    { k: "eq", i: "🦽", ml: "മെഡിക്കൽ<br>സപ്പോർട്ട്", en: "Medical<br>Support", bg: "#e6f3fb" },
-    { k: "pv", i: "✈️", ml: "പ്രവാസി<br>കണക്ട്", en: "Pravasi<br>Connect", bg: "#fff4dc", s: 1 },
-    { k: "ch", i: "🏆", ml: "ചലഞ്ച്<br>& വിൻ", en: "Challenge<br>& Win", bg: "#f1ecfd", s: 1 }
+    ["stu", "students", T("സ്റ്റുഡന്റ്സ്<br>കോർണർ", "Students<br>Corner"), T("റിവിഷൻ പ്ലാനർ, പോക്കറ്റ് മണി", "Revision planner, pocket money"), 0],
+    ["blood", "blood", T("ബ്ലഡ്<br>ബാങ്ക്", "Blood<br>Bank"), T("രക്തം നൽകാം / വേണം", "Give or request blood"), 0],
+    ["eq", "equipment", T("മെഡിക്കൽ<br>സപ്പോർട്ട്", "Medical<br>Support"), T("ഉപകരണങ്ങൾ, ആശുപത്രി യാത്ര", "Equipment, hospital trips"), 0],
+    ["lib", "library", T("ZEST<br>ലൈബ്രറി", "ZEST<br>Library"), T("പുസ്തകങ്ങൾ തിരയാം, ചോദിക്കാം", "Find and request books"), 0],
+    ["pv", "pravasi", T("പ്രവാസി<br>കണക്ട്", "Pravasi<br>Connect"), "", 1],
+    ["ch", "challenge", T("ചലഞ്ച്<br>& വിൻ", "Challenge<br>& Win"), "", 1]
   ];
+  var F = 'Inter,"Noto Sans Malayalam",sans-serif';
+  var ARR = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var st = document.createElement("style");
-  st.textContent = '#zprime{padding:1.4rem 0 .6rem;margin:1.2rem 0;background:linear-gradient(160deg,#f2f9fd,#e3f1fa);border-top:1.5px solid #bfe0f2;border-bottom:1.5px solid #bfe0f2;font-family:Inter,"Noto Sans Malayalam",sans-serif;color:#14232c}' +
-    '#zprime .zp-hd{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:14px}#zprime .zp-hd .zp-bd{margin-left:1.2rem;box-shadow:0 3px 8px rgba(240,165,0,.3);animation:zpBd 4s linear infinite,zpFl 2.4s ease-in-out infinite}@keyframes zpFl{0%,100%{transform:translateY(0);box-shadow:0 3px 8px rgba(240,165,0,.3)}50%{transform:translateY(-3px);box-shadow:0 7px 14px rgba(240,165,0,.35)}}#zprime h2.zp-h{display:flex;align-items:center;gap:.6rem;margin:0;font:800 clamp(1.25rem,5.6vw,1.9rem)/1.15 Inter,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap;text-transform:none}#zprime h2.zp-h:after{display:none}#zprime .zp-lv{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:#ffc44d;animation:zpLv 1.6s ease-out infinite}@keyframes zpLv{0%{box-shadow:0 0 0 0 rgba(240,165,0,.75)}100%{box-shadow:0 0 0 10px rgba(240,165,0,0)}}' +
-    '#zprime .zp-g{background:linear-gradient(100deg,#0b3d5c 0%,#1380b8 30%,#3fa7d6 42%,#9fd6f0 48%,#3fa7d6 54%,#1380b8 66%,#0b3d5c 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:zpGold 3.6s ease-in-out infinite}@keyframes zpGold{0%{background-position:100% 0}60%,100%{background-position:-20% 0}}#zprime .zp-bd{position:relative;overflow:hidden;font:800 9px Inter,sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,#ffc44d,#f0a500,#ffc44d);background-size:200% 100%;color:#3a2a00;padding:4px 8px;border-radius:6px;white-space:nowrap;animation:zpBd 4s linear infinite}#zprime .zp-bd:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:zpSh 3.6s ease-in-out infinite}@keyframes zpBd{to{background-position:200% 0}}@keyframes zpSh{55%,100%{transform:translateX(120%)}}' +
-    '#zprime .zp-r{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#zprime .zp-r::-webkit-scrollbar{display:none}' +
-    '#zprime .zp-t{position:relative;flex:0 0 calc((100% - 24px)/4);max-width:150px;border:0;border-radius:16px;padding:10px 2px 16px;text-align:center;font:700 10.5px/1.3 "Noto Sans Malayalam",Inter,sans-serif;color:#33434d;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 3px 8px rgba(11,61,92,.07);-webkit-tap-highlight-color:transparent}' +
-    '#zprime .zp-t:active{transform:scale(.96)}#zprime .zp-t i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:#fff;font-style:normal;font-size:19px;box-shadow:0 2px 5px rgba(0,0,0,.06)}' +
-    '#zprime .zp-t:after{content:"›";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:#fff;color:#1380b8;font:800 12px/17px Inter,sans-serif;box-shadow:0 2px 5px rgba(11,61,92,.15)}' +
-    '#zprime .zp-r.ov .zp-t{flex-basis:calc((100% - 24px)/4.4)}' +
-    '#zprime .zp-bar{display:none;align-items:center;gap:10px;margin-top:2px}#zprime.ov .zp-bar{display:flex}' +
-    '#zprime .zp-tr{flex:1;height:4px;border-radius:2px;background:#e3eaef;position:relative}#zprime .zp-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#1380b8;transition:left .35s,width .35s}' +
-    '#zprime .zp-nx{display:flex;align-items:center;gap:2px;border:0;background:#e6f3fb;color:#1380b8;border-radius:14px;padding:4px 10px 4px 9px;font:800 12px Inter,sans-serif;cursor:pointer}' +
-    '#zprime .zp-nx em{font:900 18px/1 Inter,sans-serif;font-style:normal;letter-spacing:-4px;padding-right:4px;display:inline-block;animation:zpn 1.1s ease-in-out infinite}#zprime .zp-nx.bk em{animation-name:zpb}' +
-    '@keyframes zpn{50%{transform:translateX(5px);opacity:.55}}@keyframes zpb{50%{transform:translateX(-5px);opacity:.55}}' +
-    '@media (prefers-reduced-motion:reduce){#zprime .zp-nx em,#zprime .zp-g,#zprime .zp-lv,#zprime .zp-bd,#zprime .zp-bd:after{animation:none}}';
+  st.textContent =
+    '#zprime{padding:1.6rem 0 1rem;margin:0;background:none;border:0;font-family:' + F + ';color:#14232c}' +
+    '#zprime .wrap{max-width:34rem;margin:0 auto;padding:0 16px}' +
+    '#zprime .zp-tag{display:flex;align-items:center;gap:.6rem;margin:0 0 .3rem;font:400 .95rem/1.25 ' + F + ';letter-spacing:.03em;color:#5b6b76;text-transform:uppercase}' +
+    '#zprime .zp-tag:before{content:"";width:1.25rem;height:1.25rem;border-radius:50%;border:2px solid #1380b8;box-sizing:border-box;background:radial-gradient(circle,#1380b8 0 38%,transparent 42%)}' +
+    '#zprime h2.zp-h{margin:0 0 14px;font:700 21px/1.35 ' + F + ';letter-spacing:0;text-transform:none;color:#0b2540;-webkit-text-fill-color:#0b2540;background:none;white-space:normal}#zprime h2.zp-h:after{display:none}' +
+    '#zprime .zpg{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+    '#zprime .zpg button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;position:relative;border:0;padding:0 0 12px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#fff 0,#e9f4fc 100%);text-align:left;box-shadow:0 4px 14px rgba(11,61,92,.08);cursor:pointer;font-family:' + F + ';-webkit-tap-highlight-color:transparent}#zprime .zpg button:active{transform:scale(.97)}' +
+    '#zprime .zpg img{display:block;flex:none;width:100%;height:auto;aspect-ratio:780/320;object-fit:cover;transform-origin:50% 60%;animation:zpgK 7s ease-in-out infinite}' +
+    '#zprime .zpg button:nth-child(2) img{animation-delay:-1.75s}#zprime .zpg button:nth-child(3) img{animation-delay:-3.5s}#zprime .zpg button:nth-child(4) img{animation-delay:-5.25s}' +
+    '@keyframes zpgK{0%,100%{transform:scale(1) translate(0,0)}25%{transform:scale(1.06) translate(-1.5%,-1%)}50%{transform:scale(1.1) translate(1%,-2%)}75%{transform:scale(1.05) translate(1.5%,0)}}' +
+    '#zprime .zpg b{display:block;padding:10px 32px 0 12px;font:800 14px ' + F + ';color:#0b2a3d;text-transform:none;letter-spacing:0}' +
+    '#zprime .zpg i.go{position:absolute;right:10px;bottom:12px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1380b8;box-shadow:0 4px 10px -2px rgba(19,128,184,.5)}#zprime .zpg i.go svg{animation:zpgo 1.6s ease-in-out infinite}@keyframes zpgo{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}' +
+    '#zprime .zpg small{display:block;min-height:2.8em;padding:3px 32px 0 12px;font:600 11px/1.4 ' + F + ';color:#7a8b96}#zprime .zpg em{position:absolute;z-index:2;right:8px;top:8px;background:#e3f2fb;color:#0b5d8f;font:700 8.5px/1.2 ' + F + ';font-style:normal;padding:2px 7px;border-radius:999px;box-shadow:0 1px 4px rgba(11,61,92,.12)}' +
+    '@media (min-width:900px){#zprime .wrap{max-width:70rem}#zprime .zpg{grid-template-columns:repeat(3,1fr);gap:16px}}' +
+    '@media (prefers-reduced-motion:reduce){#zprime .zpg img,#zprime .zpg i.go svg{animation:none}}';
   document.head.appendChild(st);
   var s = document.createElement("section"); s.id = "zprime"; s.setAttribute("data-noi18n", "");
-  s.innerHTML = '<div class="wrap"><div class="zp-hd"><h2 class="zp-h"><span class="zp-lv" aria-hidden="true"></span><span class="zp-g">ZEST PRIME SPOT</span></h2><span class="zp-bd">APP EXCLUSIVE</span></div><div class="zp-r">' +
-    IT.map(function (x) { return '<button type="button" class="zp-t" data-k="' + x.k + '" style="background:' + x.bg + (x.s ? ';position:relative' : '') + '">' + (x.s ? '<em style="position:absolute;top:6px;right:6px;background:#e3f2fb;color:#0b5d8f;font:700 8.5px/1.2 Inter,\'Noto Sans Malayalam\',sans-serif;font-style:normal;padding:2px 6px;border-radius:999px">' + (ml ? "ഉടൻ വരുന്നു" : "Soon") + '</em>' : '') + '<i>' + x.i + '</i>' + (ml ? x.ml : x.en) + '</button>'; }).join("") +
-    '</div><div class="zp-bar"><div class="zp-tr"><i></i></div><button type="button" class="zp-nx" aria-label="More"><b></b><em>»</em></button></div></div>';
-  host.parentNode.insertBefore(s, host.nextSibling);
-  var r = s.querySelector(".zp-r"), nx = s.querySelector(".zp-nx"), th = s.querySelector(".zp-tr i");
-  function up() {
-    var W = r.scrollWidth, V = r.clientWidth, L = r.scrollLeft, ov = W > V + 4, end = L + V >= W - 4;
-    s.classList.toggle("ov", ov); r.classList.toggle("ov", ov); if (!ov) return;
-    th.style.width = (V / W * 100) + "%"; th.style.left = (L / W * 100) + "%";
-    var hid = [].filter.call(r.children, function (t) { return t.offsetLeft - r.offsetLeft + t.offsetWidth / 2 > L + V; }).length;
-    nx.classList.toggle("bk", end); nx.querySelector("b").textContent = end || !hid ? "" : "+" + hid; nx.querySelector("em").textContent = end ? "«" : "»";
-  }
-  r.addEventListener("scroll", up, { passive: true }); addEventListener("resize", up); up(); setTimeout(up, 600);
-  nx.onclick = function () { r.scrollBy({ left: nx.classList.contains("bk") ? -r.scrollWidth : r.clientWidth * .9, behavior: "smooth" }); };
-  function toast(m) { var t = document.createElement("div"); t.textContent = m;
-    t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483647;background:#0b3d5c;color:#fff;padding:10px 18px;border-radius:999px;font:700 13px Inter,'Noto Sans Malayalam',sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25)";
-    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1800); }
-  r.addEventListener("click", function (e) {
+  s.innerHTML = '<div class="wrap"><p class="zp-tag">App Exclusive</p><h2 class="zp-h">' + T("ZEST പ്രൈം സേവനങ്ങൾ", "ZEST PRIME SPOT") + '</h2><div class="zpg">' +
+    IT.map(function (x) { return '<button type="button" class="zp-t" data-k="' + x[0] + '">' + (x[4] ? '<em>' + T("ഉടൻ വരുന്നു", "Coming soon") + '</em>' : '') + '<img src="/img/photo/' + x[1] + '.webp?v=1" alt="" loading="lazy"><b>' + x[2] + '</b>' + (x[3] ? '<small>' + x[3] + '</small>' : '') + '<i class="go">' + ARR + '</i></button>'; }).join("") +
+    '</div></div>';
+  /* second section: right after the top banner, before the bulletin */
+  host.parentNode.insertBefore(s, host);
+  s.addEventListener("click", function (e) {
     var b = e.target.closest(".zp-t"); if (!b) return; var k = b.dataset.k;
+    if (k === "ci") { host.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (!inApp()) { if (window.ZestDrawer && ZestDrawer.appOnly) ZestDrawer.appOnly(ml); return; }
     if ((k === "pv" || k === "ch") && window.zOpenPV) return zOpenPV(k);
     if (k === "stu") { var a = document.createElement("a"); a.href = "#students"; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); return; }
@@ -55,4 +49,12 @@
     var w = k === "blood" ? "blood" : "eq";
     if (window.ZestMed) ZestMed.open(w); else { var sc = document.createElement("script"); sc.src = "/medical.js?v=24"; sc.onload = function () { ZestMed.open(w); }; document.head.appendChild(sc); }
   });
+
+  /* website only: buttons that need the app ask the visitor to get the app */
+  function appOnly() { if (window.ZestDrawer && ZestDrawer.appOnly) ZestDrawer.appOnly(ml); }
+  var CA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function cta(label) { var d = document.createElement("div"); d.className = "zu-more zcta"; d.setAttribute("data-noi18n", "");
+    d.style.cssText = "display:flex;justify-content:center;margin:16px 0 0"; d.innerHTML = '<a href="#">' + label + CA + '</a>';
+    d.querySelector("a").onclick = function (e) { e.preventDefault(); appOnly(); }; return d; }
+  s.querySelector(".wrap").appendChild(cta(T("APP പ്രൈം സേവനങ്ങൾ കാണാം", "VIEW APP PRIME SERVICES")));
 })();
