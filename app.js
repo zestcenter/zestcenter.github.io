@@ -385,7 +385,7 @@
           }
         });
         if (CI) {
-          var H = { "sec-week": T("ഈ ആഴ്ച", "This week"), "sec-programs": T("പരിപാടികൾ", "Programs"), "sec-info": T("അറിയിപ്പുകൾ", "Announcements"), "sec-jobs": T("ജോലി ഒഴിവുകൾ", "Job vacancies") };
+          var H = { "sec-week": T("ഈ ആഴ്ച", "This Week"), "sec-programs": T("ZEST പ്രോഗ്രാം", "Zest Programs"), "sec-info": T("പ്രധാന അറിയിപ്പ്", "Info Centre"), "sec-jobs": T("ജോലി ഒഴിവ്", "Job Updates") };
           Object.keys(H).forEach(function (id) { var h = document.querySelector("#" + id + " > h2.h"); if (h && h.textContent !== H[id]) { h.setAttribute("data-noi18n", ""); h.textContent = H[id]; } });
         }
       }
@@ -806,7 +806,7 @@
   c += P + ".z3k .z3im img{width:100%!important;height:100%!important;object-fit:cover!important}";
   c += P + ".card.tk .z3im img,html.zapp:not(#_a):not(#_b) body .card.tk .z3im[data-zoom] img{width:100%!important;height:100%!important;object-fit:cover!important}";
   c += P + ".zth,html.zapp:not(#_a):not(#_b) body .zth img{transform:none!important;transition:none!important;pointer-events:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none!important}";
-  c += P + ".fsec.blk{margin-top:0!important;padding-top:6px!important}";
+  c += P + ".fsec.blk{margin-top:0!important;padding-top:20px!important}";
   /* ---- about page: smaller EN switch, heading higher ---- */
   c += P + "#about.za{padding-top:16px!important}";
   c += P + "#zabx{transform:scale(.82)!important;transform-origin:right center!important}";
