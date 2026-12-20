@@ -133,3 +133,18 @@
     if (document.querySelector(".zth")) return;
     hd.insertAdjacentHTML("afterend", '<div class="zth" data-noi18n><img src="/img/photo/info.webp?v=1" alt=""><h2>' + (ml ? "ZEST ബുള്ളറ്റിൻ" : "ZEST Bulletin") + '</h2><p>' + (ml ? "പരിപാടികൾ, അറിയിപ്പുകൾ, ജോലി ഒഴിവുകൾ" : "Programs, announcements and job updates") + '</p></div>'); })(0);
 })();
+;(function(){try{
+  var st=document.createElement("style");
+  var S="#programs,#about,#clubs,#zprime,#zgz,#documentary,#news,#stories,#join";
+  var pre="html.zweb:not(#_a):not(#_b) body ";
+  function m(f){return S.split(",").map(function(x){return pre+x+f}).join(",")}
+  st.textContent=m(" h2,"+S.split(",").map(function(x){return pre+x+" h2.h"}).join(",")).replace(/^/,"")+"{font-size:19.6px!important;font-weight:600!important;line-height:1.25!important;margin:0 0 20.8px!important}"
+   +m(" .tag,")+"x{}"
+   +m(" .tag")+"{font-size:15.2px!important;margin:0 0 1px!important;line-height:1.3!important}"
+   +m(" .zp-tag")+"{font-size:15.2px!important;margin:0 0 1px!important}"
+   +m(" .zabh")+"{font-size:15.2px!important;margin:0 0 1px!important}"
+   +m(" .zabh *")+"{font-size:15.2px!important}"
+   +m(" .tag *")+"{font-size:15.2px!important}"
+   +m("")+"{padding-top:35.2px!important}";
+  document.head.appendChild(st);
+}catch(e){}})();
