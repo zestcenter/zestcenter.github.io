@@ -890,6 +890,24 @@
     var AR = [".zig-btn", "#documentary a.yt", ".vlink a.yt", "#about .zrm", ".joinrow .btn"];
     c += AR.map(function (x) { return P + x + "::after"; }).join(",") + "{content:\"\"!important;display:inline-block!important;flex:none!important;width:11px!important;height:11px!important;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E\") center/contain no-repeat!important;animation:zuar 1.6s ease-in-out infinite!important}";
     c += P + "#about .zrm .zrc{display:none!important}";
+    /* other light-blue buttons inside the app pages -> same dark blue */
+    var PL = ["#zlib .no button", "#zlib button.rq", "#zmed .zbmore", "#zmed .zbold button", "#zprime .zp-nx", ".zs-tc em", ".zs-ad em"];
+    c += PL.map(function (x) { return P + x; }).join(",") + "{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-height:0!important;padding:4px 10px!important;border-radius:999px!important;border:1px solid transparent!important;background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 10px/1.2 Inter,\"Noto Sans Malayalam\",sans-serif!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}";
+    c += PL.map(function (x) { return P + x + " *"; }).join(",") + "{color:#fff!important;-webkit-text-fill-color:#fff!important;stroke:#fff!important}";
+    var BG = [".zsg button", ".zrv .sgb", ".go.zbgo", "#zmed .go.eqg", "#zmed .go", ".btn.lg[type=submit]", "#join button[type=submit]", ".zrv .sv", ".zrv .go"];
+    c += BG.map(function (x) { return P + x; }).join(",") + "{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:fit-content!important;max-width:100%!important;min-height:0!important;height:auto!important;padding:4px 10px!important;margin-left:auto!important;margin-right:auto!important;border-radius:999px!important;font:800 10px/1.2 Inter,\"Noto Sans Malayalam\",sans-serif!important}";
+    c += BG.map(function (x) { return P + x + " *"; }).join(",") + "{font-size:10px!important;font-weight:800!important}";
+    c += [".zrv .sgb", ".go.zbgo", "#zmed .go.eqg", "#zmed .go", ".btn.lg[type=submit]", "#join button[type=submit]"].map(function (x) { return P + x; }).join(",") + "{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}";
+    c += P + "#zlib button.rq{opacity:1!important}";
+    (function () {
+      var P2 = P.replace("html.zapp:not(#_a):not(#_b)", "html.zapp:not(#_a):not(#_b):not(#_c)");
+      var ALL = CT.concat(PL, BG);
+      c += ALL.map(function (x) { return P2 + x; }).join(",") + "{font-size:10px!important;line-height:1.2!important}";
+      c += ALL.map(function (x) { return P2 + x; }).join(",") + "{height:22px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important}";
+      c += ALL.map(function (x) { return P2 + x + " span"; }).join(",") + "{font-size:10px!important;line-height:1.2!important}";
+    })();
+    c += P + ".zrv .sv{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}";
+    c += P + ".zdw-jn{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;border-color:transparent!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}" + P + ".zdw-jn b,html.zapp body .zdw-jn small{color:#fff!important;-webkit-text-fill-color:#fff!important}" + P + ".zdw-jn em svg{stroke:#0B5D8F!important}";
   })();
   /* ---- documentary / sections separation ---- */
   c += "html.zapp[data-zt=zest]:not(#_a):not(#_b) body #clubs{margin-top:22px!important;border-top:1px solid #d6e6f1!important;border-radius:28px 28px 0 0!important;box-shadow:0 -14px 26px -20px rgba(11,61,92,.35)!important;position:relative!important}";
