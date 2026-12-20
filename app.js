@@ -537,11 +537,90 @@
       if (!ML) PJ.forEach(function (p, i) { p[5] = PE[i][0]; p[6] = PE[i][1]; p[7] = PE[i][2]; });
       var WAI = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>';
       var SHI = '<svg viewBox="0 0 24 24" fill="none" stroke="#1380b8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+
+      /* project points: a fitting icon for every point, blue card design */
+      var ZI = {
+        globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><g class="ac gl"><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g>',
+        rupee: '<circle class="ac coin" cx="12" cy="12" r="9"/><path d="M9 8h6M9 11.5h6M9.5 8c3.6 0 3.6 5.5 0 5.5H9l5 3.5"/>',
+        mega: '<path d="M4 10v4h3l8 4V6L7 10z"/><path d="M7 14l1 5h2.5l-.8-4"/><g class="ac sd"><path d="M18 9c1.5 1 1.5 5 0 6"/></g>',
+        id: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 4.4-1.6 6 0"/><g class="ac ln"><path d="M14 10h4M14 13h3"/></g>',
+        tailor: '<circle cx="6.5" cy="18" r="2.5"/><circle cx="13" cy="18" r="2.5"/><path class="ac b1" d="M8 16L19 4"/><path class="ac b2" d="M11.5 16L6 4"/>',
+        pc: '<rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8 21h8M12 17v4"/><path class="ac cur" d="M7 10l2 2-2 2M12 14h4"/>',
+        bus: '<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 14h.01M16 14h.01"/><circle class="ac wh" cx="8" cy="19.5" r="1.7"/><circle class="ac wh" cx="16" cy="19.5" r="1.7"/>',
+        tent: '<path d="M3 20L12 4l9 16z"/><path class="ac flap" d="M12 4v16M9 20l3-6 3 6"/>',
+        ribbon: '<circle cx="12" cy="9" r="5"/><path class="ac sw" d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
+        chat: '<path d="M4 5h16v11H9l-5 4z"/><g class="ac ty"><path d="M8 9.5h8M8 12.5h5"/></g>',
+        waves: '<path d="M3 8c2 0 2-1.5 4.5-1.5S10 8 12 8s2-1.5 4.5-1.5S19 8 21 8"/><path class="ac lb w2" d="M3 13c2 0 2-1.5 4.5-1.5S10 13 12 13s2-1.5 4.5-1.5S19 13 21 13"/><path class="ac w3" d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18"/>',
+        bike: '<circle class="ac wl" cx="6" cy="16" r="3.5"/><circle class="ac wl" cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h4.5l3.5 8M10 8H8M14.5 8L11 16"/>',
+        trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><g class="ac tr"><path d="M12 13v4M8.5 20h7"/></g>',
+        ball: '<circle cx="12" cy="12" r="9"/><path d="M12 3v5M3.5 10l5 .5M20.5 10l-5 .5M7 19l2.8-4.5M17 19l-2.8-4.5"/><path class="ac bl" d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z"/>',
+        leaf: '<path class="ac gn sw" d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/>',
+        plus: '<rect x="3" y="3" width="18" height="18" rx="5"/><path class="ac rd pl" d="M12 8v8M8 12h8"/>',
+        heart: '<path class="ac rd hb" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+        sun: '<circle class="ac sn" cx="12" cy="12" r="4"/><g class="rays"><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g>',
+        clock: '<circle cx="12" cy="12" r="9"/><path class="ac hand" d="M12 7v5l3.5 2"/>',
+        cal: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path class="ac ck" d="M8.5 15l2.5 2.5 4.5-5"/>',
+        job: '<rect x="3" y="7.5" width="18" height="12" rx="3"/><path d="M3 13h18"/><path class="ac hd" d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/>',
+        book: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z"/><path class="ac pg" d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
+        cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path class="ac tas" d="M22 9v6"/>',
+        music: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle class="ac nt" cx="17" cy="16" r="2.5"/>',
+        spark: '<path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z"/><g class="ac tw"><path d="M19 17v4M17 19h4"/></g>',
+        smile: '<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01"/><path class="ac sm" d="M8 14c1 1.8 2.5 2.5 4 2.5s3-.7 4-2.5"/>',
+        layers: '<path class="ac lay" d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',
+        users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><g class="ac pp"><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.6 0 4.5 2 4.5 5"/></g>',
+        doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><g class="ac ln"><path d="M10 12h5M10 16h5"/></g>',
+        pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle class="ac dot" cx="12" cy="10" r="2.5"/>',
+        star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>'
+      };
+      var ZK = [["globe", /ഓൺലൈൻ|online/i], ["rupee", /സ്കോളർഷിപ്|scholarship|₹/i], ["mega", /അറിയിപ്പ്|notification/i], ["id", /അപേക്ഷ|സർട്ടിഫിക്കറ്റ്|രേഖ|application|certificate/i], ["tailor", /ടൈലറിംഗ്|തയ്യൽ|tailor/i], ["pc", /കമ്പ്യൂട്ടർ|മൊബൈൽ|സാങ്കേതിക|computer|mobile|technolog/i], ["bus", /യാത്ര|സന്ദർശന|tour|visit|trip/i], ["tent", /ക്യാമ്പ്|camp/i], ["ribbon", /പ്രമുഖ|അവാർഡ്|eminent|personalit|award/i], ["chat", /സംവാദ|ഇടപെടൽ|ചർച്ച|കൗൺസിലിങ്|interaction|counsel/i], ["waves", /നീന്തൽ|swim/i], ["bike", /സൈക്കിൾ|cycl/i], ["trophy", /ടൂർണമെന്റ്|മത്സര|tournament|competition/i], ["ball", /ഫുട്ബോൾ|ക്രിക്കറ്റ്|ടർഫ്|ഷട്ടിൽ|കായിക|വ്യായാമ|football|cricket|turf|badminton|sport|exercise/i], ["leaf", /യോഗ|ധ്യാന|yoga/i], ["plus", /ആരോഗ്യ|health|medical/i], ["sun", /രാവിലെ|morning/i], ["clock", /വൈകുന്നേരം|evening|\d\s*(മുതൽ|to)\s*\d/i], ["cal", /ദിവസ|ഞായർ|മാസ|വർഷ|അവധി|day|month|year|weekly|holiday/i], ["job", /ജോലി|തൊഴിൽ|തൊഴില|job|career/i], ["book", /പുസ്തക|വായന|റീഡിങ്|റഫറൻസ്|book|library|read/i], ["spark", /സർഗ്ഗ|സിദ്ധി|ക്രിയാത്മക|കഴിവ|അഭിരുചി|creative|talent/i], ["cap", /പാഠ്യ|പഠന|കോഴ്സ്|പരിശീലന|course|study|academic|educat|training/i], ["music", /പാട്ട്|ആട്ടം|സംഗീത|music|dance|song/i], ["smile", /കുട്ടികൾക്ക്|കളി|പാർക്ക്|kids|play|park/i], ["layers", /ബാച്ചുകൾ|batches/i], ["users", /ബാച്ച|വിദ്യാർത്ഥി|രക്ഷിതാ|ക്ലബ്|സൗഹൃദ|മുതിർന്ന|അംഗ|batch|student|parent|club|friend|senior|citizen/i], ["doc", /വിവര|സർക്കാർ|പദ്ധതി|information|government|scheme|guidance/i]];
+      var ZF = ["star", "pin", "spark"];
+      var ZA = { users: "bob", book: "bob", cap: "bob", doc: "bob", layers: "bob", id: "bob", pc: "bob", pin: "bob", mega: "wig", tailor: "wig", trophy: "wig", ribbon: "wig", music: "wig", smile: "wig", chat: "wig", heart: "pul", plus: "pul", rupee: "pul", cal: "pul", clock: "pul", job: "pul", bus: "mov", bike: "mov", waves: "mov", tent: "mov", globe: "spn", ball: "spn", sun: "spn", leaf: "wig", spark: "twk", star: "twk" };
+      function zpIco(t) { var k = ZF[t.length % ZF.length]; for (var i = 0; i < ZK.length; i++) if (ZK[i][1].test(t)) { k = ZK[i][0]; break; } return '<svg class="zk zk-' + k + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZI[k] + '</svg>'; }
+      if (!document.getElementById("zpkic")) { var zst = document.createElement("style"); zst.id = "zpkic"; zst.textContent =
+        'body .zpk p{display:block!important;-webkit-line-clamp:unset!important;min-height:0!important;overflow:visible!important}' +
+        'body .zpk ul{display:block!important}body .zpk li:nth-child(n+3){display:none!important}body .zpk.op li:nth-child(n+3){display:flex!important}' +
+        'body .zpk li{align-items:center!important;gap:12px!important}' +
+        'body .zpk li i{flex:none;display:grid!important;place-items:center;width:30px;height:30px;background:none!important;box-shadow:none!important;border-radius:0;color:#1380b8!important}' +
+        'body .zpk li i svg{width:28px;height:28px;overflow:visible;stroke-width:1.8}body .zpk li span{flex:1;min-width:0}' +
+        'body .zpk li:nth-child(4n+2) i{color:#0b5d8f!important}body .zpk li:nth-child(4n+3) i{color:#1a93d1!important}body .zpk li:nth-child(4n) i{color:#0b4a7d!important}' +
+        'body .zpk:not(.op) ul{border-bottom:0!important;border-radius:16px 16px 0 0!important;padding-bottom:26px!important;margin-bottom:0!important}body .zpk:not(.op) li:nth-child(2){border-bottom:0!important}' +
+        'body .zpk{background:linear-gradient(180deg,#fff 0,#f1f9ff 45%,#dcefff 100%)!important}' +
+        'body .zpk ul{background:linear-gradient(180deg,#eaf6ff 0,#d6ebfa 100%)!important;border:1px solid #b9dcf2!important}body .zpk li+li{border-top-color:#bddcf0!important}' +
+        'body .zpk:not(.op) .zpk-cut{margin-top:0!important}body .zpk:not(.op) .zpk-cut:before{border-top-color:#9fcbe4!important}' +
+        '.zk .ac{stroke:#27a0dc;transform-box:fill-box;transform-origin:center;animation:2.4s ease-in-out infinite}' +
+        '.zk .ac.rd{stroke:#27a0dc}.zk .ac.gn{stroke:#27a0dc}.zk .ac.lb{stroke:#27a0dc}' +
+        '.zk-users .pp{animation-name:zkBob}.zk-layers .lay{animation-name:zkBob}.zk-cap .tas{animation-name:zkSwing;transform-origin:50% 0}.zk-ribbon .sw{animation-name:zkSwing;transform-origin:50% 0}' +
+        '.zk-bus .wh{animation-name:zkHop}.zk-bus .wh+.wh{animation-delay:.25s}.zk-bus{animation:zkMov 2.4s ease-in-out infinite}' +
+        '.zk-waves .w2{animation-name:zkMov}.zk-waves .w3{animation-name:zkMov;animation-delay:.6s}.zk-waves{overflow:hidden}' +
+        '.zk-spark{animation:zkSpin 9s linear infinite}.zk-spark .tw{animation-name:zkTwk}' +
+        '.zk-globe .gl{animation-name:zkPul}.zk-rupee .coin{animation-name:zkFlip}.zk-heart .hb{animation-name:zkBeat}.zk-plus .pl{animation-name:zkPul}' +
+        '.zk-sun .rays{transform-box:fill-box;transform-origin:center;animation:zkSpin 8s linear infinite}.zk-sun .sn{animation-name:zkPul}' +
+        '.zk-clock .hand{animation-name:zkTick;transform-origin:50% 100%}.zk-pc .cur{animation-name:zkBlink}.zk-mega .sd,.zk-chat .ty{animation-name:zkBlink}' +
+        '.zk-doc .ln,.zk-id .ln{animation-name:zkBlink}.zk-cal .ck{stroke-dasharray:14;animation-name:zkDraw}' +
+        '.zk-tailor .b1{animation-name:zkSnipA;transform-origin:20% 90%}.zk-tailor .b2{animation-name:zkSnipB;transform-origin:80% 90%}' +
+        '.zk-book .pg{animation-name:zkFlip;transform-origin:0 50%}.zk-job .hd{animation-name:zkHop}.zk-music .nt{animation-name:zkBob}.zk-smile .sm{animation-name:zkPul}' +
+        '.zk-trophy .tr{animation-name:zkPul}.zk-ball .bl{animation:zkSpin 6s linear infinite}.zk-leaf .sw{animation-name:zkSwing;transform-origin:0 100%}.zk-pin .dot{animation-name:zkHop}.zk-tent .flap{animation-name:zkPul}.zk-bike{animation:zkMov 2.4s ease-in-out infinite}.zk-bike .wl{animation-name:zkPul}' +
+        '.zpk li:nth-child(2n) .zk,.zpk li:nth-child(2n) .zk .ac{animation-delay:.4s}.zpk li:nth-child(3n) .zk .ac{animation-delay:.9s}' +
+        '@keyframes zkBob{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-2.5px)}}' +
+        '@keyframes zkSwing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}' +
+        '@keyframes zkHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}' +
+        '@keyframes zkMov{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2.5px)}}' +
+        '@keyframes zkSpin{to{transform:rotate(360deg)}}' +
+        '@keyframes zkTwk{0%,100%{transform:scale(.7) rotate(-10deg);opacity:.7}50%{transform:scale(1.25) rotate(12deg);opacity:1}}' +
+        '@keyframes zkPul{0%,100%{transform:scale(.85)}50%{transform:scale(1.15)}}' +
+        '@keyframes zkBeat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.22)}35%{transform:scale(.95)}45%{transform:scale(1.14)}}' +
+        '@keyframes zkFlip{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.15)}}' +
+        '@keyframes zkTick{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}' +
+        '@keyframes zkBlink{0%,100%{opacity:1}50%{opacity:.2}}' +
+        '@keyframes zkDraw{0%{stroke-dashoffset:14}45%,100%{stroke-dashoffset:0}}' +
+        '@keyframes zkSnipA{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}' +
+        '@keyframes zkSnipB{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}' +
+        '@media (prefers-reduced-motion:reduce){.zk,.zk *{animation:none!important}}'; document.head.appendChild(zst); }
       var zp = document.createElement("section"); zp.id = "zproj"; zp.setAttribute("data-noi18n", "");
       var hh = '<div class="wrap"><p class="tag">Our Projects</p><h2 class="ml zh2 in">' + T("ZESTന്റെ മുഖ്യ പദ്ധതികൾ", "Main projects of ZEST") + '</h2><div class="zpj">';
       PJ.forEach(function (p, i) {
         hh += '<article class="zpk" id="pj-' + p[0].split('-')[1] + '" data-i="' + i + '"><div class="zpk-im"><img src="/media/' + p[0] + '.webp" alt="" loading="lazy"><h3>' + p[5] + '</h3></div><div class="zpk-b"><p>' + p[6] + '</p><ul>' +
-          p[7].map(function (x) { return '<li><i style="color:#1380b8">✓</i>' + x + '</li>'; }).join("") + '</ul></div>' +
+          p[7].map(function (x) { return '<li><i>' + zpIco(x) + '</i><span>' + x + '</span></li>'; }).join("") + '</ul></div>' +
           '<div class="zpk-cut"></div><div class="zpk-f"><button type="button" class="zpk-more" data-zfs=""><span>' + T("മുഴുവൻ വിവരങ്ങൾ", "Full details") + '</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></b></button><button type="button" class="zpk-sh" aria-label="Share">' + SHI + '</button><button type="button" class="zpk-wa" aria-label="WhatsApp">' + WAI + '</button></div></article>';
       });
       zp.innerHTML = hh + '</div></div>';
@@ -798,6 +877,20 @@
   c += P + ".zg-more button *,html.zapp:not(#_a):not(#_b) body .vlink a.yt *{color:#fff!important;-webkit-text-fill-color:#fff!important}";
   c += P + ".zg-more button svg{width:10px!important;height:10px!important;stroke:#fff!important}";
   c += P + ".vlink a.yt svg{display:none!important}";
+  /* ---- ONE CTA style everywhere: same dark blue, same size ---- */
+  (function () {
+    var CT = [".zpk-more", "#about .zrm", ".zig-btn", "#documentary a.yt", ".z3md", ".z3rm:not(.on)", ".zu-more a", ".zu-more button", ".zjw", ".zg-more button", ".vlink a.yt", "#zabout em", "#zwh .zwh-c em"];
+    var sel = CT.map(function (x) { return P + x; }).join(",");
+    var kid = CT.map(function (x) { return P + x + " *"; }).join(",");
+    c += sel + "{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-height:0!important;padding:4px 10px!important;border-radius:999px!important;border:1px solid transparent!important;background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 10px/1.2 Inter,\"Noto Sans Malayalam\",sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important;margin-bottom:0!important}";
+    c += kid + "{color:#fff!important;-webkit-text-fill-color:#fff!important;stroke:#fff!important;background:transparent!important}";
+    c += CT.map(function (x) { return P + x + " span"; }).join(",") + "{font-size:10px!important;font-weight:800!important}";
+    c += CT.filter(function (x) { return x.indexOf(".yt") < 0 && x !== ".zpk-more"; }).map(function (x) { return P + x + " svg"; }).join(",") + "{width:11px!important;height:11px!important;stroke:#fff!important;display:inline-block!important}";
+    /* same right arrow as the home page on every CTA except the project "Full details" (keeps its down chevron) */
+    var AR = [".zig-btn", "#documentary a.yt", ".vlink a.yt", "#about .zrm", ".joinrow .btn"];
+    c += AR.map(function (x) { return P + x + "::after"; }).join(",") + "{content:\"\"!important;display:inline-block!important;flex:none!important;width:11px!important;height:11px!important;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E\") center/contain no-repeat!important;animation:zuar 1.6s ease-in-out infinite!important}";
+    c += P + "#about .zrm .zrc{display:none!important}";
+  })();
   /* ---- documentary / sections separation ---- */
   c += "html.zapp[data-zt=zest]:not(#_a):not(#_b) body #clubs{margin-top:22px!important;border-top:1px solid #d6e6f1!important;border-radius:28px 28px 0 0!important;box-shadow:0 -14px 26px -20px rgba(11,61,92,.35)!important;position:relative!important}";
   /* ---- list page ---- */
