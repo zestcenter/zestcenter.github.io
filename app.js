@@ -899,6 +899,22 @@
     c += BG.map(function (x) { return P + x + " *"; }).join(",") + "{font-size:10px!important;font-weight:800!important}";
     c += [".zrv .sgb", ".go.zbgo", "#zmed .go.eqg", "#zmed .go", ".btn.lg[type=submit]", "#join button[type=submit]"].map(function (x) { return P + x; }).join(",") + "{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}";
     c += P + "#zlib button.rq{opacity:1!important}";
+    /* ---- project card: better photo crop + shade, font and colour ---- */
+    c += P + ".zpk{border:1px solid #cde3f2!important;box-shadow:0 16px 32px -16px rgba(11,93,143,.5)!important}";
+    c += P + ".zpk-b p{font-size:13.5px!important;line-height:1.7!important;font-weight:500!important;color:#1f4560!important}";
+    /* ---- project card: timeline style, dark brand blue ---- */
+    (function () {
+      var Q = P.replace("html.zapp:not(#_a):not(#_b)", "html.zapp:not(#_a):not(#_b):not(#_c)");
+      c += Q + ".zpk{background:#fff!important;border:0!important;border-top:0!important;box-shadow:0 18px 34px -16px rgba(11,61,92,.6)!important}";
+      c += Q + ".zpk-b p{border:0!important;padding:16px 4px 6px!important;color:#0b2a3d!important;font-weight:600!important;background:linear-gradient(180deg,rgba(30,144,207,.14) 0,rgba(30,144,207,0) 100%)!important;border-radius:0!important;box-shadow:none!important;margin-top:0!important}";
+      
+      c += Q + ".zpk ul{background:transparent!important;border:0!important;border-radius:0!important;position:relative!important;padding:6px 4px 6px 0!important}";
+      c += Q + ".zpk ul:before{display:none!important}" + Q + ".zpk li::before{content:'';position:absolute;left:19.5px;top:50%;height:100%;width:3px;border-radius:3px;background:linear-gradient(180deg,#1E90CF,#0B3D5C)}" + Q + ".zpk:not(.op) li:nth-child(2)::before,html.zapp:not(#_a):not(#_b):not(#_c) body .zpk.op li:last-child::before{display:none!important}";
+      c += Q + ".zpk li{position:relative!important;gap:14px!important;padding:10px 0!important;border:0!important}" + Q + ".zpk li+li{border-top:0!important}";
+      c += Q + ".zpk li i{width:42px!important;height:42px!important;border-radius:50%!important;background:linear-gradient(135deg,#1E90CF,#0B3D5C)!important;color:#fff!important;display:grid!important;place-items:center!important;box-shadow:0 0 0 4px #fff,0 8px 14px -6px rgba(11,61,92,.8)!important;z-index:1}";
+      c += Q + ".zpk li i svg{width:23px!important;height:23px!important}" + Q + ".zpk .zk .ac{stroke:#cfeeff!important}";
+      c += Q + ".zpk li span{color:#0b2a3d!important;font-weight:700!important}" + Q + ".zpk-cut{border-top-color:#1380b8!important}";
+    })();
     (function () {
       var P2 = P.replace("html.zapp:not(#_a):not(#_b)", "html.zapp:not(#_a):not(#_b):not(#_c)");
       var ALL = CT.concat(PL, BG);

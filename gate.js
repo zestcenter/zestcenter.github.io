@@ -5,7 +5,11 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
 (function () {
   var sa = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   if (sa || /^\/app\/?$/.test(location.pathname)) return;
+  var PLAY = "https://play.google.com/store/apps/details?id=com.zestforpeace.app";
+  var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  window.zAppPlay = PLAY;
   window.zAppSoon = function () {
+    if (!IOS) { var w = null; try { w = window.open(PLAY, "_blank", "noopener"); } catch (e) {} if (!w) location.href = PLAY; return; }
     var ml = true; try { ml = (localStorage.getItem("zestLang") || "ml") === "ml"; } catch (e) {}
     var o = document.getElementById("zsoon"); if (o) o.remove();
     var t = document.createElement("div"); t.id = "zsoon"; t.setAttribute("data-noi18n", "");
