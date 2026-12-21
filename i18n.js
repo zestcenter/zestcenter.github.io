@@ -3,8 +3,9 @@
   var K = "zestLang";
   function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(K, v); } catch (e) {} }
-  var lang = get() === "ml" ? "ml" : "en";
   var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  /* website: Malayalam by default (English only if the visitor chose it); app: English default */
+  var lang = app ? (get() === "ml" ? "ml" : "en") : (get() === "en" ? "en" : "ml");
   window.ZestLang = { get: function () { return lang; }, set: function (l) { put(l === "ml" ? "ml" : "en"); location.reload(); } };
   document.documentElement.setAttribute("data-lang", lang);
 
