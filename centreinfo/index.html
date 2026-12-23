@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1380b8"><meta name="color-scheme" content="only light">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="/data.js?v=1"></script>
-<script src="/infocard.js?v=4"></script>
+<script src="/infocard.js?v=7"></script>
 <script src="/zestai.js?v=15" defer></script>
 <script src="/i18n.js?v=44"></script>
 <script src="/consent.js?v=4"></script>
@@ -205,6 +205,20 @@ section.blk{margin:26px 16px 0}
 .card.tk .zli .zi{flex:none;width:18px;text-align:center;font-size:13px;line-height:1.7}
 .card.tk .zli .zx{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.6}
 .card.tk .imp .zli{background:#fff}
+.card.tk .zbl{background:transparent;padding:0;margin:8px 0 4px;gap:7px;font-weight:700;color:#0b5d8f}.card.tk .zbl .zi{color:#1380b8;font-size:16px;line-height:1.5;width:12px;text-align:left}
+.card.tk .zlb{margin:12px 0 6px;padding-left:9px;border-left:3px solid #1380b8;font-weight:800;font-size:12.5px;letter-spacing:.03em;color:#0b5d8f;line-height:1.4}
+.card.tk .zdet p em{font-style:italic;color:#4a6a7a}
+.card.tk .zdet>p,.card.tk .zdet .imp p{margin:0 0 7px;padding:8px 11px;background:#f3f9fd;border-radius:12px;line-height:1.6}
+.card.tk .zbl{background:#f3f9fd;padding:8px 11px;margin:0 0 7px;gap:9px;font-weight:700;color:#0b5d8f}.card.tk .zbl .zi{width:18px;text-align:center;font-size:16px;line-height:1.5}
+.card.tk .zlb{margin:0 0 7px;padding:8px 11px;background:#e3f2fb;border-left:0;border-radius:12px;font-size:13px}
+.card.tk .imp p{background:#fff}
+.card.tk .zsb{margin:10px 0 6px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#1E90CF,#0B5D8F);color:#fff;font-weight:800;font-size:12.5px;width:fit-content}
+.card.tk .zkv{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;padding:9px 12px;background:#f3f9fd;border-radius:12px;font-size:13.5px}
+.card.tk .zkv .k{flex:1;min-width:0;font-weight:600;color:#1f3a4a;overflow-wrap:anywhere}.card.tk .zkv .v{flex:none;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #cfe6f3;font-weight:800;color:#0b5d8f;font-size:12.5px;white-space:nowrap}
+.card.tk .zlv .zx{display:flex;flex-direction:column;gap:3px}.card.tk .zlv .zk{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#1380b8;line-height:1.3}.card.tk .zlv .zv{font-size:13.5px;line-height:1.6;color:#1f3a4a}
+.card.tk .ztag{display:inline-flex;align-items:center;gap:7px;margin:8px 0 2px;padding:6px 12px;border-radius:999px;background:#e8f6ee;color:#16704a;font-weight:800;font-size:12px}.card.tk .ztag span{font-size:13px}
+.card.tk .zind{margin-left:12px!important}
+.card.tk .zkv .k::first-letter{text-transform:uppercase}
 .aimg{height:120px;overflow:hidden}.aic{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.aic i{position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}.aic i:first-child{width:180px;height:180px;right:-50px;top:-70px}.aic i+i{width:120px;height:120px;left:-40px;bottom:-60px}.aic svg{position:relative;width:52px;height:52px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.aimg .pch,.aimg .pno,.aimg .newtag{z-index:2}
 article.card .newtag{font-size:9.5px!important;padding:3px 7px!important;border-radius:6px!important;letter-spacing:.04em}
 .xrow{display:flex;align-items:center;gap:10px;margin:0 16px 12px}.xsp{flex:1}.xrow .rmb{display:inline-flex!important;width:auto!important;margin:0!important;padding:5px 11px!important;border:1.5px solid #1380b8!important;border-radius:999px!important;background:#fff!important;color:#1380b8!important;font:800 11px/1.3 Inter,"Noto Sans Malayalam",sans-serif!important;white-space:nowrap}.xrow .rmb.on{color:#1a9e4f!important;border-color:#1a9e4f!important}.xrow .mdl{margin:0;font-size:10.5px}.xrow .mdl svg{width:11px;height:11px}
@@ -410,7 +424,26 @@ const EMPTY = '<div class="state">ഉടൻ അപ്ഡേറ്റ് ചെ�
 const icons = `<a class="ic" href="tel:+${num}" aria-label="Call"><svg viewBox="0 0 24 24"><use href="#i-call"/></svg></a><a class="ic wa" href="https://wa.me/${num}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>`;
 
 const ZMK = /^(✅|☑️|✔️|📌|📅|🔹|🔸|▶️|👉|🏛️|🏛|💰|📍|📞|⏰|🗓️|🎓|📝|ℹ️|⚠️|❗|🔔|⭐|👇)/u;
-const paras = t => String(t).replace(/[ \t]*(✅|☑️|✔️)[ \t]*/gu, '\n$1 ').split(/\n\s*\n+/).map(blk => blk.split(/\n/).map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(ZMK); return m ? `<div class="zli"><span class="zi">${m[1]}</span><span class="zx">${esc(l.slice(m[1].length).trim())}</span></div>` : `<p>${esc(l)}</p>`; }).join('')).join('');
+const zfm = x => esc(x).replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?:]|$)/g, '$1<em>$2</em>').replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:]|$)/g, '$1<b>$2</b>');
+const paras = t => { let g = 0; return String(t).replace(/[ \t]*(✅|☑️|✔️)[ \t]*/gu, '\n$1 ').split(/\n/).map(l => l.trim()).filter(Boolean).map(l => {
+  const m = l.match(ZMK), b = l.match(/^[•·▪●‣]\s*(.+)$|^[-–]\s+(.+)$/), dg = /\d/.test(l);
+  if(m){ g = 0; const rest = l.slice(m[1].length).trim();
+    if(/^🏛/u.test(m[1])) return `<div class="ztag"><span>${m[1]}</span>${zfm(rest)}</div>`;
+    const lv = rest.match(/^([^:：\n]{2,34}?)\s*[:：]\s*([\s\S]+)$/);
+    if(lv && !/^\d/.test(lv[1]) && !/https?$/i.test(lv[1])) return `<div class="zli zlv"><span class="zi">${m[1]}</span><div class="zx"><b class="zk">${zfm(lv[1])}</b><span class="zv">${zfm(lv[2])}</span></div></div>`;
+    return `<div class="zli"><span class="zi">${m[1]}</span><span class="zx">${zfm(rest)}</span></div>`; }
+  if(b && !(b[1] || b[2]).match(/\d/) && (b[1] || b[2]).length < 28){ g = 1; return `<div class="zsb">${zfm((b[1] || b[2]).trim())}</div>`; }
+  if(/[:：]$/.test(l) && l.length < 45){ g = 0; return `<div class="zlb">${zfm(l.replace(/\s*[:：]$/, ''))}</div>`; }
+  const c = g ? ' zind' : '';
+  const body = b ? (b[1] || b[2]).trim() : l;
+  const kv = body.match(/^(?!\d)(.+?)\s*[:：]\s*(\d[\s\S]*)$/);
+  if(kv && kv[1].trim().length > 22) return `<div class="zli zlv${c}"><div class="zx"><b class="zk">${zfm(kv[1].trim())}</b><span class="zv">${esc(kv[2].trim())}</span></div></div>`;
+  if(kv) return `<div class="zkv${c}"><span class="k">${zfm(kv[1].trim())}</span><span class="v">${esc(kv[2].trim())}</span></div>`;
+  const tm = body.match(/^(\d{1,2}[:.]\d{2}\s*[-–]\s*\d{1,2}[:.]\d{2})\s*(.*)$/);
+  if(tm) return `<div class="zkv${c}"><span class="k">${zfm(tm[2].replace(/^[(\s]+|[)\s]+$/g, '') || '')}</span><span class="v">${esc(tm[1])}</span></div>`;
+  if(g && !dg) g = 0;
+  return `<p${g ? ' class="zind"' : ''}>${zfm(body)}</p>`;
+}).join(''); };
 function wireMore(root){
   root.querySelectorAll('.card.tk').forEach(c => {
     const b = c.querySelector('.more'), x = c.querySelector('.zdet');

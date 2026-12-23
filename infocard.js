@@ -140,14 +140,16 @@
     for (var i = 0; i < 12; i++) h += '<div class="c c' + i + '"><em style="color:' + CL[(i + n) % CL.length] + '">' + w[(i + n) % w.length] + '</em>' + (i % 3 == 1 ? '<span class="ph"></span>' : '') + '<i></i></div>';
     return h;
   }
+  function ew(x) { return esc(x).replace(/\//g, '/<wbr>'); }
   function news(p) {
     var ls = lines(p.body), t = ls[0] || "ZEST", k = kind(p); n++;
     var w = t.split(/\s+/), h = Math.ceil(w.length / 2), t1 = w.slice(0, h).join(" "), t2 = w.slice(h).join(" ");
-    var body = ls.slice(1).join(" ") || t;
+    var rows = ls.slice(1); if (!rows.length) rows = [t];
+    var body = rows.map(function (r) { var m = r.match(/^([^:：]{2,26})[:：]\s*(.+)$/); return '<span class="ln">' + (m ? '<span class="zlbl">' + esc(m[1]) + ':</span> ' + ew(m[2]) : ew(r)) + '</span>'; }).join("");
     return '<div class="aic zic zpF zpG" data-zfs><div class="bg">' + collage(k) + '</div><div class="dim"></div>' +
       '<div class="cut" style="transform:rotate(' + (n % 2 ? -1.2 : 1) + 'deg)"><span class="tp"></span>' +
       '<h3><span>' + esc(t1) + '</span> ' + (t2 ? '<em>' + esc(t2) + '</em>' : '') + '</h3>' +
-      '<p class="l">' + esc(body) + '</p></div></div>';
+      '<p class="l">' + body + '</p></div></div>';
   }
   var S = ":root body .zpG.zpG.zpG.zpG.zpG";
   var css = '@font-face{font-family:ZAnek;src:url(/fonts/anek-ml.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}' +
@@ -167,7 +169,10 @@
     S + ' h3{position:relative;margin:0 0 7px;padding:0;font-family:ZAnek,"Noto Sans Malayalam",sans-serif!important;font-weight:800!important;font-stretch:75%!important;font-size:clamp(18px,7.8cqw,34px)!important;line-height:1.06!important;letter-spacing:-.01em;text-align:center;color:#121212;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
     S + ' h3 span{color:#121212;font:inherit!important}' +
     S + ' h3 em{font:inherit!important;font-style:normal!important;color:#ED0101}' +
-    S + ' p.l{position:relative;margin:0;column-count:2;column-gap:10px;column-rule:1px solid #bbb;font-family:ZAnek,"Noto Sans Malayalam",sans-serif!important;font-weight:400!important;font-stretch:88%!important;font-size:clamp(7.5px,2.55cqw,10.5px)!important;line-height:1.42!important;color:#222;text-align:justify}';
+    S + ' p.l{position:relative;margin:0;column-count:2;column-gap:10px;column-rule:1px solid #bbb;font-family:ZAnek,"Noto Sans Malayalam",sans-serif!important;font-weight:400!important;font-stretch:88%!important;font-size:clamp(7.5px,2.55cqw,10.5px)!important;line-height:1.42!important;color:#222;text-align:left;hyphens:manual}' +
+    S + ' p.l,' + S + ' p.l .ln{text-align:left!important;text-align-last:left!important;word-spacing:0!important;letter-spacing:0!important}' +
+    S + ' p.l .ln{display:block!important;margin:0 0 3px;break-inside:avoid-column;overflow-wrap:break-word}' +
+    S + ' p.l .ln .zlbl{font:inherit!important;font-weight:800!important;color:#0b3d5c!important;font-size:inherit!important}';
   var st = document.createElement("style"); st.textContent = css; (document.head || document.documentElement).appendChild(st);
   window.ZestInfoArt = news;
 })();
