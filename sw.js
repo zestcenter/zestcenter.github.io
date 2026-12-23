@@ -3,7 +3,7 @@
    scripts, images, video covers, fonts: saved copy first
    App code lives in a versioned cache (replaced on each update); posts, gallery and pictures live in a
    separate data cache that survives updates, so everything seen once still shows with the net off. */
-const CACHE = 'zest-app-v382';
+const CACHE = 'zest-app-v383';
 const DATA = 'zest-data-1';
 const CORE = ['/', '/centreinfo/', '/manifest.webmanifest', '/data.js?v=1', '/infocard.js?v=4', '/zestai.js?v=15', '/i18n.js?v=41', '/consent.js?v=4', '/gate.js?v=59', '/notify.js?v=43', '/drawer.js?v=81', '/app.js?v=172', '/prime.js?v=43', '/library.js?v=27', '/medical.js?v=27', '/corner.js?v=19', '/gallery.js?v=12', '/popup.js?v=9', '/media/logowhite-450.webp', '/media/logo-43befde6bc-v2.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
 const WAIT = 2500;

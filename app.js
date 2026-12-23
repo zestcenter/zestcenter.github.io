@@ -975,6 +975,8 @@
     var Z = "html.zapp[data-zt=zest]:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) body ", Q = "html.zapp:not(#_a):not(#_b):not(#_c):not(#_d) body ";
     /* Zest tab: all normal text 14.5px */
     c += [".zpk-b p", ".zpk-b li span", "#about .abt p:not(.q):not(.sig):not(.tag)", "#about .zt", "#about .zb p", "#about .ans p"].map(function (x) { return Z + x; }).join(",") + "{font-size:14.5px!important;line-height:1.7!important}";
+    /* About section: all text black (header bars / white buttons keep their own colours) */
+    c += ["#about .abt p", "#about .abt .q", "#about .abt .q2", "#about .tag", "#about h2", "#about .zt", "#about .zb p", "#about .zb li", "#about .ans p", "#about .ans li", "#about .stats>div>span", "#about .zc p", "#about .zc li"].map(function (x) { return Q + x; }).join(",") + "{color:#000!important}";
     /* About: remove the closing slogan line */
     c += Q + "#about .abt .sig{display:none!important}";
     /* Vision / Goals: one line, icon first, same blue gradient header */
