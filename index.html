@@ -13,7 +13,7 @@
 <script src="/data.js?v=1"></script>
 <script src="/infocard.js?v=4"></script>
 <script src="/zestai.js?v=15" defer></script>
-<script src="/i18n.js?v=43"></script>
+<script src="/i18n.js?v=44"></script>
 <script src="/consent.js?v=4"></script>
 <script src="/gate.js?v=64"></script>
 <meta name="theme-color" content="#1380b8"><meta name="color-scheme" content="only light">
@@ -860,6 +860,7 @@ header.main .logo{background-color:transparent!important}
 #programs{padding-bottom:2rem}
 #about.za .ans{margin-bottom:.5rem}
 #about.za .btn.zrm{margin-top:.25rem}
+#about,#about *{overflow-anchor:none}
 .zj-next{width:2.9rem;height:2.9rem}
 .zj-next svg{width:1.2rem;height:1.2rem;transform:rotate(90deg);animation:zjD 1.4s ease-in-out infinite}
 @keyframes zjD{0%,100%{transform:rotate(90deg) translateX(-2px)}50%{transform:rotate(90deg) translateX(4px)}}
@@ -1620,7 +1621,7 @@ fr.addEventListener("load",function(){if(!sent)return;sent=false;f.reset();bt.di
 </script>
 <script>
 (function(){var b=document.getElementById("rm"),m=document.getElementById("more");if(!b||!m)return;
-b.addEventListener("click",function(){var o=m.hidden;m.hidden=!o;var l=b.querySelector(".zrl");(l||b).textContent=o?"SHOW LESS":"READ MORE ABOUT ZEST";b.classList.toggle("open",o);if(!o){var t=document.getElementById("about");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:"smooth"})}b.setAttribute("aria-expanded",String(o))})})();
+b.addEventListener("click",function(){var o=m.hidden,y0=window.pageYOffset;m.hidden=!o;if(o){window.scrollTo(0,y0);requestAnimationFrame(function(){window.scrollTo(0,y0)})}var l=b.querySelector(".zrl");(l||b).textContent=o?"SHOW LESS":"READ MORE ABOUT ZEST";b.classList.toggle("open",o);if(!o){var t=document.getElementById("about");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:"smooth"})}b.setAttribute("aria-expanded",String(o))})})();
 </script>
 <script>
 (function(){var tl=document.getElementById("tl"),p=document.getElementById("tlp"),n=document.getElementById("tln");if(!tl||!p||!n)return;
@@ -1792,7 +1793,7 @@ if(fk){var ch=box.querySelector('.z3c[data-k="'+fk+'"]');if(ch){ch.click();setTi
 })();
 </script>
 <script src="/notify.js?v=45" defer></script>
-<script src="/drawer.js?v=91" defer></script><script src="/app.js?v=205" defer></script><script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone)){var zw=document.createElement("script");zw.src="/web.js?v=24";zw.defer=true;document.head.appendChild(zw);var zj=document.createElement("script");zj.src="/pjweb.js?v=42";zj.defer=true;document.head.appendChild(zj)}</script>
+<script src="/drawer.js?v=91" defer></script><script src="/app.js?v=206" defer></script><script>if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone)){var zw=document.createElement("script");zw.src="/web.js?v=24";zw.defer=true;document.head.appendChild(zw);var zj=document.createElement("script");zj.src="/pjweb.js?v=42";zj.defer=true;document.head.appendChild(zj)}</script>
 <script src="/prime.js?v=56" defer></script>
 <script src="/popup.js?v=9" defer></script>
 <script>(function(){var f=document.querySelector('iframe[src*="lightwidget.com"]');if(!f)return;var go=function(){if(go.d)return;go.d=1;var s=document.createElement('script');s.src='https://cdn.lightwidget.com/widgets/lightwidget.js';s.async=true;document.body.appendChild(s)};if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:'600px'}).observe(f)}else go()})();</script>

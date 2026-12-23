@@ -146,7 +146,7 @@
     /* tab visibility (home page) */
     'html.zapp #zprime,html.zapp .hero,html.zapp .mq{display:none!important}' +
     'html.zapp[data-zt=home] #numbers,html.zapp[data-zt=home] #about,html.zapp[data-zt=home] #documentary,html.zapp[data-zt=home] #news,html.zapp[data-zt=home] #stories,html.zapp[data-zt=home] #join,html.zapp[data-zt=home] #contact{display:none!important}' +
-    'html.zapp[data-zt=prime] body>section,html.zapp[data-zt=prime] #contact,html.zapp[data-zt=me] body>section:not(#join),html.zapp[data-zt=me] #contact,html.zapp[data-zt=zest] #centre-info,html.zapp[data-zt=zest] #zprime2,html.zapp[data-zt=zest] #join{display:none!important}' +
+    'html.zapp[data-zt=prime] body>section,html.zapp[data-zt=prime] #contact,html.zapp[data-zt=me] body>section:not(#join),html.zapp[data-zt=zest] #contact,html.zapp[data-zt=zest] #centre-info,html.zapp[data-zt=zest] #zprime2,html.zapp[data-zt=zest] #join{display:none!important}' +
     'html.zapp[data-zt=prime] #zv-prime,html.zapp[data-zt=zest] #zv-zest,html.zapp[data-zt=me] #zv-me{display:block}' +
     'html.zapp body>header{order:0}html.zapp #zv-prime,html.zapp #zv-zest,html.zapp #zv-me{order:1}html.zapp #zprime2{order:3}html.zapp #centre-info{order:4;scroll-margin-top:96px}html.zapp #about{order:4}html.zapp #numbers{order:5}html.zapp #programs{order:6}html.zapp #clubs{order:7}html.zapp #documentary{order:8}html.zapp #news{order:9}html.zapp #stories{order:10}html.zapp #zv-me2{order:11}html.zapp #join{order:12}html.zapp #contact{order:13}html.zapp body>*{order:20}html.zapp body>header,html.zapp body>section,html.zapp body>footer,html.zapp .zview{flex:none}' +
     'html.zapp[data-zt=me] #zv-me2{display:block}' +
@@ -970,6 +970,32 @@
   /* ---- about page: smaller EN switch, heading higher ---- */
   c += P + "#about.za{padding-top:16px!important}";
   c += P + "#zabx{transform:scale(.82)!important;transform-origin:right center!important}";
+  /* ---- 2026-12 round: about / CTA / footer tweaks ---- */
+  (function () {
+    var Z = "html.zapp[data-zt=zest]:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) body ", Q = "html.zapp:not(#_a):not(#_b):not(#_c):not(#_d) body ";
+    /* Zest tab: all normal text 14.5px */
+    c += [".zpk-b p", ".zpk-b li span", "#about .abt p:not(.q):not(.sig):not(.tag)", "#about .zt", "#about .zb p", "#about .ans p"].map(function (x) { return Z + x; }).join(",") + "{font-size:14.5px!important;line-height:1.7!important}";
+    /* About: remove the closing slogan line */
+    c += Q + "#about .abt .sig{display:none!important}";
+    /* Vision / Goals: one line, icon first, same blue gradient header */
+    c += Q + "#about .zh,"+ Q + "#about .zc2 .zh{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;padding:11px 14px!important;gap:11px!important;align-items:center!important}";
+    c += Q + "#about .zh .zn{display:none!important}";
+    c += Q + "#about .zh .ic{width:36px!important;height:36px!important;flex:none!important}";
+    c += Q + "#about .zh>div{min-width:0!important}" + Q + "#about .zh h3{margin:0!important;font-size:16px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}";
+    /* Clubs CTA: one arrow only (the animated ::after one, same as the other CTAs) */
+    c += Q + ".zjw svg{display:none!important}";
+    /* Submit buttons: 10.5px + the same arrow as the other CTAs */
+    var SB = [".zsg button", ".zrv .sgb", ".go.zbgo", "#zmed .go.eqg", "#zmed .go", ".btn.lg[type=submit]", "#join button[type=submit]", ".zrv .sv", ".zrv .go"];
+    c += SB.map(function (x) { return Q + x; }).join(",") + "{font-size:10.5px!important}";
+    c += SB.map(function (x) { return Q + x + " *"; }).join(",") + "{font-size:10.5px!important}";
+    c += SB.filter(function (x) { return x.indexOf("type=submit") < 0; }).map(function (x) { return Q + x + ":not(:has(svg))::after"; }).join(",") + "{content:\"\"!important;display:inline-block!important;flex:none!important;width:11px!important;height:11px!important;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E\") center/contain no-repeat!important;animation:zuar 1.6s ease-in-out infinite!important}";
+    c += [".btn.lg[type=submit]", "#join button[type=submit]"].map(function (x) { return Q + x + ":not(:has(svg))::before"; }).join(",") + "{position:static!important;order:2!important;transform:none!important;inset:auto!important;opacity:1!important;content:\"\"!important;display:inline-block!important;flex:none!important;width:11px!important;height:11px!important;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E\") center/contain no-repeat!important;animation:zuar 1.6s ease-in-out infinite!important}";
+    /* footer: no "Contact" heading; Privacy / Terms small, no underline */
+    c += Q + "footer#contact h3{display:none!important}";
+    c += Q + "footer#contact a[href=\"/privacy/\"],"+ Q + "footer#contact a.zc-ft{font-size:10px!important;padding:4px 10px!important;margin:0 3px!important;gap:5px!important;text-decoration:none!important;font-weight:600!important}";
+    c += Q + "footer#contact a[href=\"/privacy/\"]::before{width:11px!important;height:11px!important}";
+    c += Q + "footer#contact .wrap>p{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important}";
+  })();
   /* ---- footer ---- */
   c += P + "footer#contact .fg>div:first-child{display:none!important}";
   c += P + "footer#contact{padding-top:22px!important}" + P + "footer#contact .wrap>p{opacity:1!important;margin-top:1.1rem!important}";

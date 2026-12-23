@@ -150,11 +150,8 @@
       '#zabx.en{color:#0b5d8f}#zabx.en .sw{background:#1380b8}#zabx.en .sw i{left:15px}' +
       '#about.zab-en h2.ml{white-space:normal!important}#about.zab-en .q1{display:none!important}';
     document.head.appendChild(css);
-    var tag = s.querySelector(".tag");
-    if (tag) { var w = document.createElement("div"); w.className = "zabh"; tag.parentNode.insertBefore(w, tag); w.appendChild(tag);
-      w.insertAdjacentHTML("beforeend", '<button type="button" id="zabx" data-noi18n role="switch" aria-checked="false" aria-label="Read in English">EN <span class="sw"><i></i></span></button>');
-      document.getElementById("zabx").onclick = function () { abRender(!AB.en); }; }
-    abRender(false);
+    /* follows the app/site language: no separate switch (English app = English About) */
+    abRender(lang === "en");
     AB.obs = new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === "characterData") { m.target.__zo = m.target.nodeValue; abWalk(m.target, AB.en); } else m.addedNodes.forEach(function (n) { abWalk(n, AB.en); }); }); AB.obs.takeRecords(); });
     AB.obs.observe(s, { childList: true, subtree: true, characterData: true });
   }
