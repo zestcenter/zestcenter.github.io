@@ -217,7 +217,7 @@
     if (dn && !BST.form) return h + donorCard(dn);
     return h + '<div class="zbq"><span class="ic">🩸</span><span><b>' + T("നാട്ടിലെ ഒരു ജീവന് നിങ്ങളുടെ രക്തം വേണ്ടി വന്നാൽ?", "If a life in our village needs your blood?") + '</b><small>' + T("ദാതാവായി ചേരാൻ 1 മിനിറ്റ് മതി", "Joining takes just 1 minute") + '</small></span></div>' +
       '<div class="zbyn"><button type="button" data-r="1"' + (BST.ready ? ' class="on"' : '') + '>✅ ' + T("ഞാൻ തയ്യാറാണ്", "I'm ready") + '</button><button type="button" data-r="0"' + (BST.ready ? '' : ' class="on"') + '>' + T("ഇപ്പോൾ ഇല്ല", "Not now") + '</button></div>' +
-      (BST.ready && BST.done ? '<div class="zbok"><div class="zbk">✅</div><h4>' + T("നന്ദി! ഒരു ജീവൻ രക്ഷിക്കാൻ നിങ്ങളും തയ്യാർ 💚", "Thank you! You are ready to save a life 💚") + '</h4>' +
+      (BST.ready && BST.done ? '<div class="zbok"><div class="zbk">✅</div><h4>' + T("നന്ദി! ഒരു ജീവൻ രക്ഷിക്കാൻ ഈ നാടിനൊപ്പം; ZESTനൊപ്പം ഒത്തൊരുമിക്കാം💚", "Thank you! Together with the community, together with ZEST, let's save a life 💚") + '</h4>' +
         '<button type="button" class="zbmore">➕ ' + T("വീട്ടിലെ മറ്റൊരാളെ കൂടി ചേർക്കാം", "Add another family member") + '</button><br><button type="button" class="zbcard">🩸 ' + T("എന്റെ ഡോണർ കാർഡ് കാണാം", "See my donor card") + '</button></div>' :
       BST.ready ?
       '<div class="zbt">🩸 ' + T("ബ്ലഡ് ഗ്രൂപ്പ്", "Blood group") + ' <em>*</em></div><div class="zbg">' + G.map(function (g) { return '<button type="button" data-g="' + g + '"' + (BST.grp === g ? ' class="on"' : '') + ' aria-label="' + g + '">' + bagSvg() + '<b>' + g + '</b></button>'; }).join("") + '</div>' +
@@ -285,8 +285,7 @@
       if (window.zConsent && !zConsent.ok(w)) return;
       var keep = getDonor(), me = { n: VAL.n, h: VAL.h, m: VAL.m, g: BST.grp, bp: VAL.bp, bpo: VAL.bpo, bl: VAL.bl, bd: VAL.bl === "lt3" ? VAL.bd : "" };
       var BLL = { lt3: T("3 മാസത്തിനുള്ളിൽ", "Within 3 months"), gt3: T("3 മാസത്തിന് മുമ്പ്", "Over 3 months ago"), never: T("ഇതുവരെ കൊടുത്തിട്ടില്ല", "Never") }, bplace = plc("bp", "bpo"), last = (BLL[VAL.bl] || "") + (VAL.bl === "lt3" && VAL.bd ? " (" + fmtD(new Date(VAL.bd)) + ")" : "");
-      sendWA("blood_donor", { Name: VAL.n, House: VAL.h, Mobile: VAL.m, Group: BST.grp, Place: bplace, LastDonation: last },
-        T("ഹലോ ZEST സെന്റർ 👋\n\n🩸 ഞാൻ രക്തദാതാവായി രജിസ്റ്റർ ചെയ്യുന്നു", "Hello ZEST Centre 👋\n\n🩸 Registering as a blood donor") + "\n\n🙂 " + T("പേര്", "Name") + ": " + VAL.n + "\n🏠 " + T("വീട്ടുപേര്", "House") + ": " + VAL.h + "\n📍 " + T("സ്ഥലം", "Place") + ": " + bplace + "\n📱 " + T("മൊബൈൽ", "Mobile") + ": " + VAL.m + "\n🩸 " + T("ബ്ലഡ് ഗ്രൂപ്പ്", "Blood group") + ": " + BST.grp + "\n🗓️ " + T("അവസാനം കൊടുത്തത്", "Last donation") + ": " + last);
+      if (window.zSheet) zSheet("blood_donor", { Name: VAL.n, House: VAL.h, Mobile: VAL.m, Group: BST.grp, Place: bplace, LastDonation: last }); /* sheet only – no WhatsApp for donor sign-up */
       if (!(keep && BST.adding)) setDonor(me);
       BST.done = 1; BST.form = 1; rerender(); var ok = w.querySelector(".zbok"); if (ok) ok.scrollIntoView({ behavior: "smooth", block: "center" });
     };
