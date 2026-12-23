@@ -857,8 +857,8 @@
   c += "html.zapp,html.zapp body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!important}";
   /* ---- close X (top right, small) on every inner page ---- */
   var xs = ".w2-hd .x0,.w2-hd .x1,.mh>.bk,.zhx .zx,.zg-hd .x,#zpv .hh .bk,#znl .hd .bk";
-  c += xs.split(",").map(function (q) { return P + q; }).join(",") + "{left:auto!important;right:14px!important;top:14px!important;width:30px!important;height:30px!important;background:rgba(11,61,92,.55)!important;font-size:0!important;color:transparent!important;border:0!important;border-radius:50%!important}";
-  c += xs.split(",").map(function (q) { return P + q + "::before"; }).join(",") + "{content:\"" + X + "\"!important;position:absolute!important;inset:0!important;color:#fff!important;font:600 14px/30px Inter,sans-serif!important;text-align:center!important}";
+  c += xs.split(",").map(function (q) { return P + q; }).join(",") + "{left:auto!important;right:13px!important;top:13px!important;width:40px!important;height:40px!important;background:rgba(19,128,184,.6)!important;font-size:0!important;color:transparent!important;border:2px solid rgba(255,255,255,.9)!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}";
+  c += xs.split(",").map(function (q) { return P + q + "::before"; }).join(",") + "{content:\"" + X + "\"!important;position:absolute!important;inset:0!important;color:#fff!important;font:800 20px/36px Inter,sans-serif!important;text-align:center!important}";
   c += P + "#zpv .sn{right:auto!important;left:14px!important}";
   /* ---- Revision planner + Pocket money hero = same photo hero as every page ---- */
   ["zrv", "zmy"].forEach(function (k) {
