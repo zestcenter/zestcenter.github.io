@@ -1,16 +1,10 @@
-/* Zest App – ZEST Library (books from the ZEST library Google Sheet; sample list only until it loads; borrowing not yet) */
+/* Zest App – ZEST Library (books from the ZEST library Google Sheet; borrowing not yet) */
 (function () {
   var ML = true; /* inner pages: Malayalam first, "English" switch in header */
   var V = "v1";  /* page design */
   function T(m, e) { return ML ? m : e; }
   /* st: 1 = available, 2 = being read, 3 = not available */
-  var BOOKS = [
-    { k: "nov", t: ["ബാല്യകാലസഖി", "Balyakalasakhi"], a: ["വൈക്കം മുഹമ്മദ് ബഷീർ", "Vaikom Muhammad Basheer"], c1: "#c0392b", c2: "#8e2b1f", m: "🌳", st: 1 },
-    { k: "nov", t: ["ഖസാക്കിന്റെ ഇതിഹാസം", "Khasakkinte Ithihasam"], a: ["ഒ.വി. വിജയൻ", "O.V. Vijayan"], c1: "#1f8f6a", c2: "#0f5d47", m: "🌄", st: 2 },
-    { k: "sto", t: ["പ്രകാശം പരത്തുന്ന ഒരു പെൺകുട്ടി", "Prakasham Parathunna Oru Penkutty"], a: ["ടി. പത്മനാഭൻ", "T. Padmanabhan"], c1: "#4c5fd5", c2: "#2d3a8c", m: "🕯️", st: 1 },
-    { k: "poe", t: ["രമണൻ", "Ramanan"], a: ["ചങ്ങമ്പുഴ കൃഷ്ണപിള്ള", "Changampuzha Krishna Pillai"], c1: "#1380b8", c2: "#0b3d5c", m: "🪈", st: 1 },
-    { k: "bio", t: ["എന്റെ കഥ", "Ente Katha"], a: ["മാധവിക്കുട്ടി", "Madhavikutty"], c1: "#b5651d", c2: "#7a3f0c", m: "✍️", st: 2 }
-  ];
+  var BOOKS = [];
   /* real book list: ZEST library Google Sheet (columns Title, Author, Category, Available = Yes / No) */
   var SHEET = "https://docs.google.com/spreadsheets/d/1DzLtb58HqebJOrGGo51hX2bVIJj50EOsF0zBYZGEdsA/gviz/tq?tqx=out:csv";
   var LIVE = false, LOADING = false, REDRAW = null;
@@ -59,7 +53,7 @@
   function cap(x, ttl) { return String(x || "").replace(/(^|[\s.\-(])([a-z])([a-z']*)/g, function (m, p, f, r, i) { return (ttl && i > 0 && p === " " && SMALL.test(f + r)) ? m : p + f.toUpperCase() + r; }); }
   var CC = { nov: ["#1f8f6a", "#0f5d47"], sto: ["#1380b8", "#0b3d5c"], poe: ["#c0392b", "#8e2b1f"], bio: ["#b5651d", "#7a3f0c"], lif: ["#8e3b6f", "#5c1f47"], kid: ["#e08a1e", "#b0600a"], his: ["#6d4c41", "#43302a"], sci: ["#4c5fd5", "#2d3a8c"], trv: ["#16a2a2", "#0b6b6b"], dra: ["#a8327a", "#6e1d4f"], ess: ["#5b6b2e", "#3a4519"], psc: ["#455a64", "#263238"] };
   var XC = [["#1f8f6a", "#0f5d47"], ["#1380b8", "#0b3d5c"], ["#c0392b", "#8e2b1f"], ["#b5651d", "#7a3f0c"], ["#8e3b6f", "#5c1f47"], ["#e08a1e", "#b0600a"], ["#4c5fd5", "#2d3a8c"], ["#16a2a2", "#0b6b6b"], ["#a8327a", "#6e1d4f"], ["#5b6b2e", "#3a4519"], ["#455a64", "#263238"], ["#6d4c41", "#43302a"], ["#d35400", "#8a3600"], ["#2e7d32", "#1b4d1e"], ["#7b4fd6", "#4b2c94"], ["#00838f", "#005057"], ["#ad1457", "#6d0c36"], ["#827717", "#524b0d"], ["#5d4037", "#3a2722"], ["#1565c0", "#0b3c78"]];
-  /* category name exactly as written in the Sheet (sample books use the built-in names) */
+  /* category name exactly as written in the Sheet */
   /* same category in both languages: Sheet text is shown as written, but switched to the page language when it is a known name */
   var CDICT = [["Novel", "നോവൽ"], ["Novels", "നോവൽ"], ["Story", "കഥ"], ["Stories", "കഥകൾ"], ["Short Story", "ചെറുകഥ"], ["Short Stories", "ചെറുകഥകൾ"], ["Poem", "കവിത"], ["Poems", "കവിതകൾ"], ["Poetry", "കവിത"],
     ["Autobiography", "ആത്മകഥ"], ["Biography", "ജീവചരിത്രം"], ["Memoir", "ഓർമ്മക്കുറിപ്പ്"], ["Memoirs", "ഓർമ്മക്കുറിപ്പുകൾ"], ["Children", "ബാലസാഹിത്യം"], ["Kids", "ബാലസാഹിത്യം"], ["Children's Literature", "ബാലസാഹിത്യം"],
@@ -203,7 +197,7 @@
       var r = BOOKS.filter(function (b) { return match(b, selC, selS); });
       if (selC.length !== 1) r = mix(r);
       w.querySelector(".cnt").textContent = ML ? r.length + " പുസ്തകങ്ങൾ" : r.length + (r.length === 1 ? " book" : " books");
-      w.querySelector(".bl").innerHTML = r.length ? r.map(card).join("") : '<div class="no"><i>📭</i>' + T("ഈ ഫിൽട്ടറിൽ പുസ്തകം ഇല്ല", "No books match this filter") + '<br><button type="button">' + T("എല്ലാം കാണിക്കൂ", "Show all") + '</button></div>';
+      w.querySelector(".bl").innerHTML = r.length ? r.map(card).join("") : '<div class="no"><i>📭</i>' + (BOOKS.length ? T("ഈ ഫിൽട്ടറിൽ പുസ്തകം ഇല്ല", "No books match this filter") : T("പുസ്തകങ്ങൾ ലോഡ് ചെയ്യുന്നു…", "Loading books…")) + '<br><button type="button">' + T("എല്ലാം കാണിക്കൂ", "Show all") + '</button></div>';
       var nb = w.querySelector(".no button"); if (nb) nb.onclick = function () { selC = []; selS = []; q = ""; w.querySelector(".sr input").value = ""; bar(); list(); };
       w.querySelectorAll(".rq").forEach(function (b) { b.onclick = function () { toast(T("പുസ്തകം ചോദിക്കൽ ഉടൻ തുടങ്ങും 🙂", "Book requests start soon 🙂")); }; });
     }
@@ -258,7 +252,7 @@
       var filt = '<div class="sr"><span>🔍</span><input type="search" placeholder="' + T("പുസ്തകം / എഴുത്തുകാരൻ തിരയൂ", "Search book / author") + '" value="' + esc(q) + '"></div><div class="fb"></div><div class="af"></div>';
       w.innerHTML = '<div class="mh"><button type="button" class="bk" aria-label="Back">✕</button><button type="button" class="lsw' + (ML ? '' : ' en') + '" role="switch" aria-checked="' + (!ML) + '">EN <span class="sw"><i></i></span></button>' +
         '<img class="zhimg" src="/img/photo/library.webp?v=1" alt=""><h2>' + T("ZEST ലൈബ്രറി", "ZEST Library") + '</h2><p>' + T("വായിക്കാം, വളരാം", "Read and grow") + '</p></div>' +
-        (LIVE ? '' : '<div class="soon">👀 ' + T("ഇത് ഒരു മാതൃക മാത്രം – ലൈബ്രറിയിലെ മുഴുവൻ പുസ്തകങ്ങളും ഉടൻ ചേർക്കും", "Sample preview – all library books will be added soon") + '</div>') +
+        (LIVE ? '' : '<div class="soon">📚 ' + T("ലൈബ്രറിയിലെ പുസ്തകങ്ങൾ ലോഡ് ചെയ്യുന്നു…", "Loading the library books…") + '</div>') +
         (V === "v3" ? '<div class="stk">' + filt + '</div>' : filt) +
         '<div class="cnt"></div><div class="bl"></div>' +
         '<div class="nt">' + T("പുതിയ പുസ്തകങ്ങൾ ലൈബ്രറിയിൽ എത്തുമ്പോൾ ഇവിടെ തനിയെ വരും", "New books appear here automatically when they reach the library") + '</div>';

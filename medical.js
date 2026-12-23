@@ -200,10 +200,10 @@
     var give = tab !== "need", G = ["A+", "A−", "B+", "B−", "O+", "O−", "AB+", "AB−"];
     var h = '<div class="tb"><button type="button" data-tab="give"' + (give ? ' class="on"' : '') + '>🩸 ' + T("രക്തം നൽകാം", "Give blood") + '</button><button type="button" data-tab="need"' + (!give ? ' class="on"' : '') + '>📩 ' + T("രക്തം വേണം", "Need blood") + '</button></div>';
     if (!give) {
-      var DEMO = !BCOUNT, BC = BCOUNT || { "A+": 3, "A−": 0, "B+": 2, "B−": 1, "O+": 2, "O−": 0, "AB+": 1, "AB−": 0 }, tot = 0; G.forEach(function (g) { tot += +BC[g] || 0; });
-      return h + '<div class="zbav"><h4>🩸 ' + T("ഇപ്പോൾ ലഭ്യമായ രക്തദാതാക്കൾ", "Donors available now") + (DEMO ? ' <small style="font:700 10.5px Inter,sans-serif;color:#b26a00;background:#fff4e0;padding:2px 8px;border-radius:999px;vertical-align:middle">' + T("മാതൃക", "Sample") + '</small>' : '') + '</h4><p>' + T("ZEST-ൽ ചേർന്ന, ഇപ്പോൾ രക്തം നൽകാൻ കഴിയുന്നവരുടെ എണ്ണം", "Registered donors who can donate right now") + '</p><div class="zbag">' +
+      var BC = BCOUNT || {}, tot = 0; G.forEach(function (g) { tot += +BC[g] || 0; });
+      return h + (!BCOUNT ? '' : '<div class="zbav"><h4>🩸 ' + T("ഇപ്പോൾ ലഭ്യമായ രക്തദാതാക്കൾ", "Donors available now") + '</h4><p>' + T("ZEST-ൽ ചേർന്ന, ഇപ്പോൾ രക്തം നൽകാൻ കഴിയുന്നവരുടെ എണ്ണം", "Registered donors who can donate right now") + '</p><div class="zbag">' +
         G.map(function (g) { var n = +BC[g] || 0; return '<div' + (n ? '' : ' class="z"') + '><i class="bgi">' + bagSvg() + '<b>' + g + '</b></i><span>' + (n ? (ML ? n + " പേർ" : n + (n > 1 ? " donors" : " donor")) : T("ഇല്ല", "None")) + '</span></div>'; }).join("") + '</div></div>' +
-        '<div class="zbtot"><b>' + tot + '</b><span>' + T("രക്തദാതാക്കൾ നാട്ടിൽ തയ്യാറാണ് 💚", "donors are ready in our village 💚") + '<br><small>' + T("പേരും നമ്പറും സുരക്ഷയ്ക്കായി കാണിക്കില്ല", "Names and numbers are kept private") + '</small></span></div>' +
+        '<div class="zbtot"><b>' + tot + '</b><span>' + T("രക്തദാതാക്കൾ നാട്ടിൽ തയ്യാറാണ് 💚", "donors are ready in our village 💚") + '<br><small>' + T("പേരും നമ്പറും സുരക്ഷയ്ക്കായി കാണിക്കില്ല", "Names and numbers are kept private") + '</small></span></div>') +
         '<div class="zbt">📩 ' + T("രക്തം ആവശ്യമുള്ള ആളുടെ വിവരങ്ങൾ", "Patient details") + '</div><div class="f zbfs zbneedf">' +
         ifl("🙂", inp("rn", "text", T("ആവശ്യമുള്ള ആളുടെ പേര്", "Patient name"))) + ifl("🏠", inp("rh", "text", T("വീട്ടുപേര്", "House name"))) +
         '<div class="r2">' + ifl("📍", '<span class="zpc">' + rPlace() + '</span>') + ifl("📱", inp("rm", "tel", T("മൊബൈൽ", "Mobile"), ' inputmode="tel" maxlength="13"')) + '</div>' +
@@ -211,13 +211,13 @@
         '<div class="zbdl">' + T("ആവശ്യമുള്ള ദിവസം", "Date needed") + '</div>' + ifl("📅", inp("rd", "date", "", ' min="' + isoD(new Date()) + '"')) +
         ifl("🏥", inp("rhs", "text", T("രക്തം നൽകേണ്ട ഹോസ്പിറ്റൽ", "Hospital where blood is needed"))) + '</div>' +
         '<div class="zbhw"><h5>' + T("രക്തം വേണമെങ്കിൽ എന്ത് ചെയ്യണം?", "Need blood? Here's how") + '</h5><ol><li>' + T("താഴെയുള്ള ബട്ടൺ അമർത്തി ZEST CENTRE-നെ അറിയിക്കുക", "Tap the button below to tell ZEST Centre") + '</li><li>' + T("ZEST ലഭ്യമായ ദാതാക്കളെ ബന്ധപ്പെടും", "ZEST contacts available donors") + '</li><li>' + T("ദാതാവ് നിങ്ങളെ നേരിട്ട് വിളിക്കും", "A donor calls you directly") + '</li></ol></div>' +
-        (window.zConsent ? zConsent.box(ML ? "ml" : "en") : '') + '<button type="button" class="go eqg zbneed">' + WA + T("ZEST CENTRE-നെ അറിയിക്കാം", "Tell ZEST Centre") + '</button>' + (BLOOD_LIVE ? '' : '<p class="nt">' + soon() + ' ' + T("(ഇപ്പോഴുള്ളത് മാതൃകാ എണ്ണം)", "(sample numbers)") + '</p>');
+        (window.zConsent ? zConsent.box(ML ? "ml" : "en") : '') + '<button type="button" class="go eqg zbneed">' + WA + T("ZEST CENTRE-നെ അറിയിക്കാം", "Tell ZEST Centre") + '</button>';
     }
     var dn = getDonor();
     if (dn && !BST.form) return h + donorCard(dn);
     return h + '<div class="zbq"><span class="ic">🩸</span><span><b>' + T("നാട്ടിലെ ഒരു ജീവന് നിങ്ങളുടെ രക്തം വേണ്ടി വന്നാൽ?", "If a life in our village needs your blood?") + '</b><small>' + T("ദാതാവായി ചേരാൻ 1 മിനിറ്റ് മതി", "Joining takes just 1 minute") + '</small></span></div>' +
       '<div class="zbyn"><button type="button" data-r="1"' + (BST.ready ? ' class="on"' : '') + '>✅ ' + T("ഞാൻ തയ്യാറാണ്", "I'm ready") + '</button><button type="button" data-r="0"' + (BST.ready ? '' : ' class="on"') + '>' + T("ഇപ്പോൾ ഇല്ല", "Not now") + '</button></div>' +
-      (BST.ready && BST.done ? '<div class="zbok"><div class="zbk">✅</div><h4>' + T("നന്ദി! ഒരു ജീവൻ രക്ഷിക്കാൻ നിങ്ങളും തയ്യാർ 💚", "Thank you! You are ready to save a life 💚") + '</h4><p>' + T("(ഇത് മാതൃക മാത്രം – സേവനം തുടങ്ങുമ്പോഴാണ് വിവരങ്ങൾ ZEST-ലേക്ക് പോവുക)", "(Preview only – details are sent to ZEST once the service starts)") + '</p>' +
+      (BST.ready && BST.done ? '<div class="zbok"><div class="zbk">✅</div><h4>' + T("നന്ദി! ഒരു ജീവൻ രക്ഷിക്കാൻ നിങ്ങളും തയ്യാർ 💚", "Thank you! You are ready to save a life 💚") + '</h4>' +
         '<button type="button" class="zbmore">➕ ' + T("വീട്ടിലെ മറ്റൊരാളെ കൂടി ചേർക്കാം", "Add another family member") + '</button><br><button type="button" class="zbcard">🩸 ' + T("എന്റെ ഡോണർ കാർഡ് കാണാം", "See my donor card") + '</button></div>' :
       BST.ready ?
       '<div class="zbt">🩸 ' + T("ബ്ലഡ് ഗ്രൂപ്പ്", "Blood group") + ' <em>*</em></div><div class="zbg">' + G.map(function (g) { return '<button type="button" data-g="' + g + '"' + (BST.grp === g ? ' class="on"' : '') + ' aria-label="' + g + '">' + bagSvg() + '<b>' + g + '</b></button>'; }).join("") + '</div>' +

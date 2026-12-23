@@ -609,7 +609,7 @@ function render(rows, demo){
   $('programs').classList.toggle('tl', !!prog.length);
   $('info').classList.toggle('tl', !!info.length);
   $('programs').innerHTML = prog.length ? tl(prog, false, p => p.event_date ? `PROGRAM DATE · ${fmt(p.event_date)}` : `POSTED · ${fmt(p.created_at)}`) : EMPTY;
-  $('info').innerHTML = (demo ? '<div class="demo">Demo data – add Supabase keys in CONFIG</div>' : '') + (info.length ? tl(info, true, lastLbl) : EMPTY);
+  $('info').innerHTML = (info.length ? tl(info, true, lastLbl) : EMPTY);
   rows.forEach(fillD);
   const t0 = new Date(); t0.setHours(0,0,0,0);
   const dOf = p => { const v = p.kind === 'program' ? (p.event_date || p.last_date) : (p.last_date || p.event_date); if(!v) return null; const a = String(v).slice(0,10).split('-'); return Math.round((new Date(+a[0], a[1]-1, +a[2]) - t0) / 864e5); };
@@ -624,14 +624,8 @@ function render(rows, demo){
   limit($('week')); limit($('programs')); limit($('info')); limit($('jobs'));
   requestAnimationFrame(() => { wireMore($('week')); wireMore($('info')); wireMore($('programs')); wireMore($('jobs')); });
 }
-const DEMO = [
-  {id:1, kind:'info', created_at:new Date().toISOString(), body:"*Higher Secondary Scholarship 2026*\nപ്ലസ് വൺ, പ്ലസ് ടു വിദ്യാർത്ഥികൾക്കുള്ള സ്കോളർഷിപ്പിന് ഇപ്പോൾ അപേക്ഷിക്കാം. ആവശ്യമായ രേഖകൾ: മാർക്ക് ലിസ്റ്റ്, വരുമാന സർട്ടിഫിക്കറ്റ്, ആധാർ.", last_date:new Date(Date.now()+10*864e5).toISOString().slice(0,10), ref_no:"ZEST/SCH/26", form_url:"https://forms.google.com"},
-  {id:2, kind:'info', created_at:new Date(Date.now()-2*864e5).toISOString(), body:"*PSC One Time Registration – സൗജന്യ സഹായം*\nPSC പ്രൊഫൈൽ രജിസ്ട്രേഷനും അപേക്ഷ സമർപ്പണത്തിനും ZEST CENTRE-ൽ സൗജന്യ സഹായം ലഭ്യമാണ്. സമയം: രാവിലെ 10 മുതൽ വൈകിട്ട് 5 വരെ.", form_url:"https://forms.google.com"},
-  {id:3, kind:'info', created_at:new Date(Date.now()-20*864e5).toISOString(), body:"*Women Self-Employment Training*\nവനിതകൾക്കുള്ള തയ്യൽ, ബ്യൂട്ടീഷൻ സ്വയംതൊഴിൽ പരിശീലന പരിപാടി. സീറ്റുകൾ പരിമിതം.", last_date:new Date(Date.now()-3*864e5).toISOString().slice(0,10), form_url:"https://forms.google.com"}
-];
-
 async function start(){
-  if(!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY){ render(DEMO, true); return; }
+  if(!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY){ render([], false); return; }
   try{
     const K = CONFIG.SUPABASE_ANON_KEY, Q = CONFIG.SUPABASE_URL + '/rest/v1/posts?select=*&published=eq.true&kind=in.(program,info,job)&order=created_at.desc';
     let last = '';
@@ -732,6 +726,6 @@ var hi=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(f
 </script>
 <script src="/notify.js?v=45" defer></script>
 <script src="/popup.js?v=9" defer></script>
-<script src="/drawer.js?v=88" defer></script><script src="/app.js?v=201" defer></script><script src="/web.js?v=21" defer></script>
+<script src="/drawer.js?v=91" defer></script><script src="/app.js?v=205" defer></script><script src="/web.js?v=21" defer></script>
 </body>
 </html>
