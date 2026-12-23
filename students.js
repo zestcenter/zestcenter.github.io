@@ -135,7 +135,16 @@
     '.zrv .nhd{background:linear-gradient(135deg,#0b3d5c,#1380b8);color:#fff;padding:18px 18px 16px;border-radius:0 0 26px 26px;display:flex;align-items:center;gap:10px}.zrv .nhd b{flex:1;font:800 17px Inter,sans-serif}.zrv .nhd small{display:block;font:600 12px Inter,sans-serif;opacity:.85}.zrv .nhd button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 16px Inter;cursor:pointer}' +
     '.zrv .chl{display:flex;flex-direction:column;gap:6px;margin-top:10px}.zrv .chr{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:12px;background:#fff;border:1px solid #e3edf3}.zrv .chr .n{width:26px;height:26px;border-radius:8px;background:#e6f3fb;color:#0b5d8f;display:grid;place-items:center;font:800 12px Inter,sans-serif;flex:none}.zrv .chr b{flex:1;font:600 13px Inter,sans-serif;color:#33434d}' +
     '.zrv .tb2{padding:5px 9px;border-radius:999px;font:800 10.5px Inter,sans-serif;border:1.5px solid #e3edf3;color:#9aa9b3;background:#fff;cursor:pointer}.zrv .tb2.i.on{border-color:#1380b8;color:#0b5d8f;background:#e6f3fb}.zrv .tb2.h.on{border-color:#e0567a;color:#c8102e;background:#fde8ec}.zrv .lg2{margin-top:8px;font:600 11.5px Inter,sans-serif;color:#7a8b96}' +
-    '.zrv .done-all{margin:14px 16px 0;padding:16px;border-radius:20px;background:#e6f7ee;border:1px solid #9fdcb8;color:#16653a;font:700 13.5px/1.5 Inter,sans-serif;text-align:center}';
+'.zrv .wzh{position:relative;background:linear-gradient(160deg,#0b3d5c,#1380b8 70%,#3fa7d6);color:#fff;padding:20px 20px 26px;border-radius:0 0 30px 30px;overflow:hidden}.zrv .wzh::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}.zrv .wzx{position:absolute;right:14px;top:14px;z-index:2;width:30px;height:30px;border-radius:10px;border:1.5px solid rgba(255,255,255,.9);background:rgba(19,128,184,.6);color:#fff;font:800 14px/1 Inter,sans-serif;cursor:pointer}.zrv .wzs{font:700 12px Inter,sans-serif;color:#cfe6f5;letter-spacing:.05em;text-transform:uppercase}.zrv .wzs b{color:#fff}.zrv .wzp{display:flex;gap:6px;margin:10px 40px 14px 0}.zrv .wzp i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.zrv .wzp i.on{background:#f5b301}.zrv .wze{font-size:34px;line-height:1}.zrv .wzh h2{margin:8px 0 4px;font:800 21px/1.3 Inter,"Noto Sans Malayalam",sans-serif;color:#fff;position:relative;z-index:1}.zrv .wzh p{margin:0;font:600 12.5px Inter,"Noto Sans Malayalam",sans-serif;color:#cfe6f5;position:relative;z-index:1}' +
+    '.zrv .wzc,.zrv .wzc2{margin:16px 16px 0}.zrv .wzc{background:#fff;border-radius:22px;padding:18px;border:1px solid #e3edf3;box-shadow:0 10px 24px -18px rgba(11,61,92,.4)}.zrv .wzc2{display:flex;flex-direction:column;gap:14px}.zrv label{display:block;font:800 10.5px Inter,sans-serif;letter-spacing:.06em;color:#7a8b96;margin:0 0 6px}.zrv .wzi,.zrv .sub input,.zrv .sub select,.zrv .wzc select,.zrv .own input{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #dbe8f0;background:#f8fbfd;font:700 15px Inter,"Noto Sans Malayalam",sans-serif;color:#0b2a3d;outline:0}.zrv .wzi:focus,.zrv .sub input:focus{border-color:#1380b8;background:#fff}.zrv .wzq{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.zrv .wzq.sm{margin-top:10px}.zrv .wzq button{padding:8px 13px;border-radius:999px;border:1.5px solid #cfe3f0;background:#eef6fb;color:#0b5d8f;font:800 12.5px Inter,"Noto Sans Malayalam",sans-serif;cursor:pointer}.zrv .wzq.sm button{padding:6px 10px;font-size:11.5px;background:#fff}' +
+    '.zrv .sub{position:relative;background:#fff;border-radius:22px;padding:16px;border:1px solid #e3edf3;border-left:6px solid var(--ac,#1380b8);box-shadow:0 10px 24px -18px rgba(11,61,92,.4)}.zrv .sbh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.zrv .sbn{width:28px;height:28px;border-radius:9px;color:#fff;display:grid;place-items:center;font:800 13px Inter,sans-serif;flex:none}.zrv .sbt{flex:1;min-width:0;font:800 15px Inter,"Noto Sans Malayalam",sans-serif;color:#0b2a3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zrv .sub .x{width:28px;height:28px;border-radius:9px;border:0;background:#fde8ec;color:#c8102e;font:800 12px Inter;cursor:pointer}.zrv .row2{display:flex;gap:10px;margin-top:14px}.zrv .row2>div{flex:1;min-width:0}.zrv .row2 .s-d{min-width:0;padding:13px 8px;font-size:13.5px}.zrv .row2>div:first-child{flex:1.25}.zrv .stp{display:flex;align-items:center;gap:6px}.zrv .stp button{width:36px;height:46px;flex:none;border-radius:12px;border:1.5px solid #cfe3f0;background:#eef6fb;color:#0b5d8f;font:800 20px Inter;cursor:pointer}.zrv .stp input{text-align:center;padding:13px 2px;min-width:44px;flex:1;width:auto}.zrv .stp input::-webkit-inner-spin-button{display:none}.zrv .mk{margin-top:14px;border-top:1px dashed #dbe8f0;padding-top:12px}.zrv .mk summary{font:800 12px Inter,"Noto Sans Malayalam",sans-serif;color:#1380b8;cursor:pointer;list-style:none}.zrv .mk summary::-webkit-details-marker{display:none}.zrv .add{width:100%;padding:15px;border-radius:18px;border:2px dashed #9ccbe6;background:#f4fafe;color:#1380b8;font:800 14px Inter,"Noto Sans Malayalam",sans-serif;cursor:pointer}' +
+    '.zrv .hg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.zrv .hg button,.zrv .hg .own{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:18px;border:2px solid #dbe8f0;background:#f8fbfd;font-family:Inter,sans-serif;cursor:pointer}.zrv .hg em{font-style:normal;font-size:26px}.zrv .hg b{font:800 18px Inter,sans-serif;color:#0b2a3d}.zrv .hg b span{font-size:12px;color:#7a8b96}.zrv .hg small{font:700 11.5px Inter,"Noto Sans Malayalam",sans-serif;color:#7a8b96}.zrv .hg .on{border-color:#1380b8;background:#e6f3fb;box-shadow:0 8px 18px -10px rgba(19,128,184,.7)}.zrv .hg .own{cursor:default}.zrv .hg .own input{text-align:center;padding:6px;font-size:18px;width:70px;font-weight:800}' +
+    '.zrv .ch{display:flex;flex-wrap:wrap;gap:8px}.zrv .ch>button{flex:1 0 70px;padding:11px 6px;border-radius:14px;border:1.5px solid #dbe8f0;background:#f8fbfd;font:800 13px Inter,"Noto Sans Malayalam",sans-serif;color:#33434d;cursor:pointer}.zrv .ch>button.on{border-color:#1380b8;background:#e6f3fb;color:#0b5d8f}.zrv .own2{flex:1 0 100px}.zrv .own2.on select{border-color:#1380b8;background:#e6f3fb}.zrv .own2 select{padding:11px 8px;font-size:13px}' +
+    '.zrv .sum h5{margin:0 0 12px;font:800 13px Inter,"Noto Sans Malayalam",sans-serif;color:#5d707c}.zrv .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.zrv .st3 div{background:linear-gradient(160deg,#e6f5fd,#d3ebf9);border-radius:16px;padding:12px 4px}.zrv .st3 b{display:block;font:800 26px Inter,sans-serif;color:#0b5d8f}.zrv .st3 small{display:block;margin-top:2px;font:700 10.5px/1.25 Inter,"Noto Sans Malayalam",sans-serif;color:#5d707c}' +
+    '.zrv .err{margin:12px 16px 0;color:#c8102e;font:700 13px Inter,sans-serif;text-align:center;min-height:0}.zrv .wzb{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 16px 20px;margin-top:10px;background:linear-gradient(180deg,rgba(242,247,251,0),#f2f7fb 35%)}.zrv .wzb button{padding:15px;border-radius:999px;font:800 15px Inter,"Noto Sans Malayalam",sans-serif;cursor:pointer;border:0}.zrv .nx2{flex:1;background:linear-gradient(135deg,#1e90cf,#0b5d8f);color:#fff;box-shadow:0 12px 22px -10px rgba(11,93,143,.7)}.zrv .bk2{flex:none;padding:15px 22px!important;background:#fff;border:1.5px solid #cfe3f0!important;color:#0b5d8f}' +
+    '.zrv .done-all{margin:14px 16px 0;padding:16px;border-radius:20px;background:#e6f7ee;border:1px solid #9fdcb8;color:#16653a;font:700 13.5px/1.5 Inter,sans-serif;text-align:center}' +
+    '.zrv .wzh2{padding:18px 16px 0}.zrv .wzr{display:flex;justify-content:space-between;align-items:center}.zrv .wzr .wzs{font:800 13px Inter,"Noto Sans Malayalam",sans-serif;color:#0b3d5c;letter-spacing:0;text-transform:none}.zrv .wzr .wzs b{color:#0b3d5c}.zrv .wzr .wzx{position:static;width:30px;height:30px;border-radius:10px;border:0;background:#fff;color:#0b3d5c;box-shadow:0 2px 8px rgba(11,61,92,.18)}.zrv .wzpath{display:flex;align-items:center;margin:14px 6px 0}.zrv .wzpath b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px Inter,sans-serif;background:#d4e6f3;color:#fff;flex:none}.zrv .wzpath b.on{background:linear-gradient(135deg,#1e90cf,#0b5d8f);box-shadow:0 4px 12px rgba(19,128,184,.45)}.zrv .wzpath b.done{background:#25b46a}.zrv .wzpath i{flex:1;height:5px;border-radius:5px;background:#d4e6f3;margin:0 4px}.zrv .wzpath i.on{background:linear-gradient(90deg,#25b46a,#1380b8)}.zrv .wzhero{position:relative;margin-top:16px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#1380b8,#0b3d5c);color:#fff;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.zrv .wzhero::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}.zrv .wzhero .wzt{position:relative;z-index:1;min-width:0}.zrv .wzhero h2{margin:0;font:800 20px/1.3 Inter,"Noto Sans Malayalam",sans-serif;color:#fff}.zrv .wzhero p{margin:5px 0 0;font:600 12.5px Inter,"Noto Sans Malayalam",sans-serif;color:#cfe6f5}.zrv .wzhero .wze{font-size:46px;line-height:1;flex:none;position:relative;z-index:1}' +
+    '.zrv .wzq.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:0}.zrv .wzq.ex button.qx{display:flex;align-items:center;gap:8px;padding:11px 10px;border-radius:18px;border:2.5px solid transparent;background:var(--tb,#eef6fb);color:#0b3d5c;font:800 13px Inter,"Noto Sans Malayalam",sans-serif;text-align:left}.zrv .wzq.ex button.qx i{font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 8px rgba(11,61,92,.1)}.zrv .wzq.ex button.qx.s{border-color:#1380b8;box-shadow:0 6px 14px -8px rgba(19,128,184,.8)}.zrv .wzq.ex button.qx:last-child:nth-child(odd){grid-column:1/-1}.zrv .wzc .wzi{border:2px dashed #b9d8ea;background:#f6fafd;font-size:13px;padding:13px 10px}.zrv .sub{background:color-mix(in srgb,var(--ac,#1380b8) 9%,#fff)}.zrv .hg button:nth-child(1){background:#e6f7ee}.zrv .hg button:nth-child(2){background:#fff4dc}.zrv .hg button:nth-child(3){background:#e6f3fb}.zrv .mk summary{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;border:1.5px solid #1380b8;background:#e6f3fb;color:#0b5d8f;box-shadow:0 3px 0 rgba(19,128,184,.25)}.zrv .mk summary::after{content:"\\25BE";margin-left:auto;font-size:18px;line-height:1;transition:transform .2s}.zrv .mk[open] summary::after{transform:rotate(180deg)}.zrv .mk{border-top:0;padding-top:4px}.zrv .nx2{height:56px;font-size:17px;box-shadow:0 12px 24px -10px rgba(11,93,143,.75)}';
   document.head.appendChild(css);
 
   var el, tick;
@@ -150,50 +159,87 @@
   function open1() { requestAnimationFrame(function () { el.classList.add("on"); }); document.documentElement.style.overflow = "hidden"; }
   function close() { if (!el) return; clearInterval(tick); el.classList.remove("on"); document.documentElement.style.overflow = (window.ZestCornerRefresh && ZestCornerRefresh()) ? "hidden" : ""; }
 
-  /* ---------- setup ---------- */
+  /* ---------- setup (3-step wizard) ---------- */
   function setup(old) {
-    var w = shell("New revision plan", "Add each subject with its own exam date");
+    var w = shell("New revision plan", "");
+    var hd0 = el.querySelector(".hd"); if (hd0) hd0.style.setProperty("display", "none", "important");
     var p = old ? JSON.parse(JSON.stringify(old)) : { exam: "", subjects: [{ name: "", n: "", date: "", imp: [], hard: [] }], hours: 2, off: -1 };
     var subs = p.subjects.map(function (s) { return { name: s.name, n: s.n, date: s.date || "", imp: (s.imp || []).slice(), hard: (s.hard || []).slice() }; });
     if (!subs.length) subs.push({ name: "", n: "", date: "", imp: [], hard: [] });
-    var minD = iso(new Date(Date.now() + 2 * DAY));
+    var minD = iso(new Date(Date.now() + 2 * DAY)), step = 1, errMsg = "";
+    var EXQ = ["Term Exam", "Model Exam", "Public Exam", "Class Test", "Unit Test"];
+    var SQ = ["Maths", "Physics", "Chemistry", "Biology", "English", "Malayalam", "Hindi", "Social Science"];
     function chips(s, i) {
       var n = Math.min(60, Math.max(0, Math.round(+s.n || 0))); if (!n) return '';
       var h = '<div class="chl">';
       for (var c = 1; c <= n; c++) h += '<div class="chr"><span class="n">' + c + '</span><b>Ch. ' + c + '</b><button type="button" class="tb2 i' + (s.imp.indexOf(c) >= 0 ? ' on' : '') + '" data-s="' + i + '" data-c="' + c + '" data-k="imp">⭐ Important</button><button type="button" class="tb2 h' + (s.hard.indexOf(c) >= 0 ? ' on' : '') + '" data-s="' + i + '" data-c="' + c + '" data-k="hard">🔥 Tough</button></div>';
       return h + '</div><div class="lg2">🔥 Tough chapters get more time · ⭐ Important ones come again in revision</div>';
     }
+    function grab() {
+      var e = w.querySelector("#rv-ex"); if (e) p.exam = e.value.trim();
+      w.querySelectorAll(".sub").forEach(function (b, i) { subs[i].name = b.querySelector(".s-n").value.trim(); subs[i].n = b.querySelector(".s-c").value; subs[i].date = b.querySelector(".s-d").value; });
+    }
+    function validOK() { return subs.filter(function (s) { return s.name && +s.n > 0; }); }
+    function stage() {
+      var t = [["🎯", "Which exam are you preparing for?", "Tap to pick one"], ["📚", "What will you study?", "Add your subjects, chapters and exam dates"], ["⏰", "How much can you study daily?", "We'll plan your days around this"]][step - 1];
+      var dots = ""; for (var d = 1; d <= 3; d++) dots += (d > 1 ? '<i class="' + (d <= step ? 'on' : '') + '"></i>' : '') + '<b class="' + (d < step ? 'done' : d === step ? 'on' : '') + '">' + (d < step ? '✓' : d) + '</b>';
+      return '<div class="wzh2"><div class="wzr"><div class="wzs"><span>Step</span> <b>' + step + ' / 3</b></div><button type="button" class="wzx" aria-label="Close">✕</button></div><div class="wzpath">' + dots + '</div><div class="wzhero"><div class="wzt"><h2>' + t[1] + '</h2><p>' + t[2] + '</p></div><div class="wze">' + t[0] + '</div></div></div>';
+    }
+    function body1() {
+      var EI = ["📘", "📝", "🏆", "✏️", "📒"], EB = ["#e6f3fb", "#fff4dc", "#e6f7ee", "#fde8f1", "#f0eaff"];
+      return '<div class="wzc"><div class="wzq ex">' + EXQ.map(function (x, k) { return '<button type="button" class="qx' + (p.exam === x ? ' s' : '') + '" style="--tb:' + EB[k] + '"><i>' + EI[k] + '</i><span>' + x + '</span></button>'; }).join("") + '</div><input id="rv-ex" class="wzi" placeholder="If it\'s something else, write it here" value="' + esc(p.exam) + '" style="margin-top:12px"></div>';
+    }
+    function body2() {
+      var h = '<div class="wzc2">';
+      subs.forEach(function (s, i) {
+        var col = COL[i % COL.length], n = Math.min(60, Math.max(0, Math.round(+s.n || 0)));
+        h += '<div class="sub" data-i="' + i + '" style="--ac:' + col + '"><div class="sbh"><span class="sbn" style="background:' + col + '">' + (i + 1) + '</span><b class="sbt">' + (s.name ? esc(s.name) : 'New subject') + '</b>' + (subs.length > 1 ? '<button class="x" type="button" aria-label="Remove">✕</button>' : '') + '</div>' +
+          '<label>SUBJECT</label><input class="s-n" placeholder="e.g. Maths" value="' + esc(s.name) + '">' +
+          (s.name ? '' : '<div class="wzq sm">' + SQ.map(function (x) { return '<button type="button" class="qs">' + x + '</button>'; }).join("") + '</div>') +
+          '<div class="row2"><div><label>CHAPTERS</label><div class="stp"><button type="button" class="mn" aria-label="Less">−</button><input class="s-c" type="number" inputmode="numeric" min="1" max="60" placeholder="0" value="' + esc(s.n) + '"><button type="button" class="pl" aria-label="More">+</button></div></div>' +
+          '<div style="flex:1.2"><label>📅 EXAM DATE</label><input class="s-d" type="date" min="' + minD + '" value="' + esc(s.date) + '"></div></div>' +
+          (n ? '<details class="mk"' + ((s.imp.length || s.hard.length) ? ' open' : '') + '><summary>⭐ Mark important &amp; tough chapters (optional)</summary>' + chips(s, i) + '</details>' : '') + '</div>';
+      });
+      return h + '<button class="add" type="button" id="rv-add">＋ Add subject</button></div>';
+    }
+    function body3() {
+      var H = [[1, "🌱", "Light"], [2, "🌿", "Balanced"], [3, "🌳", "Focused"]], ok = validOK(), ch = ok.reduce(function (a, s) { return a + Math.round(+s.n); }, 0);
+      var first = ok.map(function (s) { return s.date; }).filter(Boolean).sort()[0], dl = first ? Math.max(0, dd(todayK(), first)) : 0;
+      return '<div class="wzc"><div class="hg" id="rv-h">' + H.map(function (x) { return '<button type="button" data-h="' + x[0] + '"' + (p.hours === x[0] ? ' class="on"' : '') + '><em>' + x[1] + '</em><b>' + x[0] + ' <span>' + (x[0] > 1 ? 'hrs' : 'hr') + '</span></b><small>' + x[2] + '</small></button>'; }).join("") +
+        '<div class="own' + ([1, 2, 3].indexOf(p.hours) < 0 ? ' on' : '') + '"><em>✏️</em><input id="rv-hc" type="number" inputmode="numeric" min="1" max="12" placeholder="0" value="' + ([1, 2, 3].indexOf(p.hours) < 0 ? p.hours : '') + '"><small>hrs</small></div></div>' +
+        '<label style="margin-top:18px">DAY OFF (optional)</label><div class="ch" id="rv-o">' + [-1, 0, 6].map(function (o) { return '<button type="button" data-o="' + o + '"' + (p.off === o ? ' class="on"' : '') + '>' + (o < 0 ? 'None' : DN[o].slice(0, 3)) + '</button>'; }).join("") + '<div class="own2' + ([1, 2, 3, 4, 5].indexOf(p.off) >= 0 ? ' on' : '') + '"><select id="rv-oc"><option value="">Other</option>' + [1, 2, 3, 4, 5].map(function (o) { return '<option value="' + o + '"' + (p.off === o ? ' selected' : '') + '>' + DN[o] + '</option>'; }).join("") + '</select></div></div></div>' +
+        '<div class="wzc sum"><h5>Your plan at a glance</h5><div class="st3"><div><b>' + ok.length + '</b><small>Subjects</small></div><div><b>' + ch + '</b><small>Chapters</small></div><div><b>' + (first ? dl : '–') + '</b><small>Days to first exam</small></div></div></div>';
+    }
     function draw() {
-      w.innerHTML =
-        '<div class="bx"><h5>1 · Exam</h5><label>EXAM NAME</label><input id="rv-ex" placeholder="e.g. SSLC Model Exam" value="' + esc(p.exam) + '"></div>' +
-        '<div class="bx"><h5>2 · Subjects, exam dates & chapters</h5>' + subs.map(function (s, i) {
-          return '<div class="sub" data-i="' + i + '">' + (subs.length > 1 ? '<button class="x" aria-label="Remove">✕</button>' : '') +
-            '<div class="row"><div style="flex:2"><label>SUBJECT</label><input class="s-n" placeholder="e.g. Maths" value="' + esc(s.name) + '"></div><div><label>CHAPTERS</label><input class="s-c" type="number" inputmode="numeric" min="1" max="60" placeholder="6" value="' + esc(s.n) + '"></div></div>' +
-            '<label>📅 EXAM DATE FOR THIS SUBJECT</label><input class="s-d" type="date" min="' + minD + '" value="' + esc(s.date) + '">' + chips(s, i) + '</div>';
-        }).join("") + '<button class="add" id="rv-add">＋ Add subject</button></div>' +
-        '<div class="bx"><h5>3 · Study time per day</h5><div class="ch" id="rv-h">' + [1, 2, 3].map(function (h) { return '<button data-h="' + h + '"' + (p.hours === h ? ' class="on"' : '') + '>' + h + (h > 1 ? ' hrs' : ' hr') + '</button>'; }).join("") + '<div class="own' + ([1, 2, 3].indexOf(p.hours) < 0 ? ' on' : '') + '"><input id="rv-hc" type="number" inputmode="numeric" min="1" max="12" placeholder="Other" value="' + ([1, 2, 3].indexOf(p.hours) < 0 ? p.hours : '') + '"><span>hrs</span></div></div>' +
-        '<label style="margin-top:14px">DAY OFF (optional)</label><div class="ch" id="rv-o">' + [-1, 0, 6].map(function (o) { return '<button data-o="' + o + '"' + (p.off === o ? ' class="on"' : '') + '>' + (o < 0 ? 'None' : DN[o].slice(0, 3)) + '</button>'; }).join("") + '<div class="own' + ([1, 2, 3, 4, 5].indexOf(p.off) >= 0 ? ' on' : '') + '"><select id="rv-oc"><option value="">Other</option>' + [1, 2, 3, 4, 5].map(function (o) { return '<option value="' + o + '"' + (p.off === o ? ' selected' : '') + '>' + DN[o].slice(0, 3) + '</option>'; }).join("") + '</select><span>▾</span></div></div></div>' +
-        '<div class="err" id="rv-err"></div><button class="go" id="rv-go">✨ Make my plan</button>';
-      function grab() {
-        p.exam = w.querySelector("#rv-ex").value.trim();
-        w.querySelectorAll(".sub").forEach(function (b, i) { subs[i].name = b.querySelector(".s-n").value.trim(); subs[i].n = b.querySelector(".s-c").value; subs[i].date = b.querySelector(".s-d").value; });
-      }
+      var y = el.scrollTop;
+      w.innerHTML = stage() + (step === 1 ? body1() : step === 2 ? body2() : body3()) +
+        '<div class="err" id="rv-err">' + errMsg + '</div><div class="wzb">' + (step > 1 ? '<button type="button" class="bk2" id="rv-bk">‹ Back</button>' : '') + '<button type="button" class="nx2" id="rv-go">' + (step < 3 ? 'Next ›' : '✨ Make my plan') + '</button></div>';
+      el.scrollTop = y; errMsg = "";
+      w.querySelector(".wzx").onclick = close;
+      var bk = w.querySelector("#rv-bk"); if (bk) bk.onclick = function () { grab(); step--; draw(); el.scrollTop = 0; };
+      w.querySelectorAll(".qx").forEach(function (b) { b.onclick = function () { w.querySelector("#rv-ex").value = b.querySelector("span").textContent.trim(); w.querySelectorAll(".qx").forEach(function (o) { o.classList.toggle("s", o === b); }); }; });
+      w.querySelectorAll(".qs").forEach(function (b) { b.onclick = function () { grab(); var i = +b.closest(".sub").dataset.i; subs[i].name = b.textContent; draw(); }; });
+      w.querySelectorAll(".s-n").forEach(function (inp) { inp.oninput = function () { var t = inp.closest(".sub").querySelector(".sbt"); t.textContent = inp.value.trim() || "New subject"; }; });
       w.querySelectorAll(".s-c").forEach(function (inp) { inp.onchange = function () { grab(); draw(); }; });
+      w.querySelectorAll(".stp button").forEach(function (b) { b.onclick = function () { grab(); var i = +b.closest(".sub").dataset.i, v = Math.round(+subs[i].n || 0) + (b.classList.contains("pl") ? 1 : -1); subs[i].n = String(Math.min(60, Math.max(0, v)) || ""); draw(); }; });
       w.querySelectorAll(".tb2").forEach(function (b) { b.onclick = function () { grab(); var s = subs[+b.dataset.s], a = s[b.dataset.k], c = +b.dataset.c, x = a.indexOf(c); if (x >= 0) a.splice(x, 1); else a.push(c); b.classList.toggle("on"); }; });
-      w.querySelector("#rv-add").onclick = function () { grab(); subs.push({ name: "", n: "", date: "", imp: [], hard: [] }); draw(); };
-      w.querySelectorAll(".sub .x").forEach(function (b) { b.onclick = function () { grab(); subs.splice(+b.parentNode.dataset.i, 1); draw(); }; });
-      w.querySelectorAll("#rv-h button").forEach(function (b) { b.onclick = function () { grab(); p.hours = +b.dataset.h; draw(); }; });
-      w.querySelectorAll("#rv-o button").forEach(function (b) { b.onclick = function () { grab(); p.off = +b.dataset.o; draw(); }; });
-      var hc = w.querySelector("#rv-hc"); hc.oninput = function () { var v = Math.round(+hc.value); if (v >= 1 && v <= 12) { p.hours = v; w.querySelectorAll("#rv-h button").forEach(function (b) { b.classList.remove("on"); }); hc.parentNode.classList.add("on"); } };
-      w.querySelector("#rv-oc").onchange = function () { grab(); var v = this.value; if (v !== "") p.off = +v; draw(); };
+      var ad = w.querySelector("#rv-add"); if (ad) ad.onclick = function () { grab(); subs.push({ name: "", n: "", date: "", imp: [], hard: [] }); draw(); setTimeout(function () { var l = w.querySelectorAll(".sub"); l[l.length - 1].scrollIntoView({ behavior: "smooth", block: "center" }); }, 50); };
+      w.querySelectorAll(".sub .x").forEach(function (b) { b.onclick = function () { grab(); subs.splice(+b.closest(".sub").dataset.i, 1); draw(); }; });
+      w.querySelectorAll("#rv-h button").forEach(function (b) { b.onclick = function () { p.hours = +b.dataset.h; draw(); }; });
+      w.querySelectorAll("#rv-o button").forEach(function (b) { b.onclick = function () { p.off = +b.dataset.o; draw(); }; });
+      var hc = w.querySelector("#rv-hc"); if (hc) hc.oninput = function () { var v = Math.round(+hc.value); if (v >= 1 && v <= 12) { p.hours = v; w.querySelectorAll("#rv-h button").forEach(function (b) { b.classList.remove("on"); }); hc.parentNode.classList.add("on"); } };
+      var oc = w.querySelector("#rv-oc"); if (oc) oc.onchange = function () { var v = this.value; if (v !== "") p.off = +v; draw(); };
       w.querySelector("#rv-go").onclick = function () {
         grab();
-        var err = w.querySelector("#rv-err"), tk = todayK();
-        var ok = subs.filter(function (s) { return s.name && +s.n > 0; });
-        if (!p.exam) { err.textContent = "Please enter the exam name"; return; }
-        if (!ok.length) { err.textContent = "Add at least one subject with number of chapters"; return; }
-        var bad = ok.filter(function (s) { return !s.date || s.date <= tk; })[0];
-        if (bad) { err.textContent = "Please choose a future exam date for " + bad.name; return; }
+        var tk = todayK();
+        if (step === 1) { if (!p.exam) { errMsg = "Please enter the exam name"; draw(); return; } step = 2; draw(); el.scrollTop = 0; return; }
+        var ok = validOK();
+        if (step === 2) {
+          if (!ok.length) { errMsg = "Add at least one subject with number of chapters"; draw(); return; }
+          var bad = ok.filter(function (s) { return !s.date || s.date <= tk; })[0];
+          if (bad) { errMsg = "Please choose a future exam date for " + bad.name; draw(); return; }
+          step = 3; draw(); el.scrollTop = 0; return;
+        }
         var plan = {
           v: 2, exam: p.exam, hours: p.hours, off: p.off, created: (old && old.created) || tk,
           done: (old && old.done) || {}, part: (old && old.part) || {}, skip: (old && old.skip) || {}, pull: (old && old.pull) || {}, notes: (old && old.notes) || [],
