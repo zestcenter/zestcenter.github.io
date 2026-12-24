@@ -749,7 +749,7 @@
     };
     /* ZEST page */
     var vz = document.createElement("div"); vz.className = "zview"; vz.id = "zv-zest";
-    vz.innerHTML = hero("/img/photo/zest.webp?v=1", "ZEST for Peace", T("നാട് വളരാൻ നാടിനൊപ്പം", "Growing together with our village"));
+    vz.innerHTML = hero("/img/photo/zest.webp?v=2", "ZEST for Peace", T("നാട് വളരാൻ നാടിനൊപ്പം", "Growing together with our village"));
     after(vz);
     /* ME page */
     var vm = document.createElement("div"); vm.className = "zview"; vm.id = "zv-me";
