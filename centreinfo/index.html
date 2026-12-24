@@ -565,12 +565,14 @@ function jump(){
   const m = location.hash.match(/^#p-([\w-]+)/); if(!m) return;
   const el = document.getElementById('p-' + m[1]); if(!el) return;
   jumped = true;
+  const sc = el.closest('.fsec');
+  if(sc && sc.hidden){ const kk = {'sec-week':'week','sec-programs':'program','sec-info':'info','sec-jobs':'job'}[sc.id], ch = kk && document.querySelector('.zsc .z3c[data-k="' + kk + '"]'); if(ch) ch.click(); }
   requestAnimationFrame(() => setTimeout(() => {
     const b = el.querySelector('.more');
     if(b && !b.hidden && !b.dataset.open) b.click();
     el.scrollIntoView({behavior:'smooth', block:'start'});
     el.classList.add('hl');
-  }, 120));
+  }, 300));
 }
 /* builds the picture that is shared: poster with a ZEST logo strip, or a branded title card */
 /* builds the picture that is shared: the post inside the ZEST frame (share-frame.jpg) */
@@ -763,7 +765,7 @@ fromHash();var tries=0,iv=setInterval(function(){var h=location.hash.slice(1);if
 var hi=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){var off=[].filter.call(chips,function(x){return!x.classList.contains('on')});if(!off.length)return;var c=off[hi++%off.length];c.classList.add('hv');setTimeout(function(){c.classList.remove('hv')},900)},1300);
 })();
 </script>
-<script src="/notify.js?v=48" defer></script>
+<script src="/notify.js?v=52" defer></script>
 <script src="/popup.js?v=9" defer></script>
 <script src="/drawer.js?v=92" defer></script><script src="/app.js?v=211" defer></script><script src="/web.js?v=21" defer></script>
 </body>
