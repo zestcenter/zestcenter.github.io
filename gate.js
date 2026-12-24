@@ -81,7 +81,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       /* older iPhones (below iOS 16.4) cannot get notifications: tell them once how to fix it */
       if (IOS && !get("zestIosOld")) setTimeout(function () {
         if (document.getElementById("zgate")) return;
-        var ml = (get("zestLang") || "en") === "ml", tip = document.createElement("div"); tip.className = "zn-box";
+        var ml = (get("zestLang") || "ml") === "ml", tip = document.createElement("div"); tip.className = "zn-box";
         tip.setAttribute("style", "position:fixed;left:.75rem;right:.75rem;bottom:calc(5.6rem + env(safe-area-inset-bottom));z-index:10050;max-width:26rem;margin:0 auto;padding:1rem;border-radius:1.1rem;background:#fff;border:1px solid #d3e7f3;box-shadow:0 .8rem 2rem -.6rem rgba(11,61,92,.35);font:500 .85rem/1.5 Inter,'Noto Sans Malayalam',sans-serif;color:#33434d");
         tip.innerHTML = '<b style="display:block;font-size:.95rem;color:#1c2a32;margin-bottom:.3rem">🔔 ' + (ml ? "നോട്ടിഫിക്കേഷൻ കിട്ടാൻ" : "To get notifications") + '</b>' + (ml ? "ഈ iPhone-ൽ നോട്ടിഫിക്കേഷൻ ലഭിക്കാൻ iOS അപ്ഡേറ്റ് ചെയ്യണം (16.4 അല്ലെങ്കിൽ പുതിയത്): Settings → General → Software Update." : "Update this iPhone to iOS 16.4 or later to get notifications: Settings → General → Software Update.") + '<button type="button" style="display:block;width:100%;margin-top:.7rem;min-height:2.6rem;border:0;border-radius:999px;background:#eef6fb;color:#0b5d8f;font:700 .82rem Inter,sans-serif">OK</button>';
         tip.querySelector("button").onclick = function () { set("zestIosOld", "1"); tip.remove(); };
@@ -144,6 +144,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".zg-eye"); if (!b) return; var i = b.parentNode.querySelector("input"); i.type = i.type === "password" ? "text" : "password"; b.classList.toggle("on", i.type === "text"); });
   var css = "html.zg-lock body>*:not(#zgate){display:none!important}" +
+    ".zg-hp{margin-top:.2rem;font-size:.82rem;color:#0b6aa3}.zg-hl{margin:.2rem 0 .6rem;padding:.7rem;border:1.5px solid #e1ecf4;border-radius:1rem;background:#f4f9fd}.zg-hl[hidden]{display:none}.zg-hl p{margin:0 0 .5rem;font:500 .8rem/1.4 Inter,'Noto Sans Malayalam',sans-serif;color:#4a6577;text-align:center}.zg-hb{display:block;width:100%;margin:.3rem 0;padding:.65rem .8rem;border:1.5px solid #cfe3f0;border-radius:.9rem;background:#fff;color:#0b2a3d;font:700 .86rem/1.3 Inter,'Noto Sans Malayalam',sans-serif;text-align:left;cursor:pointer}.zg-hb:active{background:#e8f4fb}" +
     "#zgate{position:fixed;inset:0;z-index:9999;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#fff;font-family:Inter,'Noto Sans Malayalam',system-ui,sans-serif;color:#0b2a3d;padding:0 1.3rem calc(.4rem + env(safe-area-inset-bottom))}" +
     "#zgate:before{display:none;content:'';position:fixed;left:50%;top:-14rem;width:34rem;height:26rem;margin-left:-17rem;border-radius:50%;background:radial-gradient(ellipse at center,rgba(63,167,214,.26),rgba(63,167,214,.08) 55%,transparent 72%);pointer-events:none;animation:zgF 14s ease-in-out infinite alternate}" +
     "#zgate:after{content:'';position:fixed;right:-9rem;bottom:-9rem;width:20rem;height:20rem;border-radius:50%;background:radial-gradient(circle,rgba(255,196,77,.2),transparent 68%);pointer-events:none}" +
@@ -327,14 +328,15 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       fld("🔑", L("Password", "പാസ്‌വേഡ്"), '<input name="p" type="password" autocomplete="current-password" required><button type="button" class="zg-eye" aria-label="Show password">👁</button>', 1) +
       '<p class="zg-e" id="zgLogE" hidden></p>' +
       '<button class="zg-b" type="submit" id="zgLogB">LOGIN</button>' +
-      '<button type="button" class="zg-l" id="zgFg">' + L("Forgot login?", "ലോഗിൻ മറന്നോ?") + "</button>" +
+      '<button type="button" class="zg-l" id="zgFg">' + L("Forgot password?", "പാസ്‌വേഡ് മറന്നോ?") + "</button>" +
       '<div class="zg-sw"><span>' + L("New to ZEST?", "ZEST-ൽ പുതിയതാണോ?") + '</span><button type="button" class="zg-l" id="zgToReg">' + L("Register", "രജിസ്റ്റർ ചെയ്യുക") + "</button></div></form>" +
       '<form class="zg-f zg-lp" id="zgRec" hidden novalidate>' + LHERO() +
-      '<div class="zg-intro"><b>' + L("Account recovery", "ലോഗിൻ വിവരങ്ങൾ വീണ്ടെടുക്കുക") + "</b><span>" + L("Enter your registered WhatsApp number.", "രജിസ്റ്റർ ചെയ്ത വാട്സ്ആപ്പ് നമ്പർ നൽകുക.") + "</span></div>" +
+      '<div class="zg-intro"><b>' + L("Forgot password", "പാസ്‌വേഡ് മറന്നോ") + "</b><span>" + L("Enter your registered name and WhatsApp number. ZEST will send you a new password on WhatsApp.", "രജിസ്റ്റർ ചെയ്ത പേരും WhatsApp നമ്പറും നൽകുക. ZEST പുതിയ പാസ്‌വേഡ് WhatsApp-ൽ അയച്ചു തരും.") + "</span></div>" +
+      fld("🙂", L("Registered name", "രജിസ്റ്റർ ചെയ്ത പേര്"), '<input name="n" type="text" autocomplete="name" required maxlength="80">', 1) +
       fld("📱", L("Registered WhatsApp number", "രജിസ്റ്റർ ചെയ്ത വാട്സ്ആപ്പ് നമ്പർ"), '<input name="w" type="tel" inputmode="tel" autocomplete="tel" required>', 1) +
       '<p class="zg-e" id="zgRecE" hidden></p>' +
       '<div class="zg-cr" id="zgRecR" hidden></div>' +
-      '<button class="zg-b" type="submit" id="zgRecB">SHOW MY LOGIN</button>' +
+      '<button class="zg-b" type="submit" id="zgRecB">SUBMIT</button>' +
       '<button type="button" class="zg-l" id="zgBack">← ' + L("Back to login", "ലോഗിനിലേക്ക് മടങ്ങാം") + "</button></form>" +
       "</div></div></div>";
     document.body.appendChild(g);
@@ -389,23 +391,15 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     g.querySelector("#zgBack").addEventListener("click", function () { tab(2); });
     rec.addEventListener("submit", function (e) {
       e.preventDefault();
-      var E = g.querySelector("#zgRecE"), R = g.querySelector("#zgRecR"), B = g.querySelector("#zgRecB"), d = digits(rec.elements.w.value);
+      var E = g.querySelector("#zgRecE"), R = g.querySelector("#zgRecR"), B = g.querySelector("#zgRecB"), d = digits(rec.elements.w.value), nm = rec.elements.n.value.trim();
       R.hidden = true;
+      if (!nm) { err(E, "രജിസ്റ്റർ ചെയ്ത പേര് നൽകുക. (Enter your registered name.)"); return; }
       if (d.length < 10) { err(E, "ശരിയായ WhatsApp നമ്പർ നൽകുക. (Enter a valid WhatsApp number.)"); return; }
-      if (!navigator.onLine) { err(E, "Internet connection ആവശ്യമാണ്. (Please connect to the internet.)"); return; }
-      err(E, ""); B.disabled = true; B.textContent = "CHECKING…";
-      rpc("zest_recover", { p_whatsapp: rec.elements.w.value })
-        .then(function (name) {
-          B.disabled = false; B.textContent = "SHOW MY LOGIN";
-          if (!name) { err(E, "ഈ നമ്പറിൽ registration കണ്ടെത്തിയില്ല. REGISTER ചെയ്യുക. (No registration found for this number.)"); return; }
-          var pass = "Zest@" + d.slice(-4);
-          R.innerHTML = '<div><span>Username</span><b>' + esc(name) + '</b></div><div><span>Password</span><b>' + esc(pass) + '</b></div>';
-          R.hidden = false;
-          log.elements.u.value = name; log.elements.p.value = pass;
-          B.textContent = "LOGIN NOW"; B.type = "button";
-          B.onclick = function () { unlock(name); };
-        })
-        .catch(function () { B.disabled = false; B.textContent = "SHOW MY LOGIN"; err(E, "വീണ്ടും ശ്രമിക്കുക. (Please try again.)"); });
+      err(E, "");
+      var t = "ZEST App – പാസ്‌വേഡ് മറന്നുപോയി / Forgot password\n\nപാസ്‌വേഡ് മറന്നുപോയി, പുതിയത് ലഭിക്കണം.\n(I forgot my password. I need a new one.)\n\nപേര് / Name: " + nm + "\nരജിസ്റ്റർ ചെയ്ത നമ്പർ / Registered number: " + rec.elements.w.value.trim();
+      window.open("https://wa.me/918921369102?text=" + encodeURIComponent(t), "_blank");
+      R.innerHTML = "<div><b>✓ " + L("Request sent. ZEST will reply with a new password on WhatsApp.", "അഭ്യർത്ഥന അയച്ചു. ZEST പുതിയ പാസ്‌വേഡ് WhatsApp-ൽ അയച്ചു തരും.") + "</b></div>";
+      R.hidden = false;
     });
 
     function err(el, m) { m = msg(m); el.textContent = m; el.hidden = !m; }
@@ -420,8 +414,9 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       if (window.zConsent && !zConsent.ok(reg)) { err(E, ""); return; }
       if (!navigator.onLine) { err(E, "Internet connection ആവശ്യമാണ്. (Please connect to the internet.)"); return; }
       err(E, ""); B.disabled = true; B.textContent = "SENDING…";
-      rpc("zest_register", { p_name: name, p_house: "", p_age: "", p_class: "", p_whatsapp: f.wa.value, p_club: "", p_feedback: "" }) /* login only – the form details go to the Google Sheet */
-        .then(function () {
+      rpc("zest_register2", { p_name: name, p_whatsapp: f.wa.value }) /* login only – the form details go to the Google Sheet; the server makes a private random password for this person */
+        .then(function (pw) {
+          if (!pw && !TESTING) { B.disabled = false; B.textContent = "SUBMIT"; err(E, "ഈ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്. LOGIN → 'ലോഗിൻ മറന്നോ?' ഉപയോഗിക്കുക. (This number is already registered – use LOGIN → Forgot login.)"); return; }
           try {
             var fd = new FormData();
             fd.append("entry.1632416990", name); fd.append("entry.1816773413", f.house.value.trim()); fd.append("entry.678258537", f.age.value.trim());
@@ -429,7 +424,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
             fetch(GFORM, { method: "POST", mode: "no-cors", body: fd }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, "Blood group": f.blood.value, Comments: f.fb.value });
           } catch (x) {}
           set("zestUser", name);
-          if (TESTING) unlock(name); else done(name, "Zest@" + d.slice(-4), waNum(f.wa.value));
+          if (TESTING || !pw) unlock(name); else done(name, pw, waNum(f.wa.value));
         })
         .catch(function () {
           if (TESTING && navigator.onLine) { /* e.g. number already registered – testers still get in; details still go to the Google Sheet */
@@ -444,7 +439,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       card.innerHTML = '<div class="zg-f"><div class="zg-chk">✓</div><p class="zg-ok">' + L("Registration complete", "രജിസ്ട്രേഷൻ പൂർത്തിയായി") + '</p>' +
         '<div class="zg-cr"><div><span>Username</span><b>' + esc(name) + "</b></div><div><span>Password</span><b>" + esc(pass) + "</b></div></div>" +
         '<button type="button" class="zg-b" id="zgGo">Open Zest App</button>' +
-        '<p class="zg-n" style="text-align:center">You stay logged in on this phone.</p>' +
+        '<p class="zg-n" style="text-align:center"><b>' + L("Write this password down or take a screenshot – it is shown only once.", "ഈ പാസ്‌വേഡ് എഴുതി സൂക്ഷിക്കുക അല്ലെങ്കിൽ സ്ക്രീൻഷോട്ട് എടുക്കുക – ഇത് ഒരിക്കൽ മാത്രമേ കാണിക്കൂ.") + '</b></p><p class="zg-n" style="text-align:center">' + L("You stay logged in on this phone.", "ഈ ഫോണിൽ നിങ്ങൾ ലോഗിൻ ആയി തുടരും.") + '</p>' +
         '<a class="zg-l" id="zgWa" href="https://wa.me/' + num + "?text=" + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Save login details to my WhatsApp (optional)</a></div>';
       card.querySelector("#zgGo").addEventListener("click", function () { unlock(name); });
     }

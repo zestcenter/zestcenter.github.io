@@ -93,7 +93,7 @@
             : fld("how", T("എങ്ങനെ കൊടുക്കാം", "How will you give"), sel("how", [["full", T("പൂർണമായും കൊടുക്കാം", "Give it away")], ["lend", T("കുറച്ച് ദിവസത്തേക്ക് കൊടുക്കാം", "Lend for a few days")]]))) +
       '</div><div class="ntb">' + (need ? '<p>🔍 ' + T("ലഭിക്കുന്ന ഉപകരണങ്ങൾ പൂർണമായും പരിശോധിച്ചതിന് ശേഷം മാത്രം കൈപ്പറ്റുക.", "Check the equipment fully before you accept it.") + '</p>' : '') +
       '<p>💚 ' + T("Zest App-ലൂടെയുള്ള ഈ കൈമാറ്റം തീർത്തും സൗജന്യമായിരിക്കും.", "This exchange through the Zest App is completely free.") + '</p></div>' +
-      '<button type="button" class="go eqg">' + WA + (need ? T("ZEST CENTRE-ൽ അന്വേഷിക്കാം", "Ask ZEST Centre") : T("ZEST CENTRE-ൽ അറിയിക്കാം", "Tell ZEST Centre")) + '</button>' +
+      (window.zConsent ? zConsent.box(ML ? "ml" : "en") : '') + '<button type="button" class="go eqg">' + WA + (need ? T("ZEST CENTRE-ൽ അന്വേഷിക്കാം", "Ask ZEST Centre") : T("ZEST CENTRE-ൽ അറിയിക്കാം", "Tell ZEST Centre")) + '</button>' +
       '';
   }
   var SVC = "eq", DRV = { veh: "", days: [], tm: [] };
@@ -116,7 +116,7 @@
               '<div class="lb">' + T("സമയം", "Time") + '</div>' + chips("tm", [["mor", T("രാവിലെ", "Morning")], ["noon", T("ഉച്ചയ്ക്ക്", "Afternoon")], ["eve", T("വൈകുന്നേരം", "Evening")]], 1)) +
       '</div><div class="ntb"><p>💚 ' + (need ? T("ZEST അടുത്തുള്ള ഒരു വളണ്ടിയർ ഡ്രൈവറെ ഏർപ്പാടാക്കും.", "ZEST will arrange a volunteer driver near you.") : T("അടുത്തുള്ള ആവശ്യം വന്നാൽ ZEST നിങ്ങളെ വിളിക്കും.", "ZEST will call you when someone nearby needs a ride.")) + '</p>' +
       '<p>⛽ ' + (need ? T("ഇന്ധന ചെലവ് ഡ്രൈവറുമായി സംസാരിച്ച് തീരുമാനിക്കാം.", "Fuel cost can be agreed with the driver.") : T("ഇന്ധന ചെലവ് യാത്രക്കാരുമായി സംസാരിച്ച് തീരുമാനിക്കാം.", "Fuel cost can be agreed with the passenger.")) + '</p></div>' +
-      '<button type="button" class="go eqg drg">' + WA + T("സബ്മിറ്റ്", "Submit") + '</button>' +
+      (window.zConsent ? zConsent.box(ML ? "ml" : "en") : '') + '<button type="button" class="go eqg drg">' + WA + T("സബ്മിറ്റ്", "Submit") + '</button>' +
       '';
   }
   function drvWire(w, tab) {
@@ -130,7 +130,7 @@
       var bad = null;
       w.querySelectorAll(".f input").forEach(function (el) { var v = (el.value || "").trim(), ok = !!v; if (ok && el.name === "m") ok = v.replace(/\D/g, "").length >= 10; if (!ok) { el.classList.add("inv"); bad = bad || el; } });
       if (!need && !DRV.veh) { var vg = w.querySelector('.zdc[data-k="veh"]'); vg.classList.add("inv"); bad = bad || vg; }
-      if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); toast(T("എല്ലാ വിവരങ്ങളും പൂരിപ്പിക്കൂ", "Please fill in all the details")); return; }
+      if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); toast(T("എല്ലാ വിവരങ്ങളും പൂരിപ്പിക്കൂ", "Please fill in all the details")); return; } if (window.zConsent && !zConsent.ok(w)) return;
       var DL = { mon: T("തിങ്കൾ", "Mon"), tue: T("ചൊവ്വ", "Tue"), wed: T("ബുധൻ", "Wed"), thu: T("വ്യാഴം", "Thu"), fri: T("വെള്ളി", "Fri"), sat: T("ശനി", "Sat"), sun: T("ഞായർ", "Sun"), emg: T("അടിയന്തരം", "Emergency"), mor: T("രാവിലെ", "Morning"), noon: T("ഉച്ചയ്ക്ക്", "Afternoon"), eve: T("വൈകുന്നേരം", "Evening"), car: T("കാർ", "Car"), auto: T("ഓട്ടോ", "Auto"), bike: T("ബൈക്ക്", "Bike") };
       function lj(a) { return (a || []).map(function (k) { return DL[k] || k; }).join(", "); }
       var who = "\n\n🙂 " + T("പേര്", "Name") + ": " + VAL.n + "\n🏠 " + T("വീട്ടുപേര്", "House") + ": " + VAL.h + "\n📱 " + T("മൊബൈൽ", "Mobile") + ": " + VAL.m;
@@ -158,7 +158,7 @@
       w.querySelectorAll(".f input,.f select").forEach(function (el) { if (el.closest("[hidden]")) return; var v = (el.value || "").trim(), ok = !!v;
         if (ok && el.name === "m") ok = v.replace(/\D/g, "").length >= 10; if (ok && el.name === "dd") ok = +v > 0;
         if (!ok) { el.classList.add("inv"); bad = bad || el; } });
-      if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); toast(T("എല്ലാ വിവരങ്ങളും പൂരിപ്പിക്കൂ", "Please fill in all the details")); return; }
+      if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); toast(T("എല്ലാ വിവരങ്ങളും പൂരിപ്പിക്കൂ", "Please fill in all the details")); return; } if (window.zConsent && !zConsent.ok(w)) return;
       if (need && SEL[key].indexOf(last) > -1 && VAL.othN && EXTRA.indexOf(VAL.othN.trim()) < 0) { EXTRA.push(VAL.othN.trim()); try { localStorage.setItem("zestEqExtra", JSON.stringify(EXTRA)); } catch (e) {} }
       var all = eqItems(need), names = SEL[key].map(function (i) { return i === last ? (VAL[need ? "othN" : "othG"] || "") : all[i][1]; }).filter(Boolean).join(", "), place = plc("p", "po");
       var who = "\n\n🙂 " + T("പേര്", "Name") + ": " + VAL.n + "\n🏠 " + T("വീട്ടുപേര്", "House") + ": " + VAL.h + "\n📍 " + T("സ്ഥലം", "Place") + ": " + place + "\n📱 " + T("മൊബൈൽ", "Mobile") + ": " + VAL.m;

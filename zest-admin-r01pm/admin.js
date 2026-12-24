@@ -110,10 +110,11 @@
       '<button type="button" data-g="blood"><i>🩸</i>ബ്ലഡ് ബാങ്ക്<small>' + D.blood.don.length + ' ദാതാക്കൾ</small>' + (nb ? '<b class="n">' + nb + '</b>' : '') + '</button>' +
       '<button type="button" data-g="eq"><i>🦽</i>മെഡിക്കൽ സപ്പോർട്ട്<small>ഉപകരണങ്ങൾ · ഡ്രൈവർ</small>' + ((ne + nd) ? '<b class="n">' + (ne + nd) + '</b>' : '') + '</button>' +
       '<button type="button" data-g="lib"><i>📚</i>ലൈബ്രറി<small>' + D.lib.books.length + ' പുസ്തകങ്ങൾ</small>' + (nl ? '<b class="n">' + nl + '</b>' : '') + '</button>' +
+      '<button type="button" data-g="pw" style="grid-column:1/-1"><i>🔑</i>ആപ്പ് ലോഗിൻ പാസ്‌വേഡ്<small>ഉപയോക്താവിന് പുതിയ പാസ്‌വേഡ് നൽകുക</small></button>' +
       '<button type="button" data-g="ai" style="grid-column:1/-1"><i>🤖</i>ZEST Ai വിവരങ്ങൾ<small>Ai-ക്ക് മാത്രം · ആപ്പിൽ കാണില്ല, ചോദിച്ചാൽ ഉത്തരം വരും</small></button></div>' +
       '<p class="dm">🧪 ബ്ലഡ് ബാങ്ക്, ഉപകരണങ്ങൾ, ലൈബ്രറി എന്നിവയിൽ ഇപ്പോൾ ഡമ്മി ഡാറ്റയാണ്</p>';
     if (window.ZestStart && ZestStart.owner()) { var tl = bd.querySelector(".tl"); if (tl) { tl.insertAdjacentHTML("beforeend", '<button type="button" id="zusb" style="grid-column:1/-1"><i>👥</i>അഡ്മിൻമാർ<small>അപേക്ഷകൾ · പാസ്‌വേഡ് · ഫോൺ റീസെറ്റ്</small></button>'); tl.querySelector("#zusb").onclick = ZestStart.users; } }
-    bd.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { var g = b.dataset.g; if (g === "gov") gov("pending"); else if (g === "blood") blood("req"); else if (g === "eq") eq("need"); else if (g === "ai") ai(); else lib("books"); }; });
+    bd.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { var g = b.dataset.g; if (g === "gov") gov("pending"); else if (g === "blood") blood("req"); else if (g === "eq") eq("need"); else if (g === "ai") ai(); else if (g === "pw") pwr(); else lib("books"); }; });
     call({ action: "ai_list" }).then(function (j) { var n = (j.items || []).length; var b = bd.querySelector('[data-g="ai"] small'); if (b && n) b.textContent = n + " വിവരങ്ങൾ · ആപ്പിൽ കാണില്ല, Ai ചാറ്റിൽ മാത്രം"; }).catch(function () {});
     call({ action: "list", status: "pending" }).then(function (j) { var n = (j.items || []).length; var b = bd.querySelector('[data-g="gov"]'); if (n && b) b.insertAdjacentHTML("beforeend", '<b class="n">' + n + '</b>'); }).catch(function () {});
   }
@@ -380,6 +381,23 @@
       var old = ac.innerHTML; ac.innerHTML = '<button type="button" class="c">റദ്ദാക്കുക</button><button type="button" class="n">🗑 ഉറപ്പാണ്, ഇല്ലാതാക്കുക</button>';
       ac.querySelector(".c").onclick = function () { ac.innerHTML = old; aiWire(cd); };
       ac.querySelector(".n").onclick = function () { this.disabled = true; this.textContent = "…"; call({ action: "ai_delete", id: cd.dataset.id }).then(function () { cd.remove(); toast("ഇല്ലാതാക്കി"); }).catch(function () { toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); }); };
+    };
+  }
+  function pwr() {
+    var bd = shell("ആപ്പ് ലോഗിൻ പാസ്‌വേഡ്", "ഉപയോക്താവ് സപ്പോർട്ടിൽ ചോദിച്ചാൽ പുതിയ പാസ്‌വേഡ് ഉണ്ടാക്കി അയക്കാം", "🔑", true);
+    bd.innerHTML = '<div class="cd new"><label><span>രജിസ്റ്റർ ചെയ്ത WhatsApp നമ്പർ *</span><input class="wn" type="tel" inputmode="tel" placeholder="10 അക്ക നമ്പർ"></label>' +
+      '<div class="ac"><button type="button" class="y">🔑 പുതിയ പാസ്‌വേഡ് ഉണ്ടാക്കുക</button></div></div><div class="rs"></div>';
+    var rs = bd.querySelector(".rs"), y = bd.querySelector(".y");
+    y.onclick = function () {
+      var n = bd.querySelector(".wn").value.trim(); if (n.replace(/\D/g, "").length < 10) { toast("ശരിയായ നമ്പർ നൽകൂ"); return; }
+      y.disabled = true; y.textContent = "…";
+      call({ action: "app_pw_reset", whatsapp: n }).then(function (j) {
+        y.disabled = false; y.textContent = "🔑 പുതിയ പാസ്‌വേഡ് ഉണ്ടാക്കുക";
+        if (!j || !j.pass) { toast("ഈ നമ്പറിൽ രജിസ്ട്രേഷൻ ഇല്ല"); return; }
+        var d = n.replace(/\D/g, ""); if (d.length === 10) d = "91" + d; else d = d.slice(-12);
+        var msg = "ZEST App login\n\nUsername: " + j.name + "\nPassword: " + j.pass + "\n\nOpen the app: https://zestforpeace.com/app/\nഈ പാസ്‌വേഡ് എഴുതി സൂക്ഷിക്കുക.";
+        rs.innerHTML = '<div class="cd"><b>Username:</b> ' + String(j.name).replace(/[<>&]/g, "") + '<br><b>Password:</b> <span style="font-size:1.2em;letter-spacing:.04em;font-weight:800">' + j.pass + '</span><div class="ac"><a class="y" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + d + "?text=" + encodeURIComponent(msg) + '">💬 WhatsApp-ൽ അയക്കുക</a></div></div>';
+      }).catch(function (e) { y.disabled = false; y.textContent = "🔑 പുതിയ പാസ്‌വേഡ് ഉണ്ടാക്കുക"; if (e.message !== "auth") toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); });
     };
   }
   function ai() {
