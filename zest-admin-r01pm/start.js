@@ -149,7 +149,7 @@
   }
 
   /* ---------- boot ---------- */
-  function loadAdmin(cb) { if (window.ZestAdmin) return cb(); var s = document.createElement("script"); s.src = "/zest-admin-r01pm/admin.js?v=13"; s.onload = cb; document.head.appendChild(s); }
+  function loadAdmin(cb) { if (window.ZestAdmin) return cb(); var s = document.createElement("script"); s.src = "/zest-admin-r01pm/admin.js?v=14"; s.onload = cb; document.head.appendChild(s); }
   function start(pin) { if (root) { root.remove(); root = null; } loadAdmin(function () { pin ? ZestAdmin.login() : ZestAdmin.open(); }); }
   function boot() {
     if (root) { root.remove(); root = null; }

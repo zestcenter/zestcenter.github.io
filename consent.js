@@ -42,7 +42,7 @@
   };
   function lang(l) {
     if (l === "ml" || l === "en") return l;
-    try { return localStorage.getItem("zestLang") === "ml" ? "ml" : "en"; } catch (e) { return "en"; }
+    try { return localStorage.getItem("zestLang") === "en" ? "en" : "ml"; } catch (e) { return "ml"; }
   }
   var css = document.createElement("style");
   css.textContent =
