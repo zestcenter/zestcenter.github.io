@@ -1077,5 +1077,10 @@
   c += P + ".zqwa>svg{width:30px!important;height:30px!important;padding:6px!important;border-radius:50%!important}";
   c += P + ".zqwa span b{font-size:12.5px!important;white-space:nowrap}";
   c += P + ".zqwa em{width:24px!important;height:24px!important}" + P + ".zqwa em svg{width:13px!important;height:13px!important}";
+  c += P + ".zqnt,.zqsg{grid-template-columns:26px minmax(0,1fr) 24px!important;column-gap:6px!important;padding:11px 9px 11px 10px!important}";
+  c += P + ".zqnt i,.zqsg i{width:26px!important;height:26px!important;border-radius:9px!important;font-size:13px!important}" + P + ".zqnt i svg{width:15px!important;height:15px!important}";
+  c += P + ".zqnt b,.zqsg b{grid-column:2/4!important;font-size:12.5px!important;overflow-wrap:normal!important;word-break:normal!important}";
+  c += P + ".zqnt small,.zqsg small{-webkit-line-clamp:3!important;font-size:10.5px!important}";
+  c += P + ".zqnt::after,.zqsg::after{width:24px!important;height:24px!important;background-size:12px!important}";
   var st = document.createElement("style"); st.id = "zme3"; st.textContent = c; document.head.appendChild(st);
 })();
