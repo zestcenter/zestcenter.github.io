@@ -417,7 +417,7 @@
     var sug = head.indexOf("💡") === 0 || /Idea|ആശയം/.test(head), TP = [
       ["ZEST PRIME / " + T("ഹോം", "Home"), /PRIME|ഹോം|Home/i], [T("സ്റ്റുഡന്റ്സ് കോർണർ", "Students Corner"), /Students|സ്റ്റുഡന്റ്സ്/i], [T("ലൈബ്രറി", "Library"), /Library|ലൈബ്രറി/i],
       [T("ബ്ലഡ് ബാങ്ക്", "Blood Bank"), /Blood|ബ്ലഡ്/i], [T("മെഡിക്കൽ സപ്പോർട്ട്", "Medical Support"), /Medical|മെഡിക്കൽ/i], [T("റിവിഷൻ പ്ലാനർ", "Revision Planner"), /Revision|റിവിഷൻ/i],
-      [T("പോക്കറ്റ് മണി", "Pocket Money"), /Pocket|പോക്കറ്റ്/i], [T("പ്രവാസി കണക്ട്", "Pravasi Connect"), /Pravasi|പ്രവാസി/i], [T("ചലഞ്ച് & വിൻ", "Challenge & Win"), /Challenge|ചലഞ്ച്/i],
+      [T("പോക്കറ്റ് മണി", "Pocket Money"), /Pocket|പോക്കറ്റ്/i], [T("പ്രവാസി കണക്ട്", "Pravasi Connect"), /Pravasi|പ്രവാസി/i], [T("ചലഞ്ച് & വിൻ", "Challenge & Win"), /Challenge|ചലഞ്ച്/i], [T("ZEST Ai", "ZEST Ai"), /ZEST Ai/i],
       [T("അറിയിപ്പുകൾ", "Notifications"), /Updates|അറിയിപ്പ്/i], [T("ആപ്പ് / ഡിസൈൻ", "App / Design"), /^$/], [T("മറ്റുള്ളവ", "Other"), /^$/]], tsel = TP.length - 1;
     if (sug) { for (var ti = 0; ti < TP.length - 2; ti++) if (TP[ti][1].test(head)) { tsel = ti; break; } if (tsel === TP.length - 1 && /Home|ഹോം/.test(head)) tsel = 0; }
     var sugH = sug ? '<label>' + T("വിഷയം", "Topic") + ' <em>*</em></label><select class="wt">' + TP.map(function (x, i) { return '<option value="' + i + '"' + (i === tsel ? " selected" : "") + '>' + x[0] + '</option>'; }).join("") + '</select>' +
