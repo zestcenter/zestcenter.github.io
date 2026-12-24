@@ -796,7 +796,7 @@
       bigc("stu", "zqs", T("എന്റെ പഠന ഇടം", "My study space"), "Students Corner", ic("cap")) +
       '<div class="zqpair"><button type="button" class="zqnt"><i>' + ic("bell") + '</i><b>' + T("അറിയിപ്പുകൾ", "Notifications") + '</b><small>' + T("Zest App അയച്ച എല്ലാ അറിയിപ്പുകളും", "Every update Zest App has sent") + '</small></button>' +
       '<button type="button" class="zqsg"><i>💡</i><b>' + T("നിർദ്ദേശങ്ങൾ", "Suggestions") + '</b><small>' + T("അഭിപ്രായങ്ങൾ പങ്കുവെക്കാം", "Share your feedback / ideas") + '</small></button></div>' +
-      '<button type="button" class="zshb zqwa">' + WAI + '<span><b>' + T("വാട്സ്ആപ്പിൽ ഷെയർ ചെയ്യാം", "Share on WhatsApp") + '</b><small>' + T("ZEST ആപ്പ് കുടുംബത്തിനും കൂട്ടുകാർക്കും", "ZEST app for family & friends") + '</small></span><em>' + ic("arr") + '</em></button>' +
+      '<button type="button" class="zshb zqwa">' + WAI + '<span><b>' + T("APP വാട്സ്ആപ്പിൽ ഷെയർ ചെയ്യാം", "Share APP on WhatsApp") + '</b><small>' + T("ZEST ആപ്പ് കുടുംബത്തിനും കൂട്ടുകാർക്കും", "ZEST app for family & friends") + '</small></span><em>' + ic("arr") + '</em></button>' +
       '</div>';
     el.querySelector(".zqnt").onclick = function () { if (window.zOpenNotifs) zOpenNotifs(); };
     el.querySelector(".zqsg").onclick = function () { zWho(T("💡 നിർദ്ദേശം", "💡 Suggestion"), ""); };
@@ -1045,7 +1045,7 @@
   c += P + ".zqd{background:#fde8ec!important;--k:#c0254a}" + P + ".zqs{background:#e6f6ee!important;--k:#12804a}";
   c += P + ".zqtx{flex:1;min-width:0}" + P + ".zqtx b{display:block;font:800 15px/1.3 " + F + ";color:var(--k)}" + P + ".zqtx small{display:block;margin-top:3px;font:600 12px/1.3 " + F + ";color:#5d7f95}";
   c += P + ".zqrw i{flex:none;width:50px;height:50px;border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--k);stroke:var(--k);font-style:normal}" + P + ".zqrw i svg{width:24px;height:24px}";
-  c += P + ".zqchips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}";
+  c += P + ".zqchips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px 0 16px}";
   c += P + ".zqch{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:#f2f7fb;text-decoration:none;color:#1380b8;stroke:#1380b8}";
   c += P + ".zqch i{display:grid;place-items:center;height:24px;font-style:normal}" + P + ".zqch i svg{width:22px;height:22px}" + P + ".zqaa{font:800 15px/1 " + F + ";color:#1380b8}";
   c += P + ".zqch>b{font:700 11px/1.2 " + F + ";color:#0b2a3d}";
@@ -1064,5 +1064,18 @@
   c += "@keyframes zqar{0%,100%{background-position:38% 50%}50%{background-position:66% 50%}}";
   c += P + ".zqnt,.zqsg{position:relative!important;grid-template-columns:34px minmax(0,1fr) 26px!important;padding-bottom:12px!important}"+P+".zqnt small,.zqsg small{grid-column:1/3!important;font-size:10.5px!important}";
   c += P + ".zqnt::after,.zqsg::after{content:\"\";grid-column:3;grid-row:2;align-self:end;justify-self:end;width:26px;height:26px;border-radius:50%;background:#e8f3fb url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231380b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E\") 50% 50%/13px no-repeat;animation:zqar 1.6s ease-in-out infinite}";
+  c += P + ".zqwa{gap:10px!important;padding:9px 12px!important;border-radius:16px!important}";
+  c += P + ".zqwa>svg{width:36px!important;height:36px!important;padding:8px!important;border-radius:11px!important}";
+  c += P + ".zqwa span b{font-size:13px!important}" + P + ".zqwa span small{font-size:10.5px!important;margin-top:1px!important}";
+  c += P + ".zqwa em{width:26px!important;height:26px!important}" + P + ".zqwa em svg{width:15px!important;height:15px!important}";
+  c += P + ".zqwa{gap:8px!important;padding:7px 10px!important;border-radius:14px!important;box-shadow:0 8px 14px -10px rgba(18,140,74,.7)!important}";
+  c += P + ".zqwa>svg{width:28px!important;height:28px!important;padding:6px!important;border-radius:9px!important}";
+  c += P + ".zqwa span small{display:none!important}" + P + ".zqwa span b{font-size:12.5px!important}";
+  c += P + ".zqwa em{width:22px!important;height:22px!important}" + P + ".zqwa em svg{width:13px!important;height:13px!important}" + P + ".zqwa::after{display:none!important}";
+  c += P + ".zqwa{width:fit-content!important;max-width:100%;margin:0 auto!important;padding:7px 8px 7px 8px!important;gap:8px!important;border-radius:999px!important;box-shadow:0 8px 16px -8px rgba(18,140,74,.75)!important}";
+  c += P + ".zqwa::after{display:none!important}" + P + ".zqwa span small{display:none!important}";
+  c += P + ".zqwa>svg{width:30px!important;height:30px!important;padding:6px!important;border-radius:50%!important}";
+  c += P + ".zqwa span b{font-size:12.5px!important;white-space:nowrap}";
+  c += P + ".zqwa em{width:24px!important;height:24px!important}" + P + ".zqwa em svg{width:13px!important;height:13px!important}";
   var st = document.createElement("style"); st.id = "zme3"; st.textContent = c; document.head.appendChild(st);
 })();
