@@ -256,8 +256,7 @@
   (function () { var on = false; function f() { var v = (window.scrollY || 0) > 10; if (v !== on) { on = v; document.documentElement.classList.toggle("zscr", v); } } addEventListener("scroll", f, { passive: true }); f(); })();
   /* notification bell in the top bar: lists every update ZEST has sent (each published post sends a phone notification) */
   (function () {
-    var ZNB = false; /* bell switched off (user, 15 Dec); set true to bring it back */
-    if (!ZNB) return;
+    var ZNB = false; /* header bell switched off (user, 15 Dec); the list itself opens from the Me tab */
     var K = "zestNotifSeen", LB = { program: [T("ZEST പ്രോഗ്രാം", "ZEST Program"), "#1380b8", '<path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>'], info: [T("അറിയിപ്പ്", "Info Centre"), "#0e49b5", '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>'], job: [T("ജോലി ഒഴിവ്", "Job Update"), "#c97a00", '<path d="M9 6V4h6v2M4 7h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM3 12h18"/>'] };
     var css = '.znb{position:relative;display:grid;place-items:center;flex:none;width:30px;height:32px;margin:0 2px;border:0;border-radius:50%;background:transparent;color:#1380b8;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}.znb svg{width:24px;height:24px;fill:currentColor;stroke:none}.znb i{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ed0101;box-shadow:0 0 0 2px #fff;display:none;font-size:0}.znb i.on{display:block}html.zapp.zscr .znb{background:transparent!important;color:#fff!important;box-shadow:none!important}html.zapp.zscr .znb i{box-shadow:0 0 0 2px #1a6fc6}html.zapp #top .wrap>.zlg,html.zapp header.zmh .zmh-w>.zlg{margin-left:auto!important}html.zapp #top .wrap>.znb,html.zapp header.zmh .zmh-w>.znb{margin:0 0 0 -2px!important;width:28px!important}html.zapp #top .wrap>.znb~.burger,html.zapp header.zmh .zmh-w>.znb~.burger,html.zapp header.zmh .zmh-w>.znb~.zmh-bg{margin-left:0!important}' +
       '#znl{position:fixed;inset:0;z-index:2147483600;background:#f3f6f9;overflow:auto;-webkit-overflow-scrolling:touch;font-family:Inter,"Noto Sans Malayalam",sans-serif;animation:znlIn .25s ease}@keyframes znlIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}' +
@@ -299,6 +298,7 @@
       });
     }
     function add() {
+      if (!ZNB) return;
       var hs = [document.querySelector("#top .wrap"), document.querySelector("header.zmh .zmh-w")];
       hs.forEach(function (h) { if (!h) return;
         var b = h.querySelector(".znb"), lg = h.querySelector(".zlg");
@@ -309,6 +309,7 @@
         if (lg && lg.parentNode === h) lg.after(b); else if (bg && bg.parentNode === h) h.insertBefore(b, bg); else h.appendChild(b); });
       badge();
     }
+    window.zOpenNotifs = open;
     add(); [300, 800, 1500, 2500, 4000].forEach(function (t) { setTimeout(add, t); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { cache = null; badge(); } });
   })();
@@ -793,9 +794,11 @@
       '</div>' +
       bigc("donor", "zqd", T("എന്റെ ഡോണർ കാർഡ്", "My donor card"), T("ബ്ലഡ് ബാങ്ക്", "Blood Bank"), ic("drop")) +
       bigc("stu", "zqs", T("എന്റെ പഠന ഇടം", "My study space"), "Students Corner", ic("cap")) +
+      '<div class="zqpair"><button type="button" class="zqnt"><i>' + ic("bell") + '</i><b>' + T("അറിയിപ്പുകൾ", "Notifications") + '</b><small>' + T("Zest App അയച്ച എല്ലാ അറിയിപ്പുകളും", "Every update Zest App has sent") + '</small></button>' +
+      '<button type="button" class="zqsg"><i>💡</i><b>' + T("നിർദ്ദേശങ്ങൾ", "Suggestions") + '</b><small>' + T("അഭിപ്രായങ്ങൾ പങ്കുവെക്കാം", "Share your feedback / ideas") + '</small></button></div>' +
       '<button type="button" class="zshb zqwa">' + WAI + '<span><b>' + T("വാട്സ്ആപ്പിൽ ഷെയർ ചെയ്യാം", "Share on WhatsApp") + '</b><small>' + T("ZEST ആപ്പ് കുടുംബത്തിനും കൂട്ടുകാർക്കും", "ZEST app for family & friends") + '</small></span><em>' + ic("arr") + '</em></button>' +
-      '<button type="button" class="zqsg"><i>💡</i><span><b>' + T("നിർദ്ദേശം / അഭിപ്രായം അയക്കാം", "Send a suggestion") + '</b><small>' + T("ഏത് വിഷയത്തിലും നിങ്ങളുടെ ആശയം പറയൂ", "Tell us your idea on any topic") + '</small></span><em>' + ic("arr") + '</em></button>' +
       '</div>';
+    el.querySelector(".zqnt").onclick = function () { if (window.zOpenNotifs) zOpenNotifs(); };
     el.querySelector(".zqsg").onclick = function () { zWho(T("💡 നിർദ്ദേശം", "💡 Suggestion"), ""); };
     el.querySelector(".zshb").onclick = function () {
       var msg = T("നാട് വളരാൻ നാടിനൊപ്പം 🌿\n\nZEST for Peace-ന്റെ ആപ്പ് ഇപ്പോൾ ലഭ്യമാണ്. അറിയിപ്പുകൾ, ബ്ലഡ് ബാങ്ക്, ലൈബ്രറി, സ്റ്റുഡന്റ്സ് കോർണർ… എല്ലാം ഒരിടത്ത്.\n\n📲 ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ:\nhttps://zestforpeace.com/app/",
@@ -1047,12 +1050,19 @@
   c += P + ".zqch i{display:grid;place-items:center;height:24px;font-style:normal}" + P + ".zqch i svg{width:22px;height:22px}" + P + ".zqaa{font:800 15px/1 " + F + ";color:#1380b8}";
   c += P + ".zqch>b{font:700 11px/1.2 " + F + ";color:#0b2a3d}";
   /* WhatsApp CTA */
-  c += P + ".zqwa{position:relative;display:flex!important;align-items:center;gap:14px;width:100%;margin:8px 0 0!important;padding:14px 16px!important;border:0!important;border-radius:20px!important;text-align:left;background:linear-gradient(135deg,#2fd873,#128c4a)!important;color:#fff!important;box-shadow:0 14px 24px -12px rgba(18,140,74,.75)!important;overflow:hidden;font-family:" + F + "}";
+  c += P + ".zqwa{position:relative;display:flex!important;align-items:center;gap:14px;width:100%;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:20px!important;text-align:left;background:linear-gradient(135deg,#2fd873,#128c4a)!important;color:#fff!important;box-shadow:0 14px 24px -12px rgba(18,140,74,.75)!important;overflow:hidden;font-family:" + F + "}";
   c += P + ".zqwa::after{content:\"\";position:absolute;right:-30px;top:-34px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.13)}";
   c += P + ".zqwa>svg{flex:none;width:44px!important;height:44px!important;padding:10px;box-sizing:border-box;border-radius:14px;background:#fff;color:#25d366!important;fill:#25d366!important}";
   c += P + ".zqwa span{position:relative;z-index:1;flex:1;min-width:0}" + P + ".zqwa span b{display:block;font:800 15px/1.3 " + F + ";color:#fff}" + P + ".zqwa span small{display:block;margin-top:2px;font:600 11.5px/1.3 " + F + ";color:#dcf8e8}";
   c += P + ".zqwa em{position:relative;z-index:1;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;color:#fff}" + P + ".zqwa em svg{width:18px;height:18px;stroke:#fff;fill:none}";
-  c += P + ".zqsg{display:flex!important;align-items:center;gap:14px;width:100%;margin:12px 0 0!important;padding:12px 16px!important;border:1.5px solid #cfe4f3!important;border-radius:20px!important;background:#fff!important;text-align:left;cursor:pointer;font-family:" + F + "}";
-  c += P + ".zqsg i{flex:none;width:44px;height:44px;border-radius:14px;background:#fff4dc;display:grid;place-items:center;font-size:21px;font-style:normal}" + P + ".zqsg span{flex:1;min-width:0}" + P + ".zqsg span b{display:block;font:800 14.5px/1.3 " + F + ";color:#0b2a3d}" + P + ".zqsg span small{display:block;margin-top:2px;font:600 11.5px/1.3 " + F + ";color:#7a8b96}" + P + ".zqsg em{flex:none;font-style:normal;color:#9cb3c1}" + P + ".zqsg em svg{width:18px;height:18px}";
+  c += P + ".zqpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 10px}";
+  c += P + ".zqnt,.zqsg{display:grid!important;grid-template-columns:34px minmax(0,1fr);align-items:center;column-gap:8px;row-gap:6px;width:100%;margin:0!important;padding:12px!important;border:1.5px solid #cfe4f3!important;border-radius:20px!important;background:#fff!important;text-align:left;cursor:pointer;font-family:" + F + "}";
+  c += P + ".zqnt i,.zqsg i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-style:normal}";
+  c += P + ".zqnt i{background:#e8f3fb;color:#1380b8;stroke:#1380b8}" + P + ".zqnt i svg{width:19px;height:19px}" + P + ".zqsg i{background:#fff4dc}";
+  c += P + ".zqnt b,.zqsg b{display:block;font:800 14px/1.25 " + F + ";color:#0b2a3d}";
+  c += P + ".zqnt small,.zqsg small{grid-column:1/3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;font:600 11px/1.4 " + F + ";color:#7a8b96}";
+  c += "@keyframes zqar{0%,100%{background-position:38% 50%}50%{background-position:66% 50%}}";
+  c += P + ".zqnt,.zqsg{position:relative!important;grid-template-columns:34px minmax(0,1fr) 26px!important;padding-bottom:12px!important}"+P+".zqnt small,.zqsg small{grid-column:1/3!important;font-size:10.5px!important}";
+  c += P + ".zqnt::after,.zqsg::after{content:\"\";grid-column:3;grid-row:2;align-self:end;justify-self:end;width:26px;height:26px;border-radius:50%;background:#e8f3fb url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231380b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E\") 50% 50%/13px no-repeat;animation:zqar 1.6s ease-in-out infinite}";
   var st = document.createElement("style"); st.id = "zme3"; st.textContent = c; document.head.appendChild(st);
 })();
