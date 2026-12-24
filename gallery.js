@@ -154,7 +154,7 @@
         h += '<div class="zg-post zg-vp" data-id="' + it.id + '">' + cover(thumb(it), "vc", '<i class="zg-pl"></i>') + '<div class="zg-tx"><b>' + esc(it.title) + '</b>' + meta(it) + (it.body ? '<div class="zg-body">' + esc(it.body) + '</div>' : '') + '</div></div>';
       }
     });
-    w.innerHTML = '<div class="zg-hd"><button type="button" class="x" aria-label="Close">✕</button><img class="zhimg" src="/img/hero/gallery.svg" alt=""><h2>' + T("ZEST ഗാലറി", "ZEST Gallery") + '</h2><p>' + T("പ്രധാന പരിപാടികളിലൂടെ", "Everyday moments at ZEST") + '</p></div>' +
+    w.innerHTML = '<div class="zg-hd"><button type="button" class="x" aria-label="Close">✕</button><img class="zhimg" src="/img/photo/gallery.webp?v=1" alt=""><h2>' + T("ZEST ഗാലറി", "ZEST Gallery") + '</h2><p>' + T("പ്രധാന പരിപാടികളിലൂടെ", "Everyday moments at ZEST") + '</p></div>' +
       '<div class="seg"><button type="button" data-t="photo" class="' + (tab === "photo" ? "on" : "") + '">' + T("ഫോട്ടോകൾ", "Photos") + '</button><button type="button" data-t="video" class="' + (tab === "video" ? "on" : "") + '">' + T("വീഡിയോകൾ", "Videos") + '</button></div>' +
       (h || '<div class="emp">' + T("ഇവിടെ ഇതുവരെ ഒന്നും ചേർത്തിട്ടില്ല.", "Nothing here yet.") + '</div>');
     w.querySelector(".x").onclick = back;
