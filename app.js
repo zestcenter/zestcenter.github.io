@@ -408,11 +408,20 @@
       '.zwsh .gr{width:40px;height:4px;border-radius:4px;background:#dbe4ec;margin:0 auto 14px}.zwsh h4{margin:0 0 4px;font:800 17px ' + F + ';color:#0b2540}.zwsh p{margin:0 0 14px;font:500 12.5px/1.5 ' + F + ';color:#6b7c8d}' +
       '.zwsh label{display:block;font:700 12.5px ' + F + ';color:#34495e;margin:10px 2px 6px}.zwsh label em{font-style:normal;color:#e2574c}.zwsh label small{font-weight:500;color:#9aa8b5}' +
       '.zwsh input{width:100%;box-sizing:border-box;border:1.5px solid #d6e0ea;border-radius:12px;padding:11px 12px;font:500 15px ' + F + ';color:#0b2540;background:#fbfcfd;outline:none}.zwsh input:focus{border-color:#1380b8;box-shadow:0 0 0 4px rgba(19,128,184,.12)}.zwsh input.inv{border-color:#e2574c;background:#fff6f5}' +
+      '.zwsh select,.zwsh textarea{width:100%;box-sizing:border-box;border:1.5px solid #d6e0ea;border-radius:12px;padding:11px 12px;font:500 15px ' + F + ';color:#0b2540;background:#fbfcfd;outline:none}.zwsh select{appearance:none;-webkit-appearance:none;padding-right:38px;font-weight:700;background:#fbfcfd url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%231380b8\' stroke-width=\'2.8\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M6 9l6 6 6-6\'/%3E%3C/svg%3E") right 12px center/18px no-repeat}.zwsh textarea{resize:none}.zwsh select:focus,.zwsh textarea:focus{border-color:#1380b8;box-shadow:0 0 0 4px rgba(19,128,184,.12)}.zwsh textarea.inv{border-color:#e2574c;background:#fff6f5}.zwsh{max-height:92vh;overflow:auto}' +
       '.zwsh .go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;border:0;background:#25d366;color:#fff;padding:14px;border-radius:14px;font:800 15px ' + F + ';cursor:pointer}';
       document.head.appendChild(c); }
     var bg = document.createElement("div"); bg.className = "zwbg";
     var sh = document.createElement("div"); sh.className = "zwsh"; sh.setAttribute("data-noi18n", "");
-    sh.innerHTML = '<div class="gr"></div><h4>' + T("നിങ്ങളുടെ വിവരങ്ങൾ", "Your details") + '</h4><p>' + T("ആരാണ് അയക്കുന്നത് എന്ന് അറിയാൻ മാത്രം.", "Just so we know who sent it.") + '</p>' +
+    var sug = head.indexOf("💡") === 0 || /Idea|ആശയം/.test(head), TP = [
+      ["ZEST PRIME / " + T("ഹോം", "Home"), /PRIME|ഹോം|Home/i], [T("സ്റ്റുഡന്റ്സ് കോർണർ", "Students Corner"), /Students|സ്റ്റുഡന്റ്സ്/i], [T("ലൈബ്രറി", "Library"), /Library|ലൈബ്രറി/i],
+      [T("ബ്ലഡ് ബാങ്ക്", "Blood Bank"), /Blood|ബ്ലഡ്/i], [T("മെഡിക്കൽ സപ്പോർട്ട്", "Medical Support"), /Medical|മെഡിക്കൽ/i], [T("റിവിഷൻ പ്ലാനർ", "Revision Planner"), /Revision|റിവിഷൻ/i],
+      [T("പോക്കറ്റ് മണി", "Pocket Money"), /Pocket|പോക്കറ്റ്/i], [T("പ്രവാസി കണക്ട്", "Pravasi Connect"), /Pravasi|പ്രവാസി/i], [T("ചലഞ്ച് & വിൻ", "Challenge & Win"), /Challenge|ചലഞ്ച്/i],
+      [T("അറിയിപ്പുകൾ", "Notifications"), /Updates|അറിയിപ്പ്/i], [T("ആപ്പ് / ഡിസൈൻ", "App / Design"), /^$/], [T("മറ്റുള്ളവ", "Other"), /^$/]], tsel = TP.length - 1;
+    if (sug) { for (var ti = 0; ti < TP.length - 2; ti++) if (TP[ti][1].test(head)) { tsel = ti; break; } if (tsel === TP.length - 1 && /Home|ഹോം/.test(head)) tsel = 0; }
+    var sugH = sug ? '<label>' + T("വിഷയം", "Topic") + ' <em>*</em></label><select class="wt">' + TP.map(function (x, i) { return '<option value="' + i + '"' + (i === tsel ? " selected" : "") + '>' + x[0] + '</option>'; }).join("") + '</select>' +
+      '<label>' + T("നിങ്ങളുടെ നിർദ്ദേശം", "Your suggestion") + ' <em>*</em></label><textarea class="wm" rows="3">' + String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</textarea>' : "";
+    sh.innerHTML = '<div class="gr"></div><h4>' + (sug ? T("നിർദ്ദേശം / അഭിപ്രായം", "Suggestion / Feedback") : T("നിങ്ങളുടെ വിവരങ്ങൾ", "Your details")) + '</h4><p>' + (sug ? T("വിഷയം തിരഞ്ഞെടുത്ത് അയക്കൂ.", "Pick a topic and send it to us.") : T("ആരാണ് അയക്കുന്നത് എന്ന് അറിയാൻ മാത്രം.", "Just so we know who sent it.")) + '</p>' + sugH +
       '<label>' + T("പേര്", "Name") + ' <em>*</em></label><input class="w1" autocomplete="name">' +
       '<label>' + T("വീട്ടുപേര്", "House name") + ' <small>(' + T("നിർബന്ധമില്ല", "optional") + ')</small></label><input class="w2">' +
       '<label>' + T("മൊബൈൽ നമ്പർ", "Mobile number") + ' <em>*</em></label><input class="w3" type="tel" inputmode="tel" autocomplete="tel">' +
@@ -426,12 +435,14 @@
       var a = sh.querySelector(".w1"), h = sh.querySelector(".w2"), m = sh.querySelector(".w3"), nm = a.value.trim(), hs = h.value.trim(), mb = m.value.trim(), bad = null;
       if (!nm) { a.classList.add("inv"); bad = a; }
       if (mb.replace(/\D/g, "").length < 10) { m.classList.add("inv"); bad = bad || m; }
+      if (sug) { var tm = sh.querySelector(".wm"); if (!tm.value.trim()) { tm.classList.add("inv"); bad = tm; tm.oninput = function () { tm.classList.remove("inv"); }; } }
       if (bad) { bad.focus(); return; }
+      if (sug) { head = "💡 " + TP[+sh.querySelector(".wt").value][0] + T(" – നിർദ്ദേശം", " – Suggestion"); text = sh.querySelector(".wm").value.trim(); }
       var msg = head + "\n\n" + text + "\n\n🙋 " + nm + (hs ? ", " + hs : "") + "\n📱 " + mb;
       if (window.zSheet) { var fk = /ലൈബ്രറി|Library/i.test(head) ? "library" : /പ്രവാസി|Pravasi/i.test(head) ? "pravasi" : /ചലഞ്ച്|Challenge/i.test(head) ? "challenge" : "suggestion"; zSheet(fk, { Name: nm, House: hs, Mobile: mb, Section: head.replace(/^[^\wഀ-ൿ]+/, ""), Message: text }); }
       window.open("https://wa.me/918921369102?text=" + encodeURIComponent(msg), "_blank"); shut();
     };
-    setTimeout(function () { sh.querySelector(".w1").focus(); }, 320);
+    if (!sug) setTimeout(function () { sh.querySelector(".w1").focus(); }, 320);
   }
   window.zWho = zWho;
   var SOONP = {
@@ -770,16 +781,22 @@
   var REL = ML ? ["ഭർത്താവ്", "ഭാര്യ", "മകൻ", "മകൾ", "അച്ഛൻ", "അമ്മ", "സഹോദരൻ", "സഹോദരി", "മറ്റുള്ളവ"] : ["Husband", "Wife", "Son", "Daughter", "Father", "Mother", "Brother", "Sister", "Other"];
   function renderMe(el) {
     try { localStorage.removeItem(FK); } catch (e) {}
-    el.innerHTML = '<div class="in">' +
-      '<div class="zsh">' + T("കുടുംബവുമായി ഷെയർ ചെയ്യാം", "Share with family") + '</div><div class="zshr"><i>📲</i><b>' + T("ZEST ആപ്പ് കുടുംബത്തിനും കൂട്ടുകാർക്കും", "ZEST app for your family & friends") + '</b><small>' + T("ഒറ്റ ക്ലിക്കിൽ ആപ്പിന്റെ ലിങ്ക് വാട്സ്ആപ്പിൽ അയക്കാം", "Send the app link on WhatsApp in one tap") + '</small><button type="button" class="zshb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>' + T("വാട്സ്ആപ്പിൽ ഷെയർ ചെയ്യാം", "Share on WhatsApp") + '</button></div>' +
-      '<div class="zsh">' + T("എന്റെ കാർഡുകൾ", "My cards") + '</div><div class="zmc"><button type="button" data-c="donor" style="background:linear-gradient(140deg,#ff6a7e,#c8102e)">' + ic("drop") + '<b>' + T("എന്റെ ഡോണർ കാർഡ്", "My donor card") + '</b><small>' + T("ബ്ലഡ് ബാങ്ക്", "Blood Bank") + '</small></button><button type="button" data-c="stu" style="background:linear-gradient(140deg,#9b7bff,#6a4ee0)">' + ic("cap") + '<b>' + T("എന്റെ പഠന ഇടം", "My study space") + '</b><small>Students Corner</small></button></div>' +
-      '<div class="zsh">' + T("സെറ്റിംഗ്സ്", "Settings") + '</div><div class="zcd" style="padding:4px 12px">' +
-      '<a class="zrow" href="#notify" style="--c:#fff3dc;--k:#c77700"><i>' + ic("bell") + '</i><span><b>' + T("നോട്ടിഫിക്കേഷൻ", "Notifications") + '</b><small>' + T("പുതിയ അറിയിപ്പുകൾ", "New updates") + '</small></span><em>' + ic("arr") + '</em></a>' +
-      '<a class="zrow" href="#settings"><i>' + ic("globe") + '</i><span><b>' + T("ഭാഷ", "Language") + '</b><small>മലയാളം / English</small></span><em>' + ic("arr") + '</em></a>' +
-      '<a class="zrow" href="#textsize" style="--c:#e8f3fb;--k:#1380b8"><i><b style="font:800 14px/1 Inter,sans-serif">Aa</b></i><span><b>' + T("അക്ഷര വലിപ്പം", "Text size") + '</b><small>' + ({ s: T("ചെറുത്", "Small"), m: T("സാധാരണ", "Normal"), l: T("വലുത്", "Large"), x: T("ഏറ്റവും വലുത്", "Extra large") })[zfzGet()] + '</small></span><em>' + ic("arr") + '</em></a>' +
-      '<a class="zrow" href="#voice" style="--c:#e8f3fb;--k:#1380b8"><i><b style="font:700 15px/1 Inter,sans-serif">🔊</b></i><span><b>' + T("ശബ്ദം", "Voice") + '</b><small>' + (function () { var a = "", b = ""; try { a = localStorage.getItem("zestVoiceML") || ""; b = localStorage.getItem("zestVoiceEN") || ""; } catch (e) {} return a || b ? T("തിരഞ്ഞെടുത്തത്", "Selected") : T("ഫോണിന്റെ സാധാരണ ശബ്ദം", "Phone default"); })() + '</small></span><em>' + ic("arr") + '</em></a>' +
+    var WAI = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>';
+    function bigc(c, cls, ttl, sub, icn) { return '<button type="button" class="zqrw ' + cls + '" data-c="' + c + '"><span class="zqtx"><b>' + ttl + '</b><small>' + sub + '</small></span><i>' + icn + '</i></button>'; }
+    function chip(href, icn, ttl) { return '<a class="zqch" href="' + href + '"><i>' + icn + '</i><b>' + ttl + '</b></a>'; }
+    el.innerHTML = '<div class="in zqsheet"><div class="zqgrab"></div>' +
+      '<div class="zqchips">' +
+      chip("#notify", ic("bell"), T("അറിയിപ്പ്", "Alerts")) +
+      chip("#settings", ic("globe"), T("ഭാഷ", "Language")) +
+      chip("#textsize", '<b class="zqaa">Aa</b>', T("അക്ഷരം", "Text")) +
+      chip("#voice", '<b class="zqaa">🔊</b>', T("ശബ്ദം", "Voice")) +
       '</div>' +
-      '<div class="zsh">' + T("ZEST-ൽ ചേരാം", "Join ZEST") + '</div></div>';
+      bigc("donor", "zqd", T("എന്റെ ഡോണർ കാർഡ്", "My donor card"), T("ബ്ലഡ് ബാങ്ക്", "Blood Bank"), ic("drop")) +
+      bigc("stu", "zqs", T("എന്റെ പഠന ഇടം", "My study space"), "Students Corner", ic("cap")) +
+      '<button type="button" class="zshb zqwa">' + WAI + '<span><b>' + T("വാട്സ്ആപ്പിൽ ഷെയർ ചെയ്യാം", "Share on WhatsApp") + '</b><small>' + T("ZEST ആപ്പ് കുടുംബത്തിനും കൂട്ടുകാർക്കും", "ZEST app for family & friends") + '</small></span><em>' + ic("arr") + '</em></button>' +
+      '<button type="button" class="zqsg"><i>💡</i><span><b>' + T("നിർദ്ദേശം / അഭിപ്രായം അയക്കാം", "Send a suggestion") + '</b><small>' + T("ഏത് വിഷയത്തിലും നിങ്ങളുടെ ആശയം പറയൂ", "Tell us your idea on any topic") + '</small></span><em>' + ic("arr") + '</em></button>' +
+      '</div>';
+    el.querySelector(".zqsg").onclick = function () { zWho(T("💡 നിർദ്ദേശം", "💡 Suggestion"), ""); };
     el.querySelector(".zshb").onclick = function () {
       var msg = T("നാട് വളരാൻ നാടിനൊപ്പം 🌿\n\nZEST for Peace-ന്റെ ആപ്പ് ഇപ്പോൾ ലഭ്യമാണ്. അറിയിപ്പുകൾ, ബ്ലഡ് ബാങ്ക്, ലൈബ്രറി, സ്റ്റുഡന്റ്സ് കോർണർ… എല്ലാം ഒരിടത്ത്.\n\n📲 ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ:\nhttps://zestforpeace.com/app/",
         "ZEST for Peace 🌿\n\nThe ZEST app is now available – updates, blood bank, library, students corner… all in one place.\n\n📲 Install the app:\nhttps://zestforpeace.com/app/");
@@ -1012,4 +1029,30 @@
   c += P + ".zshr>b{color:#fff!important}" + P + ".zshr>small{color:#d8eefa!important}";
   c += P + ".zshb{background:#fff!important;color:#128c4a!important;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)!important}" + P + ".zshb svg{color:#25d366!important;fill:#25d366!important}";
   var st = document.createElement("style"); st.id = "zr4"; st.textContent = c; document.head.appendChild(st);
+})();
+
+/* Me tab: sheet layout */
+(function () {
+  var inApp = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (!inApp) return;
+  var P = "html.zapp:not(#_a):not(#_b) body #zv-me2 ", c = "", F = "Inter,'Noto Sans Malayalam',system-ui,sans-serif";
+  c += P + ".zqsheet{position:relative;margin-top:-26px!important;padding:12px 16px 20px!important;border-radius:28px 28px 0 0;background:#fff;box-shadow:0 -12px 24px -14px rgba(11,61,92,.35);font-family:" + F + "}";
+  c += P + ".zqgrab{width:44px;height:5px;border-radius:3px;background:#d7e4ee;margin:0 auto 16px}";
+  c += P + ".zqrw{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px!important;margin:0 0 10px!important;border:0!important;border-radius:20px!important;text-align:left;cursor:pointer;font-family:" + F + "}";
+  c += P + ".zqd{background:#fde8ec!important;--k:#c0254a}" + P + ".zqs{background:#e6f6ee!important;--k:#12804a}";
+  c += P + ".zqtx{flex:1;min-width:0}" + P + ".zqtx b{display:block;font:800 15px/1.3 " + F + ";color:var(--k)}" + P + ".zqtx small{display:block;margin-top:3px;font:600 12px/1.3 " + F + ";color:#5d7f95}";
+  c += P + ".zqrw i{flex:none;width:50px;height:50px;border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--k);stroke:var(--k);font-style:normal}" + P + ".zqrw i svg{width:24px;height:24px}";
+  c += P + ".zqchips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}";
+  c += P + ".zqch{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:#f2f7fb;text-decoration:none;color:#1380b8;stroke:#1380b8}";
+  c += P + ".zqch i{display:grid;place-items:center;height:24px;font-style:normal}" + P + ".zqch i svg{width:22px;height:22px}" + P + ".zqaa{font:800 15px/1 " + F + ";color:#1380b8}";
+  c += P + ".zqch>b{font:700 11px/1.2 " + F + ";color:#0b2a3d}";
+  /* WhatsApp CTA */
+  c += P + ".zqwa{position:relative;display:flex!important;align-items:center;gap:14px;width:100%;margin:8px 0 0!important;padding:14px 16px!important;border:0!important;border-radius:20px!important;text-align:left;background:linear-gradient(135deg,#2fd873,#128c4a)!important;color:#fff!important;box-shadow:0 14px 24px -12px rgba(18,140,74,.75)!important;overflow:hidden;font-family:" + F + "}";
+  c += P + ".zqwa::after{content:\"\";position:absolute;right:-30px;top:-34px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.13)}";
+  c += P + ".zqwa>svg{flex:none;width:44px!important;height:44px!important;padding:10px;box-sizing:border-box;border-radius:14px;background:#fff;color:#25d366!important;fill:#25d366!important}";
+  c += P + ".zqwa span{position:relative;z-index:1;flex:1;min-width:0}" + P + ".zqwa span b{display:block;font:800 15px/1.3 " + F + ";color:#fff}" + P + ".zqwa span small{display:block;margin-top:2px;font:600 11.5px/1.3 " + F + ";color:#dcf8e8}";
+  c += P + ".zqwa em{position:relative;z-index:1;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;color:#fff}" + P + ".zqwa em svg{width:18px;height:18px;stroke:#fff;fill:none}";
+  c += P + ".zqsg{display:flex!important;align-items:center;gap:14px;width:100%;margin:12px 0 0!important;padding:12px 16px!important;border:1.5px solid #cfe4f3!important;border-radius:20px!important;background:#fff!important;text-align:left;cursor:pointer;font-family:" + F + "}";
+  c += P + ".zqsg i{flex:none;width:44px;height:44px;border-radius:14px;background:#fff4dc;display:grid;place-items:center;font-size:21px;font-style:normal}" + P + ".zqsg span{flex:1;min-width:0}" + P + ".zqsg span b{display:block;font:800 14.5px/1.3 " + F + ";color:#0b2a3d}" + P + ".zqsg span small{display:block;margin-top:2px;font:600 11.5px/1.3 " + F + ";color:#7a8b96}" + P + ".zqsg em{flex:none;font-style:normal;color:#9cb3c1}" + P + ".zqsg em svg{width:18px;height:18px}";
+  var st = document.createElement("style"); st.id = "zme3"; st.textContent = c; document.head.appendChild(st);
 })();
