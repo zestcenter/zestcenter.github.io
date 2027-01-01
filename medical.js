@@ -62,7 +62,7 @@
   function toast(m) { var t = document.createElement("div"); t.className = "zmt"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200); }
   function chips(list, cls) { return '<div class="ch ' + (cls || "") + '">' + list.map(function (p, i) { return '<button type="button"' + (i === 0 ? ' class="on"' : '') + '>' + p + '</button>'; }).join("") + '</div>'; }
   function single(root) { root.querySelectorAll(".ch,.bg").forEach(function (g) { if (g.classList.contains("multi")) return; g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); }); }); }
-  function sendWA(form, data, msg) { if (window.zSheet) zSheet(form, data); window.open("https://wa.me/918848313837?text=" + encodeURIComponent(msg), "_blank"); toast(T("നന്ദി! വിവരങ്ങൾ ZEST CENTRE-ൽ ലഭിച്ചു 💚", "Thank you! ZEST Centre has your details 💚")); }
+  function sendWA(form, data, msg, sheetOnly) { if (window.zSheet) zSheet(form, data); if (!sheetOnly) window.open("https://wa.me/918848313837?text=" + encodeURIComponent(msg), "_blank"); toast(T("നന്ദി! വിവരങ്ങൾ ZEST CENTRE-ൽ ലഭിച്ചു 💚", "Thank you! ZEST Centre has your details 💚")); }
   function plc(a, b) { return VAL[a] === "other" ? (VAL[b] || "") : (VAL[a] || ""); }
   function soon() { return T("ഈ സേവനം ഉടൻ തുടങ്ങും 🙂 ഇപ്പോൾ കാണാൻ മാത്രം", "This service starts soon 🙂 Preview only"); }
 
@@ -138,7 +138,7 @@
         sendWA("driver", { Type: "Need a ride", Name: VAL.n, House: VAL.h, Mobile: VAL.m, Hospital: VAL.hos, DateTime: dt, Pickup: VAL.pk },
           T("ഹലോ ZEST സെന്റർ 👋\n\n🚗 ആശുപത്രി യാത്രയ്ക്ക് ഡ്രൈവർ വേണം", "Hello ZEST Centre 👋\n\n🚗 Need a driver for a hospital trip") + who + "\n🏥 " + T("ആശുപത്രി", "Hospital") + ": " + VAL.hos + "\n📅 " + T("തീയതി · സമയം", "Date · time") + ": " + dt + "\n📍 " + T("എവിടെ നിന്ന്", "Pick up") + ": " + VAL.pk); }
       else sendWA("driver", { Type: "Volunteer driver", Name: VAL.n, House: VAL.h, Mobile: VAL.m, Vehicle: DL[DRV.veh] || DRV.veh, Days: lj(DRV.days), Time: lj(DRV.tm) },
-          T("ഹലോ ZEST സെന്റർ 👋\n\n🚗 ഞാൻ വളണ്ടിയർ ഡ്രൈവർ ആകാം", "Hello ZEST Centre 👋\n\n🚗 I can be a volunteer driver") + who + "\n🚘 " + T("വാഹനം", "Vehicle") + ": " + (DL[DRV.veh] || DRV.veh) + (DRV.days && DRV.days.length ? "\n📅 " + T("ദിവസങ്ങൾ", "Days") + ": " + lj(DRV.days) : "") + (DRV.tm && DRV.tm.length ? "\n🕒 " + T("സമയം", "Time") + ": " + lj(DRV.tm) : ""));
+          T("ഹലോ ZEST സെന്റർ 👋\n\n🚗 ഞാൻ വളണ്ടിയർ ഡ്രൈവർ ആകാം", "Hello ZEST Centre 👋\n\n🚗 I can be a volunteer driver") + who + "\n🚘 " + T("വാഹനം", "Vehicle") + ": " + (DL[DRV.veh] || DRV.veh) + (DRV.days && DRV.days.length ? "\n📅 " + T("ദിവസങ്ങൾ", "Days") + ": " + lj(DRV.days) : "") + (DRV.tm && DRV.tm.length ? "\n🕒 " + T("സമയം", "Time") + ": " + lj(DRV.tm) : ""), true);
     };
   }
   function eqWire(w, tab, rerender) {
@@ -166,7 +166,7 @@
         T("ഹലോ ZEST സെന്റർ 👋\n\n🦽 മെഡിക്കൽ ഉപകരണം വേണം", "Hello ZEST Centre 👋\n\n🦽 Need medical equipment") + "\n🧰 " + T("ഉപകരണം", "Equipment") + ": " + names + who + "\n📅 " + T("തീയതി", "Date") + ": " + VAL.d + "\n⏳ " + T("ദിവസം", "Days") + ": " + VAL.dd);
       else { var hw = VAL.how === "lend" ? T("കുറച്ച് ദിവസത്തേക്ക് കൊടുക്കാം", "Lend for a few days") : T("പൂർണമായും കൊടുക്കാം", "Give it away");
         sendWA("equipment", { Type: "Can give", Equipment: names, Name: VAL.n, House: VAL.h, Place: place, Mobile: VAL.m, How: hw },
-        T("ഹലോ ZEST സെന്റർ 👋\n\n🤝 മെഡിക്കൽ ഉപകരണം കൊടുക്കാം", "Hello ZEST Centre 👋\n\n🤝 I can give medical equipment") + "\n🧰 " + T("ഉപകരണം", "Equipment") + ": " + names + who + "\n🔁 " + hw); }
+        T("ഹലോ ZEST സെന്റർ 👋\n\n🤝 മെഡിക്കൽ ഉപകരണം കൊടുക്കാം", "Hello ZEST Centre 👋\n\n🤝 I can give medical equipment") + "\n🧰 " + T("ഉപകരണം", "Equipment") + ": " + names + who + "\n🔁 " + hw, true); }
     };
   }
   var BLOOD_LIVE = true; /* set true when the blood service starts – "Need blood" then opens WhatsApp to the main ZEST number */
