@@ -80,6 +80,144 @@
     };
   }
 
+
+  /* ---------- Report (PDF made on this phone) ---------- */
+  function pname() { try { var d = JSON.parse(localStorage.getItem("zestProfiles") || "null"); var c = d && d.list.filter(function (x) { return x.id === d.cur; })[0]; return c ? c.n : ""; } catch (e) { return ""; } }
+  function dstr(ts) { var d = new Date(ts); return d.getDate() + " " + MS[d.getMonth()] + " " + d.getFullYear(); }
+  function ymd(ts) { var d = new Date(ts), m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (x < 10 ? "0" : "") + x; }
+  function wrap(ctx, text, maxW) { var w = String(text).split(" "), ln = "", out = []; w.forEach(function (t) { var tt = ln ? ln + " " + t : t; if (ctx.measureText(tt).width > maxW && ln) { out.push(ln); ln = t; } else ln = tt; }); if (ln) out.push(ln); return out; }
+  function buildPages(d, from, to, label, logo) {
+    var W = 1240, H = 1754, M = 80, F = 'Inter,"Noto Sans Malayalam",Arial,sans-serif';
+    var tx = d.tx.filter(function (t) { return t.ts >= from && t.ts <= to; }).sort(function (a, b) { return a.ts - b.ts; });
+    var got = 0, spent = 0, by = {};
+    tx.forEach(function (t) { if (t.k === "in") got += t.a; else { spent += t.a; by[t.c] = (by[t.c] || 0) + t.a; } });
+    var pages = [], cv, ctx, y;
+    function R(x, yy, w, h, r, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(x + r, yy); ctx.arcTo(x + w, yy, x + w, yy + h, r); ctx.arcTo(x + w, yy + h, x, yy + h, r); ctx.arcTo(x, yy + h, x, yy, r); ctx.arcTo(x, yy, x + w, yy, r); ctx.closePath(); ctx.fill(); }
+    function rp(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+    function np() {
+      cv = document.createElement("canvas"); cv.width = W; cv.height = H; ctx = cv.getContext("2d"); pages.push(cv);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); ctx.textBaseline = "alphabetic";
+      var hh = pages.length === 1 ? 300 : 110, g = ctx.createLinearGradient(0, 0, W, hh); g.addColorStop(0, "#0b3d5c"); g.addColorStop(0.6, "#1380b8"); g.addColorStop(1, "#3fa7d6");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, hh);
+      ctx.fillStyle = "rgba(255,255,255,.07)"; ctx.beginPath(); ctx.arc(W - 90, 20, 200, 0, 7); ctx.fill();
+      ctx.fillStyle = "#fff";
+      if (pages.length === 1) {
+        if (logo) { var lh = 150, lw = lh * logo.width / logo.height; ctx.drawImage(logo, W - M - lw, 60, lw, lh); }
+        ctx.font = "700 22px " + F; ctx.fillStyle = "#bfe3f6"; ctx.fillText("STUDENTS CORNER", M, 92);
+        ctx.fillStyle = "#fff"; ctx.font = "800 68px " + F; ctx.fillText("Pocket Money", M, 170); ctx.fillText("Report", M, 244);
+        var nm = pname(), tw;
+        ctx.font = "700 26px " + F; var t1 = (nm || "My report"); tw = ctx.measureText(t1).width;
+        R(M + 250, 200, tw + 48, 50, 25, "rgba(255,255,255,.22)"); ctx.fillStyle = "#fff"; ctx.fillText(t1, M + 274, 235);
+        y = 350; ctx.fillStyle = "#5b7a90"; ctx.font = "600 26px " + F; ctx.fillText("📅  " + label, M, y); y += 50;
+      } else {
+        if (logo) { var sh = 66, sw = sh * logo.width / logo.height; ctx.drawImage(logo, W - M - sw, 22, sw, sh); }
+        y = 190;
+      }
+    }
+    function need(h) { if (y + h > H - 110) np(); }
+    function sec(t, ico) { need(110); R(M, y - 30, 10, 40, 5, "#1380b8"); ctx.fillStyle = "#0b3d5c"; ctx.font = "800 32px " + F; ctx.fillText((ico ? ico + "  " : "") + t, M + 28, y); y += 56; }
+    np();
+    /* summary */
+    var left = got - spent, bx = [["GOT", rp(got), "#1a9a5a", "#e7f7ee"], ["SPENT", rp(spent), "#c4263c", "#fdebee"], [left < 0 ? "OVER" : "LEFT", rp(Math.abs(left)), "#0b5d8f", "#e6f2fb"]], bw = (W - 2 * M - 40) / 3;
+    bx.forEach(function (b, i) { var x = M + i * (bw + 20); R(x, y, bw, 150, 24, b[3]); R(x, y + 28, 8, 94, 4, b[2]); ctx.fillStyle = "#5b7a90"; ctx.font = "700 22px " + F; ctx.fillText(b[0], x + 32, y + 52); ctx.fillStyle = b[2]; ctx.font = "800 50px " + F; ctx.fillText(b[1], x + 32, y + 118); });
+    y += 190;
+    if (got > 0) { var pc = Math.min(1, spent / got); R(M, y, W - 2 * M, 22, 11, "#e3eef6"); R(M, y, Math.max(22, (W - 2 * M) * pc), 22, 11, pc > 0.9 ? "#e8344e" : "#1380b8"); ctx.fillStyle = "#5b7a90"; ctx.font = "600 22px " + F; ctx.fillText("You spent " + Math.round(spent * 100 / got) + "% of the money you got", M, y + 56); y += 150; } else y += 40;
+    /* categories */
+    var keys = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
+    sec("Where the money went", "🧾");
+    if (!keys.length) { ctx.fillStyle = "#5b7a90"; ctx.font = "500 26px " + F; ctx.fillText("No spending in this period.", M, y); y += 60; }
+    else {
+      need(330); var cx = M + 150, cy = y + 150, a0 = -Math.PI / 2;
+      keys.forEach(function (k) { var c = CM[k] || CM.other, a1 = a0 + by[k] / spent * Math.PI * 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, 150, a0, a1); ctx.closePath(); ctx.fillStyle = c[3]; ctx.fill(); a0 = a1; });
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, 88, 0, 7); ctx.fill();
+      ctx.fillStyle = "#0b3d5c"; ctx.textAlign = "center"; ctx.font = "800 32px " + F; ctx.fillText(rp(spent), cx, cy + 6); ctx.fillStyle = "#5b7a90"; ctx.font = "600 20px " + F; ctx.fillText("spent", cx, cy + 36); ctx.textAlign = "left";
+      var ly = y + 30; keys.slice(0, 6).forEach(function (k) {
+        var c = CM[k] || CM.other; R(M + 350, ly - 22, 26, 26, 8, c[3]); ctx.fillStyle = "#1c2a32"; ctx.font = "600 27px " + F; ctx.fillText(c[2], M + 392, ly);
+        ctx.textAlign = "right"; ctx.fillText(rp(by[k]), W - M - 120, ly); ctx.fillStyle = "#5b7a90"; ctx.font = "600 24px " + F; ctx.fillText(Math.round(by[k] * 100 / spent) + "%", W - M, ly); ctx.textAlign = "left"; ly += 50;
+      });
+      y += 400;
+    }
+    /* goals */
+    if (d.goals.length) {
+      sec("Savings goals", "🎯");
+      d.goals.forEach(function (g) {
+        need(120); var sv = goalSaved(d, g), pc = Math.min(1, sv / g.t); R(M, y - 36, W - 2 * M, 110, 22, "#f3f8fc");
+        ctx.fillStyle = "#1c2a32"; ctx.font = "700 28px " + F; ctx.fillText((g.e ? g.e + "  " : "") + g.n, M + 28, y + 6);
+        ctx.textAlign = "right"; ctx.font = "600 24px " + F; ctx.fillStyle = "#5b7a90"; ctx.fillText(rp(sv) + " of " + rp(g.t) + "  ·  " + Math.round(pc * 100) + "%", W - M - 28, y + 6); ctx.textAlign = "left";
+        R(M + 28, y + 30, W - 2 * M - 56, 16, 8, "#dbe8f2"); if (pc > 0) R(M + 28, y + 30, Math.max(16, (W - 2 * M - 56) * pc), 16, 8, pc >= 1 ? "#25b46a" : "#1380b8"); y += 136;
+      });
+      y += 10;
+    }
+    /* entries */
+    np();
+    sec("All entries (" + tx.length + ")", "📒");
+    if (!tx.length) { ctx.fillStyle = "#5b7a90"; ctx.font = "500 26px " + F; ctx.fillText("No entries in this period.", M, y); y += 50; }
+    else { need(70); R(M, y - 36, W - 2 * M, 54, 14, "#0b3d5c"); ctx.fillStyle = "#fff"; ctx.font = "700 22px " + F; ctx.fillText("DATE", M + 24, y); ctx.fillText("DETAILS", M + 250, y); ctx.textAlign = "right"; ctx.fillText("AMOUNT", W - M - 24, y); ctx.textAlign = "left"; y += 58; }
+    tx.forEach(function (t, i) {
+      var c = t.k === "in" ? ["in", "💵", "Got money", "#25b46a"] : (CM[t.c] || CM.other), txt = c[2] + (t.n ? " · " + t.n : "");
+      ctx.font = "500 25px " + F; var ls = wrap(ctx, txt, W - 2 * M - 500).slice(0, 2), h = 30 + ls.length * 34;
+      need(h + 10);
+      if (i % 2 === 0) R(M, y - 34, W - 2 * M, h, 12, "#f3f8fc");
+      ctx.fillStyle = "#5b7a90"; ctx.font = "500 24px " + F; ctx.fillText(dstr(t.ts), M + 24, y);
+      R(M + 236, y - 20, 16, 16, 8, c[3] || "#7a8a94");
+      ctx.fillStyle = "#1c2a32"; ctx.font = "500 25px " + F; ls.forEach(function (l, j) { ctx.fillText(l, M + 270, y + j * 34); });
+      ctx.fillStyle = t.k === "in" ? "#1a9a5a" : "#c4263c"; ctx.font = "700 26px " + F; ctx.textAlign = "right"; ctx.fillText((t.k === "in" ? "+ " : "− ") + rp(t.a), W - M - 24, y); ctx.textAlign = "left";
+      y += h;
+    });
+    pages.forEach(function (c, i) { var x = c.getContext("2d"); x.fillStyle = "#e3eef6"; x.fillRect(M, H - 86, W - 2 * M, 2); x.fillStyle = "#8aa0b0"; x.font = "500 20px " + F; x.fillText("Made on this phone with ZEST APP  ·  zestforpeace.com", M, H - 44); x.textAlign = "right"; x.fillText("Page " + (i + 1) + " of " + pages.length, W - M, H - 44); x.textAlign = "left"; });
+    return pages;
+  }
+  function makePDF(pages) {
+    var enc = function (s) { var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; }, parts = [], off = [], len = 0;
+    function put(x) { var b = typeof x === "string" ? enc(x) : x; parts.push(b); len += b.length; }
+    function obj(n, body) { off[n] = len; put(n + " 0 obj\n"); put(body); put("\nendobj\n"); }
+    put("%PDF-1.4\n"); var n = pages.length, kids = [];
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
+    obj(1, "<< /Type /Catalog /Pages 2 0 R >>"); obj(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>");
+    pages.forEach(function (c, i) {
+      var b = atob(c.toDataURL("image/jpeg", 0.88).split(",")[1]), u = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) u[k] = b.charCodeAt(k);
+      var pg = 3 + i * 3, im = pg + 1, ct = pg + 2, cs = "q 595 0 0 842 0 0 cm /I Do Q";
+      obj(pg, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I " + im + " 0 R >> >> /Contents " + ct + " 0 R >>");
+      off[im] = len; put(im + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + c.width + " /Height " + c.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + u.length + " >>\nstream\n"); put(u); put("\nendstream\nendobj\n");
+      obj(ct, "<< /Length " + cs.length + " >>\nstream\n" + cs + "\nendstream");
+    });
+    var xr = len, tot = 3 + n * 3; put("xref\n0 " + tot + "\n0000000000 65535 f \n");
+    for (var j = 1; j < tot; j++) put(("0000000000" + off[j]).slice(-10) + " 00000 n \n");
+    put("trailer\n<< /Size " + tot + " /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF");
+    return new Blob(parts, { type: "application/pdf" });
+  }
+  function reportSheet() {
+    var d = load(), now = Date.now(), first = d.tx.length ? Math.min.apply(null, d.tx.map(function (t) { return t.ts; })) : now;
+    var s = sheet('<h4>📄 Download report</h4><label>CHOOSE PERIOD</label>' +
+      '<div class="cats" id="zr-p"><button data-p="w" class="on">Last 7 days</button><button data-p="m">This month</button><button data-p="l">Last month</button><button data-p="c">Custom dates</button></div>' +
+      '<div id="zr-c" style="display:none"><label>FROM</label><input class="nt" type="date" id="zr-f" value="' + ymd(now - 6 * 864e5) + '"><label>TO</label><input class="nt" type="date" id="zr-t" value="' + ymd(now) + '"></div>' +
+      '<div class="err" id="zr-e"></div><button class="sv" id="zr-go">Create PDF</button><div id="zr-o" style="margin-top:10px;display:none"></div>');
+    var sel = "w";
+    s.querySelectorAll("#zr-p button").forEach(function (b) { b.onclick = function () { s.querySelectorAll("#zr-p button").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); sel = b.dataset.p; s.querySelector("#zr-c").style.display = sel === "c" ? "block" : "none"; s.querySelector("#zr-o").style.display = "none"; }; });
+    s.querySelector("#zr-go").onclick = function () {
+      var E = s.querySelector("#zr-e"), a, b, lb, t = new Date(); E.textContent = "";
+      if (sel === "w") { b = now; a = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 6).getTime(); lb = "Last 7 days · " + dstr(a) + " – " + dstr(b); }
+      else if (sel === "m") { a = new Date(t.getFullYear(), t.getMonth(), 1).getTime(); b = now; lb = ML[t.getMonth()].charAt(0) + ML[t.getMonth()].slice(1).toLowerCase() + " " + t.getFullYear(); }
+      else if (sel === "l") { a = new Date(t.getFullYear(), t.getMonth() - 1, 1).getTime(); b = new Date(t.getFullYear(), t.getMonth(), 0, 23, 59, 59).getTime(); var lm = new Date(a); lb = ML[lm.getMonth()].charAt(0) + ML[lm.getMonth()].slice(1).toLowerCase() + " " + lm.getFullYear(); }
+      else {
+        var f = s.querySelector("#zr-f").value, to = s.querySelector("#zr-t").value;
+        if (!f || !to) { E.textContent = "Choose both dates"; return; }
+        a = new Date(f + "T00:00:00").getTime(); b = new Date(to + "T23:59:59").getTime();
+        if (a > b) { E.textContent = "‘From’ date must be before ‘To’ date"; return; }
+        lb = dstr(a) + " – " + dstr(b);
+      }
+      var go = s.querySelector("#zr-go"); go.disabled = true; go.textContent = "Creating…";
+      var lg = new Image(); lg.onload = lg.onerror = function () { setTimeout(function () {
+        try {
+          var blob = makePDF(buildPages(load(), a, b, lb, lg.width ? lg : null)), url = URL.createObjectURL(blob), fn = "ZEST-Pocket-Money-" + ymd(a) + "-to-" + ymd(b) + ".pdf", O = s.querySelector("#zr-o");
+          O.style.display = "block"; O.innerHTML = '<a class="sv" style="display:block;text-align:center;text-decoration:none" href="' + url + '" download="' + fn + '">⬇️ Save PDF</a>' + ((navigator.canShare && navigator.canShare({ files: [new File([blob], fn, { type: "application/pdf" })] })) ? '<button class="sv" id="zr-sh" style="margin-top:8px;background:#25b46a">Share (WhatsApp…)</button>' : '');
+          var sh = s.querySelector("#zr-sh"); if (sh) sh.onclick = function () { navigator.share({ files: [new File([blob], fn, { type: "application/pdf" })], title: "Pocket Money Report" }).catch(function () {}); };
+        } catch (e) { E.textContent = "Could not create the report. Please try again."; }
+        go.disabled = false; go.textContent = "Create PDF";
+      }, 30); }; lg.src = "/img/logo-white.webp";
+    };
+  }
+
   function render() {
     var w = shell(), d = load(), cur = mk(new Date()), m = view.m;
     var mt = d.tx.filter(function (t) { return mk(t.ts) === m; });
@@ -89,7 +227,7 @@
     var first = d.tx.length ? Math.min.apply(null, d.tx.map(function (t) { return mk(t.ts); })) : cur;
     var h = '<div class="bal"><div class="k">' + ML[mo] + ' ' + yr + '</div><div class="v' + (left < 0 ? ' neg' : '') + '">' + (left < 0 ? '−' : '') + rs(Math.abs(left)) + ' <small>' + (left < 0 ? 'over' : 'left') + '</small></div><div class="bar"><i style="width:' + (got > 0 ? Math.min(100, Math.round(spent * 100 / got)) : (spent > 0 ? 100 : 0)) + '%"></i></div><div class="row"><span>Got <b>' + rs(got) + '</b></span><span>Spent <b>' + rs(spent) + '</b></span></div>' +
       '<div class="mnav"><button id="zm-pv" aria-label="Previous month"' + (m <= first ? ' disabled' : '') + ' style="background:rgba(255,255,255,.18);color:#fff">‹</button><span style="color:#d8eefa">' + (m === cur ? 'This month' : MS[mo] + ' ' + yr) + '</span><button id="zm-nx" aria-label="Next month"' + (m >= cur ? ' disabled' : '') + ' style="background:rgba(255,255,255,.18);color:#fff">›</button></div></div>';
-    if (m === cur) h += '<div class="btns"><button class="s" id="zm-out">＋ Spent</button><button class="g" id="zm-in">＋ Got money</button></div>';
+    h += '<div class="btns">' + (m === cur ? '<button class="s" id="zm-out">＋ Spent</button><button class="g" id="zm-in">＋ Got money</button>' : '') + '<button class="b" id="zm-rep" style="flex:' + (m === cur ? '0 0 66px;padding:6px 4px' : '1') + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;background:#fff;border:1.5px solid #1380b8;color:#0a5c99"><span style="font-size:17px;line-height:1">📄</span><span>Report</span></button></div>';
     /* tips */
     if (m === cur && got > 0) {
       var now = new Date(), dleft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate();
@@ -133,6 +271,7 @@
     if (q("#zm-out")) q("#zm-out").onclick = function () { addTx("out"); };
     if (q("#zm-in")) q("#zm-in").onclick = function () { addTx("in"); };
     q("#zm-goal").onclick = addGoal;
+    q("#zm-rep").onclick = reportSheet;
     q("#zm-pv").onclick = function () { view.m--; render(); };
     q("#zm-nx").onclick = function () { view.m++; render(); };
     w.querySelectorAll("[data-add]").forEach(function (b) { b.onclick = function () { var g = load().goals.filter(function (x) { return x.id === b.dataset.add; })[0]; if (g) addSave(g); }; });

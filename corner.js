@@ -127,7 +127,7 @@
     s.querySelector(".x1").onclick = close;
     s.querySelector(".chip").onclick = switcher;
     s.querySelector('[data-go=rev]').onclick = function () { tool("/students.js?v=46", "ZestRev"); };
-    s.querySelector('[data-go=mon]').onclick = function () { tool("/money.js?v=6", "ZestMoney"); };
+    s.querySelector('[data-go=mon]').onclick = function () { tool("/money.js?v=13", "ZestMoney"); };
     if (window.__zgo) { var g = s.querySelector('[data-go=' + window.__zgo + ']'); window.__zgo = null; if (g) setTimeout(function () { g.click(); }, 60); }
   }
   function tool(src, g) {
