@@ -207,6 +207,7 @@ section.blk{margin:26px 16px 0}
 .card.tk .imp .zli{background:#fff}
 .card.tk .zbl{background:transparent;padding:0;margin:8px 0 4px;gap:7px;font-weight:700;color:#0b5d8f}.card.tk .zbl .zi{color:#1380b8;font-size:16px;line-height:1.5;width:12px;text-align:left}
 .card.tk .zlb{margin:12px 0 6px;padding-left:9px;border-left:3px solid #1380b8;font-weight:800;font-size:12.5px;letter-spacing:.03em;color:#0b5d8f;line-height:1.4}
+.card.tk .zjwarn{margin:8px 0 0;padding:9px 11px;background:#fff6e0;border:1px solid #f3d99a;border-radius:12px;font-size:12.5px;line-height:1.55;color:#7a5200;font-weight:600}
 .card.tk .zdet p em{font-style:italic;color:#4a6a7a}
 .card.tk .zdet>p,.card.tk .zdet .imp p{margin:0 0 7px;padding:8px 11px;background:#f3f9fd;border-radius:12px;line-height:1.6}
 .card.tk .zbl{background:#f3f9fd;padding:8px 11px;margin:0 0 7px;gap:9px;font-weight:700;color:#0b5d8f}.card.tk .zbl .zi{width:18px;text-align:center;font-size:16px;line-height:1.5}
@@ -547,8 +548,8 @@ function card(p, isInfo){
   const k = TKL[p.kind] ? p.kind : 'info';
   const nw = isNew(p) ? '<span class="z3new">NEW</span>' : '';
   const pic = p.image_url ? `<div class="z3im" data-zoom="${esc(p.image_url)}"><img src="${esc(p.image_url)}" alt="${esc(title)}" loading="lazy" decoding="async">${nw}</div>` : `<div class="z3im">${aicHTML(p)}${nw}</div>`;
-  const hasDet = desc || imp || p.form_url;
-  const det = hasDet ? `<div class="zdet" hidden>${desc ? paras(desc) : ''}${imp ? `<div class="imp"><h4>IMPORTANT DETAILS</h4>${paras(imp)}</div>` : ''}${p.form_url ? `<a class="zweb" href="${esc(p.form_url)}" target="_blank" rel="noopener" data-noi18n>🌐 ${window.ZestLang && ZestLang.get() === 'ml' ? 'വെബ്സൈറ്റ് തുറക്കൂ' : 'Open website'} →</a>` : ''}</div>` : '';
+  const hasDet = desc || imp || p.form_url || p.kind === 'job';
+  const det = hasDet ? `<div class="zdet" hidden>${desc ? paras(desc) : ''}${imp ? `<div class="imp"><h4>IMPORTANT DETAILS</h4>${paras(imp)}</div>` : ''}${p.form_url ? `<a class="zweb" href="${esc(p.form_url)}" target="_blank" rel="noopener" data-noi18n>🌐 ${window.ZestLang && ZestLang.get() === 'ml' ? 'വെബ്സൈറ്റ് തുറക്കൂ' : 'Open website'} →</a>` : ''}${p.kind === 'job' ? `<div class="zjwarn">⚠️ ${window.ZestLang && ZestLang.get() === 'en' ? 'Please call the number given and confirm the job details yourself. ZEST takes no responsibility for this job post.' : 'ജോലിയുമായി ബന്ധപ്പെട്ട കാര്യങ്ങൾ നമ്പറിൽ വിളിച്ച് ഉറപ്പ് വരുത്തുക. ഇതിൽ ZEST-ന് യാതൊരു ഉത്തരവാദിത്വവും ഉണ്ടായിരിക്കുന്നതല്ല.'}</div>` : ''}</div>` : '';
   const rem = remBtn(p, title).replace('class="rmb"', 'class="z3rm rmc"');
   const f = tkFoot(p);
   return `<article class="card tk" id="p-${esc(p.id)}"><div class="z3t">${pic}<div class="z3in">
