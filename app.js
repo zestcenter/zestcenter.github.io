@@ -842,7 +842,9 @@
     pl.querySelector(".sp").onclick = function () { rate = rate === 1 ? 0.75 : 1; this.textContent = rate === 1 ? "1x" : "0.75x"; var keep = qi; speechSynthesis.cancel(); cur = null; qi = keep; paused = false; pl.querySelector(".pp").classList.remove("ps"); setTimeout(next, 80); };
     pl.querySelector(".x").onclick = stop;
     function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+    var IOSX = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     function add() {
+      if (IOSX && !mlv) { document.querySelectorAll(".zspk").forEach(function (x) { x.remove(); }); return; } /* iPhone has no Malayalam voice: no 🔊 button rather than wrong speech */
       document.querySelectorAll(".z3k .z3ab,.card.tk .z3ab").forEach(function (ab) { var b = ab.querySelector(".zspk"); if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "zspk"; b.setAttribute("aria-label", T("കേൾക്കാം", "Listen")); b.innerHTML = SPK; } if (ab.firstChild !== b) ab.insertBefore(b, ab.firstChild); });
       document.querySelectorAll(".zpk-f").forEach(function (f) { if (f.querySelector(".zspk")) return; var sh = f.querySelector(".zpk-sh"); if (!sh) return; var b = document.createElement("button"); b.type = "button"; b.className = "zspk"; b.setAttribute("aria-label", T("കേൾക്കാം", "Listen")); b.innerHTML = SPK; f.insertBefore(b, sh); });
     }

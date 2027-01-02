@@ -12,10 +12,18 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     if (!IOS) { var w = null; try { w = window.open(PLAY, "_blank", "noopener"); } catch (e) {} if (!w) location.href = PLAY; return; }
     var ml = true; try { ml = (localStorage.getItem("zestLang") || "ml") === "ml"; } catch (e) {}
     var o = document.getElementById("zsoon"); if (o) o.remove();
+    var sh = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a70a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+    var st = ml
+      ? ["<b>Safari</b>-ൽ ഈ പേജ് തുറക്കുക", "താഴെയുള്ള <b>Share</b> ബട്ടൺ " + sh + " ഞെക്കുക", "<b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക", "<b>Add</b> ഞെക്കുക – ZEST App ഹോം സ്ക്രീനിൽ വരും"]
+      : ["Open this page in <b>Safari</b>", "Tap the <b>Share</b> button " + sh + " at the bottom", "Choose <b>Add to Home Screen</b>", "Tap <b>Add</b> – ZEST App appears on your Home Screen"];
     var t = document.createElement("div"); t.id = "zsoon"; t.setAttribute("data-noi18n", "");
-    t.textContent = ml ? "📲 Zest App ഉടൻ വരുന്നു" : "📲 Zest App coming soon";
-    t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483647;background:#0b3d5c;color:#fff;padding:11px 20px;border-radius:999px;font:700 14px Inter,'Noto Sans Malayalam',sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap";
-    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200);
+    t.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:rgba(8,30,44,.55);display:flex;align-items:flex-end;justify-content:center;font-family:Inter,'Noto Sans Malayalam',sans-serif";
+    t.innerHTML = '<div style="width:100%;max-width:30rem;background:#fff;border-radius:22px 22px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.2)">' +
+      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><img src="/icons/icon-192.png" alt="" style="width:46px;height:46px;border-radius:12px"><div style="flex:1"><div style="font:800 16px/1.3 inherit;color:#0b3d5c">' + (ml ? "iPhone-ൽ ZEST App ചേർക്കാം" : "Add ZEST App on iPhone") + '</div><div style="font:600 12px/1.4 inherit;color:#52636d">' + (ml ? "4 ചെറിയ ഘട്ടങ്ങൾ" : "4 quick steps") + '</div></div></div>' +
+      '<ol style="list-style:none;margin:0;padding:0;counter-reset:z">' + st.map(function (x, i) { return '<li style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #e6eef3;font:600 14px/1.5 inherit;color:#14232c"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#0a70a8;color:#fff;display:grid;place-items:center;font:800 13px inherit">' + (i + 1) + '</span><span>' + x + '</span></li>'; }).join("") + '</ol>' +
+      '<button type="button" id="zsoonx" style="margin-top:12px;width:100%;border:0;border-radius:14px;padding:13px;background:#0a70a8;color:#fff;font:800 14px inherit;cursor:pointer">' + (ml ? "മനസ്സിലായി" : "Got it") + '</button></div>';
+    document.body.appendChild(t);
+    t.addEventListener("click", function (e) { if (e.target === t || e.target.id === "zsoonx") t.remove(); });
   };
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest('a[href="/app/"],a[href$="/app/"],a[href="/app"],#zaBtn,#instgo,.zab a,.zao-i');
