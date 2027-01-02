@@ -382,7 +382,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
     function tab(i) { t1.setAttribute("aria-selected", i === 1); t2.setAttribute("aria-selected", i !== 1); reg.hidden = i !== 1; log.hidden = i !== 2; rec.hidden = i !== 3; }
     t1.addEventListener("click", function () { tab(1); });
     t2.addEventListener("click", function () { tab(2); });
-    var TESTING = false; /* public launch: register gives each person their own password; LOGIN / REGISTER tabs on */
+    var TESTING = true; /* NO-LOGIN mode (2 Jan 2027): only the registration form is shown once per phone – no login tab, no password; already-registered numbers simply get in. Set false to bring LOGIN + passwords back. */
     if (TESTING) { g.querySelector(".zgt-tabs").style.display = "none"; tab(1); } else if (get("zestUser")) tab(2);
     g.querySelector("#zgFg").addEventListener("click", function () { tab(3); });
     g.querySelector("#zgToReg").addEventListener("click", function () { tab(1); g.scrollTo(0, 0); });
