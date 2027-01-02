@@ -397,9 +397,11 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
       if (d.length < 10) { err(E, "ശരിയായ WhatsApp നമ്പർ നൽകുക. (Enter a valid WhatsApp number.)"); return; }
       err(E, "");
       var t = "ZEST App – പാസ്‌വേഡ് മറന്നുപോയി / Forgot password\n\nപാസ്‌വേഡ് മറന്നുപോയി, പുതിയത് ലഭിക്കണം.\n(I forgot my password. I need a new one.)\n\nപേര് / Name: " + nm + "\nരജിസ്റ്റർ ചെയ്ത നമ്പർ / Registered number: " + rec.elements.w.value.trim();
-      window.open("https://wa.me/918921369102?text=" + encodeURIComponent(t), "_blank");
-      R.innerHTML = "<div><b>✓ " + L("Request sent. ZEST will reply with a new password on WhatsApp.", "അഭ്യർത്ഥന അയച്ചു. ZEST പുതിയ പാസ്‌വേഡ് WhatsApp-ൽ അയച്ചു തരും.") + "</b></div>";
-      R.hidden = false;
+      var okMsg = function () { R.innerHTML = "<div><b>✓ " + L("Request sent. ZEST will reply with a new password on WhatsApp.", "അഭ്യർത്ഥന അയച്ചു. ZEST പുതിയ പാസ്‌വേഡ് WhatsApp-ൽ അയച്ചു തരും.") + "</b></div>"; R.hidden = false; };
+      B.disabled = true;
+      rpc("zest_pw_request", { p_name: nm, p_whatsapp: rec.elements.w.value }) /* goes to the admin app list; WhatsApp message only if the request could not be sent */
+        .then(function () { B.disabled = false; okMsg(); })
+        .catch(function () { B.disabled = false; window.open("https://wa.me/918921369102?text=" + encodeURIComponent(t), "_blank"); okMsg(); });
     });
 
     function err(el, m) { m = msg(m); el.textContent = m; el.hidden = !m; }

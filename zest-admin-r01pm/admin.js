@@ -384,10 +384,36 @@
     };
   }
   function pwr() {
-    var bd = shell("ആപ്പ് ലോഗിൻ പാസ്‌വേഡ്", "ഉപയോക്താവ് സപ്പോർട്ടിൽ ചോദിച്ചാൽ പുതിയ പാസ്‌വേഡ് ഉണ്ടാക്കി അയക്കാം", "🔑", true);
+    var bd = shell("ആപ്പ് ലോഗിൻ പാസ്‌വേഡ്", "പാസ്‌വേഡ് മറന്നവരുടെ അപേക്ഷകൾ ഇവിടെ വരും · പുതിയ പാസ്‌വേഡ് ഉണ്ടാക്കി WhatsApp-ൽ അയക്കാം", "🔑", true);
     bd.innerHTML = '<div class="cd new"><label><span>രജിസ്റ്റർ ചെയ്ത WhatsApp നമ്പർ *</span><input class="wn" type="tel" inputmode="tel" placeholder="10 അക്ക നമ്പർ"></label>' +
       '<div class="ac"><button type="button" class="y">🔑 പുതിയ പാസ്‌വേഡ് ഉണ്ടാക്കുക</button></div></div><div class="rs"></div>';
     var rs = bd.querySelector(".rs"), y = bd.querySelector(".y");
+    var q = document.createElement("div"); q.className = "pwq"; bd.insertBefore(q, bd.firstChild);
+    function esc(t) { return String(t).replace(/[<>&"]/g, ""); }
+    function loadQ() {
+      call({ action: "pwreq_list" }).then(function (j) {
+        var it = (j && j.items) || [];
+        q.innerHTML = '<div class="cd"><b>🔔 പാസ്‌വേഡ് മറന്നവർ (' + it.length + ')</b></div>' + (it.length ? it.map(function (r) {
+          return '<div class="cd" data-id="' + esc(r.id) + '" data-wa="' + esc(r.whatsapp) + '"><b>' + esc(r.name) + '</b> · ' + esc(r.whatsapp) + '<div class="rr"></div><div class="ac"><button type="button" class="y go">🔑 പുതിയ പാസ്‌വേഡ്</button><button type="button" class="n dn">✓ കഴിഞ്ഞു</button></div></div>';
+        }).join("") : '<div class="em"><i>✅</i>ഇപ്പോൾ അപേക്ഷകളൊന്നുമില്ല</div>');
+        q.querySelectorAll(".cd[data-id]").forEach(function (cd) {
+          var go = cd.querySelector(".go"), dn = cd.querySelector(".dn"), rr = cd.querySelector(".rr");
+          dn.onclick = function () { call({ action: "pwreq_done", id: cd.dataset.id }).then(function () { cd.remove(); }).catch(function () {}); };
+          go.onclick = function () {
+            go.disabled = true; go.textContent = "…";
+            call({ action: "app_pw_reset", whatsapp: cd.dataset.wa }).then(function (j2) {
+              go.disabled = false; go.textContent = "🔑 പുതിയ പാസ്‌വേഡ്";
+              if (!j2 || !j2.pass) { toast("ഈ നമ്പറിൽ രജിസ്ട്രേഷൻ ഇല്ല"); return; }
+              var d = cd.dataset.wa.replace(/\D/g, ""); d = d.length === 10 ? "91" + d : d.slice(-12);
+              var msg = "ZEST App login\n\nUsername: " + j2.name + "\nPassword: " + j2.pass + "\n\nOpen the app: https://zestforpeace.com/app/\nഈ പാസ്‌വേഡ് എഴുതി സൂക്ഷിക്കുക.";
+              rr.innerHTML = '<div style="margin:8px 0"><b>Password:</b> <span style="font-size:1.2em;letter-spacing:.04em;font-weight:800">' + esc(j2.pass) + '</span></div><a class="y" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + d + "?text=" + encodeURIComponent(msg) + '">💬 WhatsApp-ൽ അയക്കുക</a>';
+              rr.querySelector("a").onclick = function () { call({ action: "pwreq_done", id: cd.dataset.id }).catch(function () {}); setTimeout(function () { cd.remove(); }, 400); };
+            }).catch(function (e) { go.disabled = false; go.textContent = "🔑 പുതിയ പാസ്‌വേഡ്"; if (e.message !== "auth") toast("ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കൂ"); });
+          };
+        });
+      }).catch(function () {});
+    }
+    loadQ();
     y.onclick = function () {
       var n = bd.querySelector(".wn").value.trim(); if (n.replace(/\D/g, "").length < 10) { toast("ശരിയായ നമ്പർ നൽകൂ"); return; }
       y.disabled = true; y.textContent = "…";
