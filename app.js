@@ -823,7 +823,7 @@
       mlv = pick(sm) || v.filter(function (x) { return /^ml/i.test(x.lang); })[0] || null; env = pick(se) || v.filter(function (x) { return /^en[-_]IN/i.test(x.lang); })[0] || v.filter(function (x) { return /^en/i.test(x.lang); })[0] || null; }
     window.zVoiceReload = voices;
     voices(); if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = voices;
-    function chunks(t) { var out = [], parts = String(t).replace(/\s+/g, " ").split(/(?<=[.!?।\n:])\s+/); parts.forEach(function (p) { while (p.length > 180) { var c = p.lastIndexOf(" ", 180); if (c < 60) c = 180; out.push(p.slice(0, c)); p = p.slice(c); } if (p.trim()) out.push(p.trim()); }); return out; }
+    function chunks(t) { var out = [], parts = String(t).replace(/\s+/g, " ").replace(/([.!?।\n:])\s+/g, "$1\u0001").split("\u0001"); parts.forEach(function (p) { while (p.length > 180) { var c = p.lastIndexOf(" ", 180); if (c < 60) c = 180; out.push(p.slice(0, c)); p = p.slice(c); } if (p.trim()) out.push(p.trim()); }); return out; }
     function prog() { pl.querySelector(".bar span").style.width = (Q.length ? Math.round(qi / Q.length * 100) : 0) + "%"; }
     function stop() { speechSynthesis.cancel(); Q = []; qi = 0; pl.classList.remove("on"); if (btn) btn.classList.remove("on"); btn = null; paused = false; pl.querySelector(".pp").classList.remove("ps"); }
     function next() {

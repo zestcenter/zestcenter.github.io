@@ -106,7 +106,7 @@
     I.addEventListener("input", function () { FM.classList.toggle("has", !!I.value.trim()); });
     FM.addEventListener("submit", function (e) { e.preventDefault(); if (!I.value.trim() || busy) return; FM.classList.add("fly"); setTimeout(function () { FM.classList.remove("fly"); }, 600); ask(I.value); FM.classList.remove("has"); });
     var mic = root.querySelector(".zmic"), SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
-    if (!SR) mic.style.visibility = "hidden";
+    if (!SR || /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) mic.style.visibility = "hidden"; /* iPhone: Malayalam voice typing is not reliable, so no mic button */
     else mic.addEventListener("click", function () {
       if (rec) { try { rec.stop(); } catch (e) {} return; }
       if (busy) return;
